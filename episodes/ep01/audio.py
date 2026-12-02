@@ -1,58 +1,76 @@
-"""Аудио для серии: озвучка реплик (Piper через sherpa-onnx), обработка голосов,
-таймлайн с огибающей громкости для липсинка, синтезированная музыка и SFX.
+"""Аудио для серии: озвучка реплик голосами ElevenLabs (с эмоциональными пометками v3),
+обработка, таймлайн с огибающей громкости для липсинка, синтезированная музыка и SFX.
 
-Запуск: python3 audio.py <папка_с_голосами_piper>
+Запуск: python3 audio.py
+Ключ ElevenLabs подставляет прокси среды (заголовок xi-api-key).
+Озвученные реплики кэшируются в voice_cache/ (по хэшу текста) — повторная сборка не тратит символы.
 Результат: build/voice_*.wav, build/mix.wav, build/timeline.json
 """
-import json, os, subprocess, sys
+import hashlib, json, os, subprocess, sys, urllib.request
 import numpy as np
 import soundfile as sf
-import sherpa_onnx
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VOICES = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'voices')
 OUT = os.path.join(HERE, 'build')
-os.makedirs(OUT, exist_ok=True)
+CACHE = os.path.join(HERE, 'voice_cache')
+os.makedirs(OUT, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
 SR = 44100
 FPS = 30
+API_KEY = os.environ.get('ELEVENLABS_API_KEY', 'proxy-injected')
+MODEL = 'eleven_v3'
 
-# Голоса персонажей
+# Фирменные голоса канала (сохранены в аккаунте ElevenLabs)
 CAST = {
-    # Шпиндель: самый высокий голос, ускорен и приподнят — маниакальная скороговорка
-    's': dict(voice='dmitri-medium', speed=1.12, semitones=+2.0, echo=None),
-    # Гектор: самый низкий голос, медленнее и ниже — бархатное высокомерие
-    'h': dict(voice='ruslan-medium', speed=0.90, semitones=-3.0, echo='aecho=0.8:0.7:35:0.18'),
+    's': dict(voice_id='yCQKgWAb0qOmFZD3lQYH', name='Доктор Шпиндель', stability=0.5, tempo=1.22),
+    'h': dict(voice_id='hwnfOLrmUDoiKqJyig2r', name='Гектор (носок)', stability=0.5, tempo=1.15),
 }
 
-_tts = {}
-def tts(voice):
-    if voice not in _tts:
-        d = os.path.join(VOICES, f'vits-piper-ru_RU-{voice}')
-        name = voice
-        cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
-            vits=sherpa_onnx.OfflineTtsVitsModelConfig(
-                model=f'{d}/ru_RU-{name}.onnx', tokens=f'{d}/tokens.txt', data_dir=f'{d}/espeak-ng-data',
-                noise_scale=0.75, noise_scale_w=0.9),
-            num_threads=4))
-        _tts[voice] = sherpa_onnx.OfflineTts(cfg)
-    return _tts[voice]
+
+def eleven(text, c):
+    key = hashlib.sha1(f"{c['voice_id']}|{MODEL}|{c['stability']}|{text}".encode()).hexdigest()[:16]
+    path = os.path.join(CACHE, f'{key}.mp3')
+    if not os.path.exists(path):
+        body = dict(text=text, model_id=MODEL, voice_settings=dict(stability=c['stability'], similarity_boost=0.8))
+        req = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{c['voice_id']}?output_format=mp3_44100_128",
+            data=json.dumps(body).encode(), headers={'xi-api-key': API_KEY, 'Content-Type': 'application/json'})
+        try:
+            data = urllib.request.urlopen(req, timeout=180).read()
+        except urllib.error.HTTPError as e:
+            sys.exit(f'ElevenLabs {e.code}: {e.read()[:400].decode()}')
+        open(path, 'wb').write(data)
+    return path
 
 
 def synth_line(i, line):
     c = CAST[line['who']]
-    raw = os.path.join(OUT, f'raw_{i:02d}.wav')
+    src = eleven(line.get('tts', line['text']), c)
     out = os.path.join(OUT, f'voice_{i:02d}.wav')
-    a = tts(c['voice']).generate(line['text'], sid=0, speed=c['speed'])
-    sf.write(raw, np.array(a.samples), a.sample_rate)
-    f = 2 ** (c['semitones'] / 12)
-    flt = [f'asetrate={a.sample_rate * f:.0f}', f'aresample={SR}', f'atempo={1 / f:.4f}',
-           'highpass=f=70', 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80',
-           'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB:stop_duration=0.25']
-    if c['echo']:
-        flt.append(c['echo'])
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', ','.join(flt), '-ac', '1', out], check=True)
+    flt = [f'aresample={SR}', f"atempo={c['tempo']}", 'highpass=f=60',
+           'acompressor=threshold=-20dB:ratio=2.5:attack=5:release=100',
+           'silenceremove=start_periods=1:start_threshold=-50dB:stop_periods=-1:stop_threshold=-50dB:stop_duration=0.35']
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', ','.join(flt), '-ac', '1', out], check=True)
     y, _ = sf.read(out)
-    return y
+    return squeeze_pauses(y, keep=0.45 if line.get('cam') == 'drama' else 0.14)
+
+
+def squeeze_pauses(y, keep=0.14, rel=0.09):
+    """Укорачивает паузы внутри реплики до keep секунд — держим темп TikTok."""
+    hop = SR // 100
+    e = np.array([np.sqrt(np.mean(y[k:k + hop] ** 2)) for k in range(0, len(y), hop)])
+    quiet = e < rel * np.percentile(e, 95)
+    out, k = [], 0
+    while k < len(e):
+        if quiet[k]:
+            j = k
+            while j < len(e) and quiet[j]: j += 1
+            n = j - k
+            keepn = min(n, int(keep * 100))
+            seg = y[k * hop:(k + keepn) * hop]
+            out.append(seg); k = j
+        else:
+            out.append(y[k * hop:(k + 1) * hop]); k += 1
+    return np.concatenate(out)
 
 
 def envelope(y):
@@ -173,7 +191,7 @@ def main():
                        env=[round(float(v), 3) for v in envelope(y)]))
         voice_track.append((t, y))
         # пауза: после колкостей Гектора — чуть дольше, чтобы шутка «села»
-        gap = 0.38 if ln['who'] == 'h' else 0.16
+        gap = 0.28 if ln['who'] == 'h' else 0.12
         if ln.get('sfx') == 'drama':
             gap = 0.5
         t += dur + gap
