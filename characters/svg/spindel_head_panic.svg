@@ -1,40 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="80 -10 240 310" width="240" height="310">
   <g class="spindel-head">
-    <!-- клок волос-антенна -->
-    <path d="M 196 88 L 186 62 L 202 58 L 188 30 L 206 26 L 196 2 L 222 34 L 206 38 L 220 62 L 204 66 L 212 88 Z"
-      fill="#EDEBF2" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- клок волос-антенна (грязно-седой) -->
+    <path d="M 196 88 L 184 60 L 202 56 L 186 28 L 206 24 L 194 0 L 224 34 L 206 38 L 222 62 L 204 66 L 212 88 Z"
+      fill="#D7D2DC" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 214 88 L 226 70 L 232 86 Z" fill="#D7D2DC" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
     <g fill="#FFE14D" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
         <path d="M 226 14 l 18 -8 l -6 14 l 18 -2 l -22 14 l 4 -10 Z"/>
         <path d="M 172 22 l -18 -10 l 4 14 l -16 2 l 22 10 l -2 -8 Z"/>
        </g>
     <!-- уши -->
-    <ellipse cx="128" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-    <ellipse cx="272" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="128" cy="180" rx="16" ry="26" fill="#E8B88E" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="272" cy="180" rx="16" ry="26" fill="#E8B88E" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
     <!-- седые клочья по бокам -->
-    <path d="M 132 150 l -24 -8 l 10 14 l -22 4 l 22 10 l -14 10 l 28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M 268 150 l 24 -8 l -10 14 l 22 4 l -22 10 l 14 10 l -28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-    <!-- голова: вытянутое яйцо -->
+    <path d="M 134 146 l -30 -12 l 12 16 l -28 2 l 26 12 l -20 12 l 26 2 l -14 14 l 30 -10 Z" fill="#D7D2DC" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 266 146 l 30 -12 l -12 16 l 28 2 l -26 12 l 20 12 l -26 2 l 14 14 l -30 -10 Z" fill="#D7D2DC" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- голова -->
     <path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"
-      fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-    <!-- щетина -->
-    <path d="M 150 250 Q 200 300 250 250 Q 236 286 200 290 Q 164 286 150 250 Z" fill="#D99E78" opacity="0.55"/>
-    <!-- гогглы с тремя линзами на лбу -->
-    <path d="M 132 110 Q 200 92 268 110" fill="none" stroke="#1E1A2E" stroke-width="12"/>
-    <g stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-      <circle cx="166" cy="104" r="17" fill="#FF5C5C"/>
-      <circle cx="200" cy="98" r="17" fill="#5CFF9D"/>
-      <circle cx="234" cy="104" r="17" fill="#5CA8FF"/>
+      fill="#E8B88E" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- тень щетины + щетина -->
+    <path d="M 136 206 Q 150 270 200 290 Q 250 270 264 206 Q 250 230 236 226 Q 200 262 164 226 Q 150 230 136 206 Z" fill="#9E8A8E" opacity="0.45"/>
+    <clipPath id="headclip-panic"><path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"/></clipPath>
+    <g fill="#4A4258" opacity="0.75" clip-path="url(#headclip-panic)"><circle cx="174.7" cy="217.1" r="1.9"/><circle cx="230.2" cy="271.5" r="1.7"/><circle cx="222.1" cy="259.6" r="2.1"/><circle cx="224.9" cy="265.8" r="1.1"/><circle cx="250.8" cy="264.9" r="1.8"/><circle cx="209.3" cy="287.2" r="2.2"/><circle cx="252.5" cy="251.7" r="1.9"/><circle cx="245.3" cy="201.9" r="1.4"/><circle cx="190.6" cy="215.3" r="2.2"/><circle cx="181.3" cy="262.4" r="2.2"/><circle cx="243.6" cy="259.5" r="1.8"/><circle cx="187.6" cy="266.8" r="1.3"/><circle cx="158.4" cy="203.8" r="2.3"/><circle cx="166.4" cy="259.2" r="1.2"/><circle cx="141.3" cy="220.8" r="1.1"/><circle cx="167.8" cy="270.1" r="1.6"/><circle cx="245.9" cy="219.5" r="1.5"/><circle cx="247.3" cy="207.8" r="1.6"/><circle cx="216.4" cy="288.2" r="1.0"/><circle cx="248.0" cy="214.8" r="2.3"/><circle cx="207.8" cy="263.9" r="1.3"/><circle cx="166.7" cy="216.9" r="1.7"/><circle cx="224.1" cy="267.4" r="1.6"/><circle cx="143.9" cy="207.0" r="2.2"/><circle cx="155.7" cy="264.8" r="2.2"/><circle cx="227.3" cy="284.2" r="1.5"/><circle cx="246.4" cy="251.9" r="1.5"/><circle cx="214.6" cy="269.5" r="1.4"/><circle cx="215.9" cy="283.2" r="2.2"/><circle cx="163.9" cy="260.5" r="1.2"/><circle cx="193.6" cy="212.6" r="1.9"/><circle cx="200.8" cy="271.7" r="1.5"/><circle cx="164.3" cy="268.3" r="1.4"/><circle cx="168.3" cy="262.0" r="1.6"/><circle cx="249.2" cy="264.1" r="2.2"/><circle cx="212.1" cy="268.4" r="2.2"/><circle cx="144.4" cy="209.6" r="1.1"/><circle cx="153.0" cy="204.5" r="1.0"/><circle cx="212.6" cy="290.6" r="1.2"/><circle cx="156.0" cy="216.2" r="1.9"/><circle cx="259.3" cy="238.3" r="1.9"/><circle cx="190.0" cy="202.1" r="1.3"/><circle cx="165.2" cy="256.3" r="1.2"/><circle cx="149.4" cy="223.3" r="1.8"/><circle cx="259.3" cy="203.5" r="1.5"/><circle cx="140.7" cy="237.3" r="1.1"/><circle cx="233.3" cy="272.4" r="1.6"/><circle cx="236.1" cy="262.2" r="1.7"/><circle cx="208.1" cy="268.2" r="1.9"/><circle cx="215.9" cy="268.9" r="2.1"/><circle cx="182.9" cy="203.9" r="1.4"/><circle cx="245.9" cy="266.8" r="2.0"/><circle cx="164.8" cy="219.8" r="2.0"/><circle cx="236.0" cy="259.5" r="1.9"/><circle cx="244.6" cy="252.3" r="2.1"/><circle cx="172.5" cy="264.7" r="1.6"/><circle cx="187.4" cy="214.8" r="1.8"/><circle cx="221.9" cy="283.7" r="1.2"/><circle cx="176.9" cy="288.1" r="1.0"/><circle cx="247.7" cy="213.3" r="1.3"/><circle cx="161.0" cy="207.7" r="1.8"/><circle cx="211.0" cy="271.1" r="1.2"/><circle cx="179.8" cy="267.5" r="2.2"/><circle cx="233.3" cy="266.2" r="2.0"/><circle cx="145.4" cy="257.3" r="1.3"/><circle cx="166.8" cy="258.0" r="1.8"/><circle cx="248.7" cy="201.3" r="1.9"/><circle cx="188.8" cy="275.2" r="1.9"/><circle cx="250.3" cy="246.1" r="2.1"/><circle cx="191.0" cy="282.6" r="2.0"/><circle cx="227.3" cy="286.8" r="2.1"/><circle cx="162.8" cy="268.0" r="1.2"/><circle cx="254.6" cy="201.6" r="1.1"/><circle cx="173.2" cy="215.8" r="1.0"/><circle cx="146.6" cy="200.4" r="1.1"/><circle cx="237.0" cy="268.8" r="1.7"/><circle cx="225.4" cy="256.3" r="2.0"/><circle cx="160.5" cy="202.5" r="1.9"/><circle cx="148.0" cy="203.9" r="1.5"/><circle cx="181.4" cy="216.0" r="1.8"/><circle cx="155.1" cy="201.2" r="1.0"/><circle cx="164.7" cy="260.3" r="1.6"/><circle cx="144.0" cy="213.3" r="2.0"/><circle cx="237.6" cy="272.1" r="2.3"/><circle cx="241.4" cy="261.9" r="2.1"/><circle cx="196.0" cy="275.6" r="2.1"/><circle cx="145.1" cy="219.2" r="1.3"/><circle cx="142.8" cy="253.8" r="2.1"/><circle cx="215.3" cy="281.3" r="2.1"/><circle cx="169.4" cy="266.3" r="2.0"/><circle cx="252.6" cy="252.8" r="1.4"/><circle cx="159.4" cy="216.9" r="1.2"/><circle cx="180.0" cy="259.4" r="2.1"/><circle cx="155.1" cy="211.5" r="1.1"/><circle cx="151.0" cy="259.4" r="1.5"/><circle cx="194.9" cy="206.0" r="2.1"/><circle cx="154.6" cy="216.3" r="1.6"/><circle cx="164.0" cy="256.8" r="1.8"/><circle cx="230.5" cy="274.5" r="1.6"/><circle cx="244.0" cy="264.4" r="1.2"/><circle cx="214.9" cy="269.6" r="2.2"/><circle cx="209.6" cy="292.7" r="1.4"/><circle cx="237.4" cy="264.3" r="1.8"/><circle cx="254.1" cy="226.7" r="1.0"/><circle cx="213.7" cy="265.2" r="1.9"/><circle cx="166.2" cy="259.0" r="1.7"/><circle cx="243.5" cy="261.3" r="2.3"/><circle cx="176.9" cy="270.4" r="2.2"/><circle cx="208.5" cy="258.2" r="1.3"/><circle cx="191.9" cy="200.7" r="1.7"/><circle cx="233.7" cy="280.0" r="1.1"/><circle cx="176.7" cy="257.5" r="1.5"/><circle cx="191.9" cy="259.5" r="1.7"/><circle cx="214.8" cy="285.8" r="2.2"/><circle cx="195.5" cy="279.2" r="2.3"/><circle cx="168.8" cy="262.6" r="1.3"/><circle cx="172.7" cy="210.1" r="2.0"/><circle cx="176.8" cy="258.5" r="2.0"/><circle cx="254.4" cy="203.3" r="1.2"/></g>
+    <!-- морщины на лбу и лысине -->
+    <g fill="none" stroke="#1E1A2E" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+      <path d="M 162 102 q 10 -4 20 0 q 10 4 20 0"/><path d="M 170 90 q 10 -3 20 0 q 8 3 16 0"/>
+      <path d="M 218 100 q 10 -4 22 0"/>
+      <path d="M 134 172 l -6 -4 M 136 182 l -8 0"/><path d="M 266 170 l 6 -4 M 264 180 l 8 0"/>
     </g>
-    <circle cx="160" cy="98" r="4" fill="#fff"/><circle cx="194" cy="92" r="4" fill="#fff"/><circle cx="228" cy="98" r="4" fill="#fff"/>
-    <path d="M 140 118 L 188 132" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/><path d="M 214 132 L 260 116" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/>
-    <!-- глаза разного размера -->
-    <circle cx="168" cy="162" r="24" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="163" cy="166" r="7" fill="#1E1A2E"/>
-    <circle cx="230" cy="160" r="18" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="235" cy="156" r="5.95" fill="#1E1A2E"/>
+    <!-- пластырь на лысине -->
+    <g transform="rotate(-28 238 96)">
+      <rect x="216" y="88" width="46" height="16" rx="6" fill="#E9C9A1" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="232" y="88" width="14" height="16" fill="#D3AE82"/>
+    </g>
+    <!-- грязь и сажа -->
+    <g fill="#6B4E36" opacity="0.5">
+      <path d="M 146 196 q 10 -8 18 2 q 4 10 -8 12 q -12 0 -10 -14 Z"/>
+      <path d="M 240 118 q 8 -6 16 0 q 2 8 -6 10 q -10 0 -10 -10 Z"/>
+      <circle cx="252" cy="206" r="5"/><circle cx="160" cy="128" r="3"/>
+    </g>
+    <path d="M 138 116 L 188 132" fill="none" stroke="#C9C3D1" stroke-width="13" stroke-linecap="round"/><path d="M 214 132 L 262 112" fill="none" stroke="#C9C3D1" stroke-width="13" stroke-linecap="round"/>
+    <!-- глаза разного размера, налитые кровью -->
     
-    <!-- нос-крючок -->
-    <path d="M 200 168 C 214 186 246 200 238 214 C 232 222 214 216 204 210" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M 158 240 q 12 -12 24 0 q 12 12 24 0 q 12 -12 24 0 q 6 6 12 0" fill="none" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M 270 120 q -10 20 0 28 q 10 -8 0 -28 Z" fill="#5CA8FF" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 140 175 Q 166 207.5 192 175" fill="#B98A9E" opacity="0.55"/>
+    <path d="M 144 192 Q 166 201 188 192" fill="none" stroke="#1E1A2E" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="166" cy="162" r="26" fill="#FFF8E7" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 143 165 l 7 -2 l 4 3 M 189 158 l -8 1 l -3 -4 M 187 170 l -7 -3"
+      fill="none" stroke="#D8424A" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="159" cy="167" r="6.05" fill="#1E1A2E"/>
+    
+    <path d="M 213 167.5 Q 232 191.25 251 167.5" fill="#B98A9E" opacity="0.55"/>
+    <path d="M 217 181 Q 232 186.5 247 181" fill="none" stroke="#1E1A2E" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="232" cy="158" r="19" fill="#FFF8E7" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 216 161 l 7 -2 l 4 3 M 248 154 l -8 1 l -3 -4 M 246 166 l -7 -3"
+      fill="none" stroke="#D8424A" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="238" cy="152" r="4.825" fill="#1E1A2E"/>
+    
+    <!-- нос-крючок, покрасневший -->
+    <path d="M 200 168 C 214 186 246 200 238 214 C 232 222 214 216 204 210" fill="#E8B88E" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="230" cy="208" rx="8" ry="5" fill="#D9776B" opacity="0.6"/>
+    <!-- носогубные складки -->
+    <path d="M 176 206 q -12 14 -14 30 M 248 214 q 8 10 6 22" fill="none" stroke="#1E1A2E" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 156 242 q 12 -12 24 0 q 12 12 24 0 q 12 -12 24 0 q 6 6 12 0" fill="none" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 270 120 q -10 20 0 28 q 10 -8 0 -28 Z" fill="#8EC5FF" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
   </g></svg>

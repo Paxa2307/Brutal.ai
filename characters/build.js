@@ -5,10 +5,10 @@ const path = require('path');
 
 const C = {
   ink: '#1E1A2E',
-  skin: '#F2C29B',
+  skin: '#E8B88E',
   skinShade: '#D99E78',
-  coat: '#E3B23C',
-  coatShade: '#C4932A',
+  coat: '#C9A040',
+  coatShade: '#A68230',
   burn: '#5A3E2B',
   shirt: '#2F6F73',
   tie: '#C0392B',
@@ -16,7 +16,7 @@ const C = {
   hair: '#EDEBF2',
   spark: '#FFE14D',
   slipper: '#F28DB2',
-  sock: '#A3A9B4',
+  sock: '#9A9EA6',
   sockShade: '#858C99',
   stripe: '#B23A48',
   plume: '#E8412C',
@@ -69,11 +69,16 @@ function hectorParts(mood = 'sneer') {
     <path d="M -48 -66 L 50 -66 L 51 -80 L -48 -80 Z" fill="${C.stripe}" ${S4}/>
     <!-- манжета -->
     <path d="M -50 -6 L 50 -6 L 46 8 L -48 8 Z" fill="${C.sockShade}" ${S4}/>
-    <!-- плюмаж-шлем (красная зубная щётка) -->
-    <rect x="-34" y="-252" width="72" height="14" rx="6" fill="#DDE3EA" ${S4}/>
-    <path d="M -36 -252 C -48 -300 -6 -330 30 -318 C 58 -306 66 -276 44 -252 Z" fill="${C.plume}" ${S}/>
-    <path d="M -22 -256 C -26 -290 0 -310 24 -304 M -6 -256 C -8 -282 10 -296 30 -290 M 10 -256 C 12 -274 24 -282 38 -276"
-      fill="none" stroke="#9E1E12" stroke-width="3" stroke-linecap="round"/>
+    <!-- пятна и потёртости -->
+    <g fill="#6B5A4A" opacity="0.45">
+      <path d="M 20 -104 q 14 -8 24 4 q 2 14 -12 14 q -16 -2 -12 -18 Z"/>
+      <circle cx="-30" cy="-212" r="6"/><circle cx="-36" cy="-100" r="4"/>
+    </g>
+    <!-- дырка с торчащей ниткой -->
+    <ellipse cx="34" cy="-218" rx="9" ry="6" fill="${C.ink}"/>
+    <path d="M 40 -220 q 14 -10 8 -24 q -4 -8 6 -14" fill="none" stroke="${C.sockShade}" stroke-width="3" stroke-linecap="round"/>
+    <!-- штопка -->
+    <path d="M -36 -104 l 16 8 M -36 -96 l 16 -8 M -28 -108 l 0 16" stroke="${C.stripe}" stroke-width="3" stroke-linecap="round"/>
     ${eye(-27, -176, eyes.l)}
     ${eye(22, -180, eyes.r)}
     ${lid}${brow}${tear}
@@ -82,79 +87,120 @@ function hectorParts(mood = 'sneer') {
 }
 
 function hectorSVG(mood) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -340 220 360" width="220" height="360">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -270 220 290" width="220" height="290">
   <g>${hectorParts(mood)}</g></svg>`;
 }
 
 // ---------- ШПИНДЕЛЬ: голова ----------
 // mood: joy | shock | smug | panic
+// детерминированный «рандом» для щетины и грязи
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+function stubble(uid) {
+  const r = rng(7); let d = '';
+  for (let i = 0; i < 260; i++) {
+    const x = 140 + r() * 120, y = 196 + r() * 100;
+    // только в зоне челюсти (эллипс), не на носу и не во рту
+    const inJaw = ((x - 200) / 66) ** 2 + ((y - 214) / 80) ** 2 < 1 && y > 200;
+    const inMouth = ((x - 200) / 56) ** 2 + ((y - 236) / 20) ** 2 < 1;
+    const inNose = x > 196 && x < 244 && y < 222;
+    if (inJaw && !inMouth && !inNose) d += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1 + r() * 1.3).toFixed(1)}"/>`;
+  }
+  return `<g fill="#4A4258" opacity="0.75" clip-path="url(#headclip-${uid})">${d}</g>`;
+}
+
 function spindelHead(mood = 'joy') {
   const m = {
-    joy:   { lp: [4, 2], rp: [-3, 2], brow: 'up',   mouth: 'grin',  spark: true },
-    shock: { lp: [0, 0], rp: [0, 0], brow: 'high', mouth: 'o',     spark: true, small: true },
-    smug:  { lp: [6, 0], rp: [6, 0], brow: 'smug', mouth: 'smirk', spark: false, lid: true },
-    panic: { lp: [-5, 4], rp: [5, -4], brow: 'sad', mouth: 'wobble', spark: true, sweat: true },
+    joy:   { lp: [5, 3],  rp: [-4, -3], brow: 'up',   mouth: 'grin',  spark: true },
+    shock: { lp: [0, 0],  rp: [0, 0],   brow: 'high', mouth: 'o',     spark: true, tiny: true },
+    smug:  { lp: [7, 2],  rp: [7, 2],   brow: 'smug', mouth: 'smirk', spark: false, lid: true },
+    panic: { lp: [-7, 5], rp: [6, -6],  brow: 'sad',  mouth: 'wobble', spark: true, sweat: true },
   }[mood];
 
-  const pr = m.small ? 3.5 : 7;
+  const pr = m.tiny ? 2.6 : 4.2; // крошечные зрачки = безумный взгляд
+  const teeth = '#E6D58E';
   const mouths = {
-    grin: `<path d="M 152 228 Q 200 280 252 222 Q 200 246 152 228 Z" fill="#7A1F2B" ${S}/>
-           <path d="M 160 231 Q 200 246 246 226 L 244 236 Q 200 252 162 240 Z" fill="#fff" stroke="${C.ink}" stroke-width="3"/>
-           <path d="M 200 240 l 0 10" stroke="${C.ink}" stroke-width="5"/>`,
-    o:     `<ellipse cx="200" cy="242" rx="18" ry="26" fill="#7A1F2B" ${S}/>`,
-    smirk: `<path d="M 160 236 Q 210 248 250 220" fill="none" ${S}/>`,
-    wobble:`<path d="M 158 240 q 12 -12 24 0 q 12 12 24 0 q 12 -12 24 0 q 6 6 12 0" fill="none" ${S}/>`,
+    grin: `<path d="M 150 226 Q 200 284 254 218 Q 200 244 150 226 Z" fill="#5E1820" ${S}/>
+           <path d="M 158 230 Q 200 246 248 222 L 246 234 Q 200 252 160 240 Z" fill="${teeth}" stroke="${C.ink}" stroke-width="3"/>
+           <path d="M 186 240 l 0 10 M 214 238 l 0 10" stroke="${C.ink}" stroke-width="3"/>
+           <rect x="198" y="238" width="10" height="12" fill="#5E1820"/>`,
+    o:     `<ellipse cx="200" cy="244" rx="18" ry="26" fill="#5E1820" ${S}/>
+           <path d="M 188 226 q 12 6 24 0 l -2 7 q -10 4 -20 0 Z" fill="${teeth}"/>`,
+    smirk: `<path d="M 158 238 Q 210 250 252 218" fill="none" ${S}/><path d="M 246 222 l 8 6" ${S4}/>`,
+    wobble:`<path d="M 156 242 q 12 -12 24 0 q 12 12 24 0 q 12 -12 24 0 q 6 6 12 0" fill="none" ${S}/>`,
   };
+  const bw = `fill="none" stroke="#C9C3D1" stroke-width="13" stroke-linecap="round"`;
   const brows = {
-    up:   `<path d="M 140 128 Q 165 110 190 126" fill="none" stroke="${C.hair}" stroke-width="12" stroke-linecap="round"/><path d="M 212 126 Q 236 108 260 124" fill="none" stroke="${C.hair}" stroke-width="12" stroke-linecap="round"/>`,
-    high: `<path d="M 140 112 Q 165 92 190 110" fill="none" stroke="${C.hair}" stroke-width="12" stroke-linecap="round"/><path d="M 212 110 Q 236 90 260 108" fill="none" stroke="${C.hair}" stroke-width="12" stroke-linecap="round"/>`,
-    smug: `<path d="M 140 134 L 190 132" fill="none" stroke="${C.hair}" stroke-width="12" stroke-linecap="round"/><path d="M 212 128 Q 236 104 262 118" fill="none" stroke="${C.hair}" stroke-width="12" stroke-linecap="round"/>`,
-    sad:  `<path d="M 140 118 L 188 132" fill="none" stroke="${C.hair}" stroke-width="12" stroke-linecap="round"/><path d="M 214 132 L 260 116" fill="none" stroke="${C.hair}" stroke-width="12" stroke-linecap="round"/>`,
+    up:   `<path d="M 138 124 Q 158 104 190 122" ${bw}/><path d="M 212 116 Q 238 96 262 120" ${bw}/>`,
+    high: `<path d="M 138 110 Q 160 90 190 106" ${bw}/><path d="M 212 106 Q 236 86 262 104" ${bw}/>`,
+    smug: `<path d="M 138 132 L 190 130" ${bw}/><path d="M 212 124 Q 238 100 264 114" ${bw}/>`,
+    sad:  `<path d="M 138 116 L 188 132" ${bw}/><path d="M 214 132 L 262 112" ${bw}/>`,
   };
   const lids = m.lid
-    ? `<path d="M 144 160 A 24 24 0 0 1 192 160 Z" fill="${C.skin}" ${S4}/><path d="M 212 158 A 18 18 0 0 1 248 158 Z" fill="${C.skin}" ${S4}/>` : '';
+    ? `<path d="M 142 160 A 26 26 0 0 1 194 160 Z" fill="${C.skin}" ${S4}/><path d="M 210 156 A 20 20 0 0 1 250 156 Z" fill="${C.skin}" ${S4}/>` : '';
   const sparks = m.spark
     ? `<g fill="${C.spark}" ${S4}>
         <path d="M 226 14 l 18 -8 l -6 14 l 18 -2 l -22 14 l 4 -10 Z"/>
         <path d="M 172 22 l -18 -10 l 4 14 l -16 2 l 22 10 l -2 -8 Z"/>
        </g>` : '';
   const sweat = m.sweat
-    ? `<path d="M 270 120 q -10 20 0 28 q 10 -8 0 -28 Z" fill="${C.lensB}" ${S4}/>` : '';
+    ? `<path d="M 270 120 q -10 20 0 28 q 10 -8 0 -28 Z" fill="#8EC5FF" ${S4}/>` : '';
+  // глаз: красные прожилки + мешок
+  const eye = (cx, cy, r, p) => `
+    <path d="M ${cx - r} ${cy + r * 0.5} Q ${cx} ${cy + r * 1.75} ${cx + r} ${cy + r * 0.5}" fill="#B98A9E" opacity="0.55"/>
+    <path d="M ${cx - r + 4} ${cy + r + 4} Q ${cx} ${cy + r * 1.5} ${cx + r - 4} ${cy + r + 4}" fill="none" stroke="${C.ink}" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFF8E7" ${S4}/>
+    <path d="M ${cx - r + 3} ${cy + 3} l 7 -2 l 4 3 M ${cx + r - 3} ${cy - 4} l -8 1 l -3 -4 M ${cx + r - 5} ${cy + 8} l -7 -3"
+      fill="none" stroke="#D8424A" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="${cx + p[0]}" cy="${cy + p[1]}" r="${pr * (r / 24) + 1.5}" fill="${C.ink}"/>`;
 
   return `
   <g class="spindel-head">
-    <!-- клок волос-антенна -->
-    <path d="M 196 88 L 186 62 L 202 58 L 188 30 L 206 26 L 196 2 L 222 34 L 206 38 L 220 62 L 204 66 L 212 88 Z"
-      fill="${C.hair}" ${S}/>
+    <!-- клок волос-антенна (грязно-седой) -->
+    <path d="M 196 88 L 184 60 L 202 56 L 186 28 L 206 24 L 194 0 L 224 34 L 206 38 L 222 62 L 204 66 L 212 88 Z"
+      fill="#D7D2DC" ${S}/>
+    <path d="M 214 88 L 226 70 L 232 86 Z" fill="#D7D2DC" ${S4}/>
     ${sparks}
     <!-- уши -->
     <ellipse cx="128" cy="180" rx="16" ry="26" fill="${C.skin}" ${S}/>
     <ellipse cx="272" cy="180" rx="16" ry="26" fill="${C.skin}" ${S}/>
     <!-- седые клочья по бокам -->
-    <path d="M 132 150 l -24 -8 l 10 14 l -22 4 l 22 10 l -14 10 l 28 -2 Z" fill="${C.hair}" ${S4}/>
-    <path d="M 268 150 l 24 -8 l -10 14 l 22 4 l -22 10 l 14 10 l -28 -2 Z" fill="${C.hair}" ${S4}/>
-    <!-- голова: вытянутое яйцо -->
+    <path d="M 134 146 l -30 -12 l 12 16 l -28 2 l 26 12 l -20 12 l 26 2 l -14 14 l 30 -10 Z" fill="#D7D2DC" ${S4}/>
+    <path d="M 266 146 l 30 -12 l -12 16 l 28 2 l -26 12 l 20 12 l -26 2 l 14 14 l -30 -10 Z" fill="#D7D2DC" ${S4}/>
+    <!-- голова -->
     <path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"
       fill="${C.skin}" ${S}/>
-    <!-- щетина -->
-    <path d="M 150 250 Q 200 300 250 250 Q 236 286 200 290 Q 164 286 150 250 Z" fill="${C.skinShade}" opacity="0.55"/>
-    <!-- гогглы с тремя линзами на лбу -->
-    <path d="M 132 110 Q 200 92 268 110" fill="none" stroke="${C.ink}" stroke-width="12"/>
-    <g ${S4}>
-      <circle cx="166" cy="104" r="17" fill="${C.lensR}"/>
-      <circle cx="200" cy="98" r="17" fill="${C.lensG}"/>
-      <circle cx="234" cy="104" r="17" fill="${C.lensB}"/>
+    <!-- тень щетины + щетина -->
+    <path d="M 136 206 Q 150 270 200 290 Q 250 270 264 206 Q 250 230 236 226 Q 200 262 164 226 Q 150 230 136 206 Z" fill="#9E8A8E" opacity="0.45"/>
+    <clipPath id="headclip-${mood}"><path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"/></clipPath>
+    ${stubble(mood)}
+    <!-- морщины на лбу и лысине -->
+    <g fill="none" stroke="${C.ink}" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+      <path d="M 162 102 q 10 -4 20 0 q 10 4 20 0"/><path d="M 170 90 q 10 -3 20 0 q 8 3 16 0"/>
+      <path d="M 218 100 q 10 -4 22 0"/>
+      <path d="M 134 172 l -6 -4 M 136 182 l -8 0"/><path d="M 266 170 l 6 -4 M 264 180 l 8 0"/>
     </g>
-    <circle cx="160" cy="98" r="4" fill="#fff"/><circle cx="194" cy="92" r="4" fill="#fff"/><circle cx="228" cy="98" r="4" fill="#fff"/>
+    <!-- пластырь на лысине -->
+    <g transform="rotate(-28 238 96)">
+      <rect x="216" y="88" width="46" height="16" rx="6" fill="#E9C9A1" ${S4}/>
+      <rect x="232" y="88" width="14" height="16" fill="#D3AE82"/>
+    </g>
+    <!-- грязь и сажа -->
+    <g fill="#6B4E36" opacity="0.5">
+      <path d="M 146 196 q 10 -8 18 2 q 4 10 -8 12 q -12 0 -10 -14 Z"/>
+      <path d="M 240 118 q 8 -6 16 0 q 2 8 -6 10 q -10 0 -10 -10 Z"/>
+      <circle cx="252" cy="206" r="5"/><circle cx="160" cy="128" r="3"/>
+    </g>
     ${brows[m.brow]}
-    <!-- глаза разного размера -->
-    <circle cx="168" cy="162" r="24" fill="#fff" ${S4}/>
-    <circle cx="${168 + m.lp[0]}" cy="${162 + m.lp[1]}" r="${pr}" fill="${C.ink}"/>
-    <circle cx="230" cy="160" r="18" fill="#fff" ${S4}/>
-    <circle cx="${230 + m.rp[0]}" cy="${160 + m.rp[1]}" r="${pr * 0.85}" fill="${C.ink}"/>
+    <!-- глаза разного размера, налитые кровью -->
+    ${eye(166, 162, 26, m.lp)}
+    ${eye(232, 158, 19, m.rp)}
     ${lids}
-    <!-- нос-крючок -->
+    <!-- нос-крючок, покрасневший -->
     <path d="M 200 168 C 214 186 246 200 238 214 C 232 222 214 216 204 210" fill="${C.skin}" ${S}/>
+    <ellipse cx="230" cy="208" rx="8" ry="5" fill="#D9776B" opacity="0.6"/>
+    <!-- носогубные складки -->
+    <path d="M 176 206 q -12 14 -14 30 M 248 214 q 8 10 6 22" fill="none" stroke="${C.ink}" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
     ${mouths[m.mouth]}
     ${sweat}
   </g>`;
@@ -171,6 +217,7 @@ function spindelFull(mood = 'joy', hmood = 'sneer') {
   <path d="M 120 752 q 8 -8 16 0 q 8 -8 16 0 q 8 -8 16 0" fill="none" stroke="#fff" stroke-width="4"/>
   <!-- правая ступня: босая -->
   <path d="M 214 744 L 244 744 Q 290 750 292 772 Q 290 782 270 782 L 218 782 Q 210 770 214 744 Z" fill="${C.skin}" ${S}/>
+  <path d="M 222 774 Q 254 770 286 776" fill="none" stroke="#6B4E36" stroke-width="8" opacity="0.5" stroke-linecap="round"/>
   ${[0, 1, 2, 3, 4].map(i => `<circle cx="${290 - i * 9}" cy="${758 - (i === 0 ? 0 : 2)}" r="${i === 0 ? 7 : 5}" fill="${C.skin}" ${S4}/>`).join('')}
   <!-- шея -->
   <rect x="188" y="280" width="24" height="30" fill="${C.skin}" ${S}/>
@@ -186,6 +233,16 @@ function spindelFull(mood = 'joy', hmood = 'sneer') {
   <!-- прожжённые дыры -->
   <path d="M 134 492 l 10 -8 l 8 6 l 10 -4 l -2 12 l 8 8 l -14 2 l -6 8 l -8 -10 l -10 -2 Z" fill="${C.burn}" ${S4}/>
   <path d="M 252 532 l 8 -6 l 6 8 l 10 0 l -6 10 l 4 10 l -12 -4 l -8 6 l 0 -12 Z" fill="${C.burn}" ${S4}/>
+  <!-- пятна на халате и рубашке -->
+  <g fill="#6B4E36" opacity="0.45">
+    <path d="M 140 360 q 12 -10 22 2 q 4 14 -10 16 q -16 -2 -12 -18 Z"/>
+    <path d="M 240 470 q 16 -6 20 8 q -2 14 -16 10 q -10 -6 -4 -18 Z"/>
+    <circle cx="150" cy="440" r="7"/><circle cx="268" cy="356" r="5"/><circle cx="210" cy="480" r="9"/>
+  </g>
+  <path d="M 196 470 q 10 -8 20 0 q 4 10 -10 12 q -12 -2 -10 -12 Z" fill="#8A6A2E" opacity="0.6"/>
+  <!-- рваный подол -->
+  <path d="M 114 584 l 10 -12 l 8 14 l 10 -12 l 8 12 l 8 -10 l 10 10 Z" fill="${C.coat}" ${S4}/>
+  <path d="M 232 580 l 10 12 l 8 -12 l 12 14 l 8 -12 l 10 12 l 10 -10 Z" fill="${C.coat}" ${S4}/>
   <!-- карман с пробирками -->
   <rect x="238" y="400" width="34" height="34" fill="${C.coatShade}" ${S4}/>
   <rect x="244" y="380" width="8" height="30" rx="4" fill="${C.lensG}" ${S4}/>
@@ -243,7 +300,7 @@ const sheet = `<!doctype html><html lang="ru"><head><meta charset="utf-8">
   .sw i{width:26px;height:26px;border-radius:8px;border:2px solid #0004;display:inline-block}
 </style></head><body><div class="wrap">
 <h1>Доктор <span>Шпиндель</span> и носок Гектор</h1>
-<div class="sub">Лист персонажей · эскизы v1 · плоская 2D-«вырезная» анимация</div>
+<div class="sub">Лист персонажей · эскизы v2 · плоская 2D-«вырезная» анимация</div>
 <div class="grid">
   <div class="card hero">${inline('spindel_full.svg')}</div>
   <div>
@@ -256,8 +313,8 @@ const sheet = `<!doctype html><html lang="ru"><head><meta charset="utf-8">
         <div class="em">${inline('spindel_head_panic.svg')}<b>Паника</b><i>«Это не по плану»</i></div>
       </div>
       <div class="info">
-        <div><b>Силуэт:</b> длинный и тощий, лысина с клоком-антенной (искрит, когда осеняет идея), гогглы с тремя линзами, глаза разного размера, нос-крючок.</div>
-        <div><b>Фишки:</b> прожжённый горчичный халат, пробирки в кармане, одна нога в розовом тапке, вторая босая — носок с неё живёт на руке.</div>
+        <div><b>Силуэт:</b> длинный и тощий, лысина с грязно-седым клоком-антенной, пластырь на макушке, недельная щетина, морщины, налитые кровью глаза с крошечными зрачками и мешками, красный нос.</div>
+        <div><b>Фишки:</b> заляпанный прожжённый халат с рваным подолом, пятна, пробирки в кармане, одна нога в розовом тапке, вторая босая — носок с неё живёт на руке.</div>
       </div>
     </div>
     <div class="card">
@@ -265,14 +322,14 @@ const sheet = `<!doctype html><html lang="ru"><head><meta charset="utf-8">
       <div class="row">
         <div class="em">${inline('hector_sneer.svg')}<b>Презрение</b><i>базовое состояние</i></div>
         <div class="em">${inline('hector_smug.svg')}<b>Подкол</b><i>«Как в браке»</i></div>
-        <div class="em">${inline('hector_rage.svg')}<b>Ярость</b><i>«Парис!!!»</i></div>
-        <div class="em">${inline('hector_tragic.svg')}<b>Трагедия</b><i>«Я сражался под Троей…»</i></div>
+        <div class="em">${inline('hector_rage.svg')}<b>Ярость</b><i>«Где мой брат?!»</i></div>
+        <div class="em">${inline('hector_tragic.svg')}<b>Трагедия</b><i>«Меня даже не стирали…»</i></div>
       </div>
       <div class="info">
-        <div><b>Образ:</b> серый носок с бордовыми полосами, приклеенные глаза разного размера, полуприкрытые веки — вечное презрение.</div>
-        <div><b>Фишка:</b> «шлем героя Трои» — красный плюмаж из зубной щётки, приклеенный на макушку.</div>
+        <div><b>Образ:</b> поношенный серый носок с бордовыми полосами, приклеенные глаза разного размера, полуприкрытые веки — вечное презрение.</div>
+        <div><b>Фишки:</b> пятна, штопка и дырка с торчащей ниткой. Ищет пропавшего брата-близнеца, сбежавшего через стиральную машину.</div>
       </div>
-      <div class="pal">${Object.entries({ Халат: C.coat, Рубашка: C.shirt, Галстук: C.tie, Брюки: C.pants, Кожа: C.skin, Носок: C.sock, Полосы: C.stripe, Плюмаж: C.plume, Контур: C.ink }).map(([k, v]) => `<span class="sw"><i style="background:${v}"></i>${k} ${v}</span>`).join('')}</div>
+      <div class="pal">${Object.entries({ Халат: C.coat, Рубашка: C.shirt, Галстук: C.tie, Брюки: C.pants, Кожа: C.skin, Носок: C.sock, Полосы: C.stripe, Контур: C.ink }).map(([k, v]) => `<span class="sw"><i style="background:${v}"></i>${k} ${v}</span>`).join('')}</div>
     </div>
   </div>
 </div></div></body></html>`;
