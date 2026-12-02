@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 -10 240 310" width="240" height="310">
+  <g class="spindel-head">
+    <!-- клок волос-антенна -->
+    <path d="M 196 88 L 186 62 L 202 58 L 188 30 L 206 26 L 196 2 L 222 34 L 206 38 L 220 62 L 204 66 L 212 88 Z"
+      fill="#EDEBF2" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <!-- уши -->
+    <ellipse cx="128" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="272" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- седые клочья по бокам -->
+    <path d="M 132 150 l -24 -8 l 10 14 l -22 4 l 22 10 l -14 10 l 28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 268 150 l 24 -8 l -10 14 l 22 4 l -22 10 l 14 10 l -28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- голова: вытянутое яйцо -->
+    <path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"
+      fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- щетина -->
+    <path d="M 150 250 Q 200 300 250 250 Q 236 286 200 290 Q 164 286 150 250 Z" fill="#D99E78" opacity="0.55"/>
+    <!-- гогглы с тремя линзами на лбу -->
+    <path d="M 132 110 Q 200 92 268 110" fill="none" stroke="#1E1A2E" stroke-width="12"/>
+    <g stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="166" cy="104" r="17" fill="#FF5C5C"/>
+      <circle cx="200" cy="98" r="17" fill="#5CFF9D"/>
+      <circle cx="234" cy="104" r="17" fill="#5CA8FF"/>
+    </g>
+    <circle cx="160" cy="98" r="4" fill="#fff"/><circle cx="194" cy="92" r="4" fill="#fff"/><circle cx="228" cy="98" r="4" fill="#fff"/>
+    <path d="M 140 134 L 190 132" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/><path d="M 212 128 Q 236 104 262 118" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/>
+    <!-- глаза разного размера -->
+    <circle cx="168" cy="162" r="24" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="174" cy="162" r="7" fill="#1E1A2E"/>
+    <circle cx="230" cy="160" r="18" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="236" cy="160" r="5.95" fill="#1E1A2E"/>
+    <path d="M 144 160 A 24 24 0 0 1 192 160 Z" fill="#F2C29B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M 212 158 A 18 18 0 0 1 248 158 Z" fill="#F2C29B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- нос-крючок -->
+    <path d="M 200 168 C 214 186 246 200 238 214 C 232 222 214 216 204 210" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 160 236 Q 210 248 250 220" fill="none" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    
+  </g></svg>

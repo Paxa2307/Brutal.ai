@@ -1,0 +1,434 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<title>Шпиндель и Гектор</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#1B1726;--card:#262036;--txt:#F4EFE6;--mut:#B9B0C9;--acc:#E3B23C;}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font-family:Rubik,system-ui,sans-serif}
+  .wrap{width:1600px;padding:48px 56px}
+  h1{font-size:64px;font-weight:900;margin:0;letter-spacing:-1px} h1 span{color:var(--acc)}
+  .sub{color:var(--mut);font-size:22px;margin:6px 0 32px}
+  .grid{display:grid;grid-template-columns:420px 1fr;gap:32px}
+  .card{background:var(--card);border-radius:24px;padding:24px}
+  .hero{display:flex;flex-direction:column;align-items:center}
+  .hero .art{width:380px;height:auto}
+  h2{margin:0 0 12px;font-size:30px} h2 small{color:var(--mut);font-weight:400;font-size:18px;margin-left:8px}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .em{background:#30294A;border-radius:18px;padding:12px;text-align:center}
+  .em .art{width:100%;height:190px}
+  .em b{display:block;font-size:17px;margin-top:4px} .em i{color:var(--mut);font-size:14px;font-style:normal}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:16px;line-height:1.45;color:var(--mut)}
+  .info b{color:var(--txt)}
+  .pal{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .sw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+  .sw i{width:26px;height:26px;border-radius:8px;border:2px solid #0004;display:inline-block}
+</style></head><body><div class="wrap">
+<h1>Доктор <span>Шпиндель</span> и носок Гектор</h1>
+<div class="sub">Лист персонажей · эскизы v1 · плоская 2D-«вырезная» анимация</div>
+<div class="grid">
+  <div class="card hero"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="40 -70 460 880" width="460" height="880">
+  <!-- ноги -->
+  <path d="M 166 560 L 160 748 L 186 748 L 194 560 Z" fill="#3B3355" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 208 560 L 216 748 L 242 748 L 236 560 Z" fill="#3B3355" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- левая ступня: носок + пушистый тапок -->
+  <path d="M 114 772 Q 112 742 160 742 L 190 742 Q 198 772 186 780 L 122 782 Q 112 780 114 772 Z" fill="#F28DB2" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 120 752 q 8 -8 16 0 q 8 -8 16 0 q 8 -8 16 0" fill="none" stroke="#fff" stroke-width="4"/>
+  <!-- правая ступня: босая -->
+  <path d="M 214 744 L 244 744 Q 290 750 292 772 Q 290 782 270 782 L 218 782 Q 210 770 214 744 Z" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="290" cy="758" r="7" fill="#F2C29B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="281" cy="756" r="5" fill="#F2C29B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="272" cy="756" r="5" fill="#F2C29B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="263" cy="756" r="5" fill="#F2C29B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="254" cy="756" r="5" fill="#F2C29B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- шея -->
+  <rect x="188" y="280" width="24" height="30" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- рубашка и галстук -->
+  <path d="M 160 304 L 240 304 L 236 520 L 164 520 Z" fill="#2F6F73" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 192 306 L 208 306 L 214 330 L 222 430 L 200 456 L 180 432 L 188 330 Z" fill="#C0392B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="rotate(8 200 380)"/>
+  <!-- халат -->
+  <path d="M 140 300 L 188 300 L 176 420 L 168 580 L 114 584 L 124 420 Z" fill="#E3B23C" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 260 300 L 212 300 L 224 420 L 232 580 L 290 584 L 278 420 Z" fill="#E3B23C" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- лацканы -->
+  <path d="M 188 300 L 168 360 L 156 316 Z" fill="#C4932A" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 212 300 L 232 360 L 244 316 Z" fill="#C4932A" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- прожжённые дыры -->
+  <path d="M 134 492 l 10 -8 l 8 6 l 10 -4 l -2 12 l 8 8 l -14 2 l -6 8 l -8 -10 l -10 -2 Z" fill="#5A3E2B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 252 532 l 8 -6 l 6 8 l 10 0 l -6 10 l 4 10 l -12 -4 l -8 6 l 0 -12 Z" fill="#5A3E2B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- карман с пробирками -->
+  <rect x="238" y="400" width="34" height="34" fill="#C4932A" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="244" y="380" width="8" height="30" rx="4" fill="#5CFF9D" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="256" y="374" width="8" height="36" rx="4" fill="#FF5C5C" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- левая рука (опущена, держит колбу) -->
+  <path d="M 142 304 Q 112 330 104 420 L 96 520 L 126 524 L 136 420 L 160 330 Z" fill="#E3B23C" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="110" cy="536" r="16" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 100 548 L 92 600 Q 110 616 130 600 L 120 548 Z" fill="#B4F5D2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 96 584 Q 110 594 126 584 L 128 600 Q 110 614 94 600 Z" fill="#5CFF9D"/>
+  <!-- правая рука (поднята, на ней Гектор) -->
+  <path d="M 258 304 Q 300 300 330 240 L 352 200 L 326 186 L 304 226 L 244 320 Z" fill="#E3B23C" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(346 196) rotate(18) scale(0.9)">
+  <g class="hector">
+    <!-- тело носка -->
+    <path d="M -46 0 L -50 -150 Q -52 -235 10 -238 Q 66 -236 62 -170 L 58 -110 Q 54 -60 46 0 Z"
+      fill="#A3A9B4" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- пятка-тень -->
+    <path d="M 58 -110 Q 74 -150 60 -190" fill="none" stroke="#858C99" stroke-width="8"/>
+    <!-- полосы -->
+    <path d="M -47 -28 L 47 -28 L 48 -48 L -47 -48 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -48 -66 L 50 -66 L 51 -80 L -48 -80 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- манжета -->
+    <path d="M -50 -6 L 50 -6 L 46 8 L -48 8 Z" fill="#858C99" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- плюмаж-шлем (красная зубная щётка) -->
+    <rect x="-34" y="-252" width="72" height="14" rx="6" fill="#DDE3EA" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -36 -252 C -48 -300 -6 -330 30 -318 C 58 -306 66 -276 44 -252 Z" fill="#E8412C" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -22 -256 C -26 -290 0 -310 24 -304 M -6 -256 C -8 -282 10 -296 30 -290 M 10 -256 C 12 -274 24 -282 38 -276"
+      fill="none" stroke="#9E1E12" stroke-width="3" stroke-linecap="round"/>
+    
+    <circle cx="-27" cy="-176" r="17" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="-23" cy="-173" r="7.14" fill="#1E1A2E"/>
+    <circle cx="-25" cy="-175" r="2.04" fill="#fff"/>
+    
+    <circle cx="22" cy="-180" r="12" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="19" cy="-178" r="5.04" fill="#1E1A2E"/>
+    <circle cx="17" cy="-180" r="1.44" fill="#fff"/>
+    <path d="M -44 -176 A 17 17 0 0 1 -10 -176 Z" fill="#A3A9B4" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+       <path d="M 10 -180 A 12 12 0 0 1 34 -180 Z" fill="#A3A9B4" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -32 -128 Q -6 -118 26 -136" fill="none" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g></g>
+  <!-- голова -->
+  
+  <g class="spindel-head">
+    <!-- клок волос-антенна -->
+    <path d="M 196 88 L 186 62 L 202 58 L 188 30 L 206 26 L 196 2 L 222 34 L 206 38 L 220 62 L 204 66 L 212 88 Z"
+      fill="#EDEBF2" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#FFE14D" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 226 14 l 18 -8 l -6 14 l 18 -2 l -22 14 l 4 -10 Z"/>
+        <path d="M 172 22 l -18 -10 l 4 14 l -16 2 l 22 10 l -2 -8 Z"/>
+       </g>
+    <!-- уши -->
+    <ellipse cx="128" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="272" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- седые клочья по бокам -->
+    <path d="M 132 150 l -24 -8 l 10 14 l -22 4 l 22 10 l -14 10 l 28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 268 150 l 24 -8 l -10 14 l 22 4 l -22 10 l 14 10 l -28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- голова: вытянутое яйцо -->
+    <path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"
+      fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- щетина -->
+    <path d="M 150 250 Q 200 300 250 250 Q 236 286 200 290 Q 164 286 150 250 Z" fill="#D99E78" opacity="0.55"/>
+    <!-- гогглы с тремя линзами на лбу -->
+    <path d="M 132 110 Q 200 92 268 110" fill="none" stroke="#1E1A2E" stroke-width="12"/>
+    <g stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="166" cy="104" r="17" fill="#FF5C5C"/>
+      <circle cx="200" cy="98" r="17" fill="#5CFF9D"/>
+      <circle cx="234" cy="104" r="17" fill="#5CA8FF"/>
+    </g>
+    <circle cx="160" cy="98" r="4" fill="#fff"/><circle cx="194" cy="92" r="4" fill="#fff"/><circle cx="228" cy="98" r="4" fill="#fff"/>
+    <path d="M 140 128 Q 165 110 190 126" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/><path d="M 212 126 Q 236 108 260 124" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/>
+    <!-- глаза разного размера -->
+    <circle cx="168" cy="162" r="24" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="172" cy="164" r="7" fill="#1E1A2E"/>
+    <circle cx="230" cy="160" r="18" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="227" cy="162" r="5.95" fill="#1E1A2E"/>
+    
+    <!-- нос-крючок -->
+    <path d="M 200 168 C 214 186 246 200 238 214 C 232 222 214 216 204 210" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 152 228 Q 200 280 252 222 Q 200 246 152 228 Z" fill="#7A1F2B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+           <path d="M 160 231 Q 200 246 246 226 L 244 236 Q 200 252 162 240 Z" fill="#fff" stroke="#1E1A2E" stroke-width="3"/>
+           <path d="M 200 240 l 0 10" stroke="#1E1A2E" stroke-width="5"/>
+    
+  </g>
+</svg></div>
+  <div>
+    <div class="card" style="margin-bottom:24px">
+      <h2>Доктор Шпиндель <small>эмоции</small></h2>
+      <div class="row">
+        <div class="em"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="80 -10 240 310" width="240" height="310">
+  <g class="spindel-head">
+    <!-- клок волос-антенна -->
+    <path d="M 196 88 L 186 62 L 202 58 L 188 30 L 206 26 L 196 2 L 222 34 L 206 38 L 220 62 L 204 66 L 212 88 Z"
+      fill="#EDEBF2" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#FFE14D" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 226 14 l 18 -8 l -6 14 l 18 -2 l -22 14 l 4 -10 Z"/>
+        <path d="M 172 22 l -18 -10 l 4 14 l -16 2 l 22 10 l -2 -8 Z"/>
+       </g>
+    <!-- уши -->
+    <ellipse cx="128" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="272" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- седые клочья по бокам -->
+    <path d="M 132 150 l -24 -8 l 10 14 l -22 4 l 22 10 l -14 10 l 28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 268 150 l 24 -8 l -10 14 l 22 4 l -22 10 l 14 10 l -28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- голова: вытянутое яйцо -->
+    <path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"
+      fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- щетина -->
+    <path d="M 150 250 Q 200 300 250 250 Q 236 286 200 290 Q 164 286 150 250 Z" fill="#D99E78" opacity="0.55"/>
+    <!-- гогглы с тремя линзами на лбу -->
+    <path d="M 132 110 Q 200 92 268 110" fill="none" stroke="#1E1A2E" stroke-width="12"/>
+    <g stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="166" cy="104" r="17" fill="#FF5C5C"/>
+      <circle cx="200" cy="98" r="17" fill="#5CFF9D"/>
+      <circle cx="234" cy="104" r="17" fill="#5CA8FF"/>
+    </g>
+    <circle cx="160" cy="98" r="4" fill="#fff"/><circle cx="194" cy="92" r="4" fill="#fff"/><circle cx="228" cy="98" r="4" fill="#fff"/>
+    <path d="M 140 128 Q 165 110 190 126" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/><path d="M 212 126 Q 236 108 260 124" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/>
+    <!-- глаза разного размера -->
+    <circle cx="168" cy="162" r="24" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="172" cy="164" r="7" fill="#1E1A2E"/>
+    <circle cx="230" cy="160" r="18" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="227" cy="162" r="5.95" fill="#1E1A2E"/>
+    
+    <!-- нос-крючок -->
+    <path d="M 200 168 C 214 186 246 200 238 214 C 232 222 214 216 204 210" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 152 228 Q 200 280 252 222 Q 200 246 152 228 Z" fill="#7A1F2B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+           <path d="M 160 231 Q 200 246 246 226 L 244 236 Q 200 252 162 240 Z" fill="#fff" stroke="#1E1A2E" stroke-width="3"/>
+           <path d="M 200 240 l 0 10" stroke="#1E1A2E" stroke-width="5"/>
+    
+  </g></svg><b>Восторг</b><i>«Я гений!»</i></div>
+        <div class="em"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="80 -10 240 310" width="240" height="310">
+  <g class="spindel-head">
+    <!-- клок волос-антенна -->
+    <path d="M 196 88 L 186 62 L 202 58 L 188 30 L 206 26 L 196 2 L 222 34 L 206 38 L 220 62 L 204 66 L 212 88 Z"
+      fill="#EDEBF2" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#FFE14D" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 226 14 l 18 -8 l -6 14 l 18 -2 l -22 14 l 4 -10 Z"/>
+        <path d="M 172 22 l -18 -10 l 4 14 l -16 2 l 22 10 l -2 -8 Z"/>
+       </g>
+    <!-- уши -->
+    <ellipse cx="128" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="272" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- седые клочья по бокам -->
+    <path d="M 132 150 l -24 -8 l 10 14 l -22 4 l 22 10 l -14 10 l 28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 268 150 l 24 -8 l -10 14 l 22 4 l -22 10 l 14 10 l -28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- голова: вытянутое яйцо -->
+    <path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"
+      fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- щетина -->
+    <path d="M 150 250 Q 200 300 250 250 Q 236 286 200 290 Q 164 286 150 250 Z" fill="#D99E78" opacity="0.55"/>
+    <!-- гогглы с тремя линзами на лбу -->
+    <path d="M 132 110 Q 200 92 268 110" fill="none" stroke="#1E1A2E" stroke-width="12"/>
+    <g stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="166" cy="104" r="17" fill="#FF5C5C"/>
+      <circle cx="200" cy="98" r="17" fill="#5CFF9D"/>
+      <circle cx="234" cy="104" r="17" fill="#5CA8FF"/>
+    </g>
+    <circle cx="160" cy="98" r="4" fill="#fff"/><circle cx="194" cy="92" r="4" fill="#fff"/><circle cx="228" cy="98" r="4" fill="#fff"/>
+    <path d="M 140 112 Q 165 92 190 110" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/><path d="M 212 110 Q 236 90 260 108" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/>
+    <!-- глаза разного размера -->
+    <circle cx="168" cy="162" r="24" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="168" cy="162" r="3.5" fill="#1E1A2E"/>
+    <circle cx="230" cy="160" r="18" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="230" cy="160" r="2.975" fill="#1E1A2E"/>
+    
+    <!-- нос-крючок -->
+    <path d="M 200 168 C 214 186 246 200 238 214 C 232 222 214 216 204 210" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="200" cy="242" rx="18" ry="26" fill="#7A1F2B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    
+  </g></svg><b>Шок</b><i>«Она взяла трубку…»</i></div>
+        <div class="em"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="80 -10 240 310" width="240" height="310">
+  <g class="spindel-head">
+    <!-- клок волос-антенна -->
+    <path d="M 196 88 L 186 62 L 202 58 L 188 30 L 206 26 L 196 2 L 222 34 L 206 38 L 220 62 L 204 66 L 212 88 Z"
+      fill="#EDEBF2" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <!-- уши -->
+    <ellipse cx="128" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="272" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- седые клочья по бокам -->
+    <path d="M 132 150 l -24 -8 l 10 14 l -22 4 l 22 10 l -14 10 l 28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 268 150 l 24 -8 l -10 14 l 22 4 l -22 10 l 14 10 l -28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- голова: вытянутое яйцо -->
+    <path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"
+      fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- щетина -->
+    <path d="M 150 250 Q 200 300 250 250 Q 236 286 200 290 Q 164 286 150 250 Z" fill="#D99E78" opacity="0.55"/>
+    <!-- гогглы с тремя линзами на лбу -->
+    <path d="M 132 110 Q 200 92 268 110" fill="none" stroke="#1E1A2E" stroke-width="12"/>
+    <g stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="166" cy="104" r="17" fill="#FF5C5C"/>
+      <circle cx="200" cy="98" r="17" fill="#5CFF9D"/>
+      <circle cx="234" cy="104" r="17" fill="#5CA8FF"/>
+    </g>
+    <circle cx="160" cy="98" r="4" fill="#fff"/><circle cx="194" cy="92" r="4" fill="#fff"/><circle cx="228" cy="98" r="4" fill="#fff"/>
+    <path d="M 140 134 L 190 132" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/><path d="M 212 128 Q 236 104 262 118" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/>
+    <!-- глаза разного размера -->
+    <circle cx="168" cy="162" r="24" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="174" cy="162" r="7" fill="#1E1A2E"/>
+    <circle cx="230" cy="160" r="18" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="236" cy="160" r="5.95" fill="#1E1A2E"/>
+    <path d="M 144 160 A 24 24 0 0 1 192 160 Z" fill="#F2C29B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M 212 158 A 18 18 0 0 1 248 158 Z" fill="#F2C29B" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- нос-крючок -->
+    <path d="M 200 168 C 214 186 246 200 238 214 C 232 222 214 216 204 210" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 160 236 Q 210 248 250 220" fill="none" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    
+  </g></svg><b>Самодовольство</b><i>«Всё по плану»</i></div>
+        <div class="em"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="80 -10 240 310" width="240" height="310">
+  <g class="spindel-head">
+    <!-- клок волос-антенна -->
+    <path d="M 196 88 L 186 62 L 202 58 L 188 30 L 206 26 L 196 2 L 222 34 L 206 38 L 220 62 L 204 66 L 212 88 Z"
+      fill="#EDEBF2" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#FFE14D" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 226 14 l 18 -8 l -6 14 l 18 -2 l -22 14 l 4 -10 Z"/>
+        <path d="M 172 22 l -18 -10 l 4 14 l -16 2 l 22 10 l -2 -8 Z"/>
+       </g>
+    <!-- уши -->
+    <ellipse cx="128" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="272" cy="180" rx="16" ry="26" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- седые клочья по бокам -->
+    <path d="M 132 150 l -24 -8 l 10 14 l -22 4 l 22 10 l -14 10 l 28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 268 150 l 24 -8 l -10 14 l 22 4 l -22 10 l 14 10 l -28 -2 Z" fill="#EDEBF2" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- голова: вытянутое яйцо -->
+    <path d="M 200 82 C 262 82 274 140 270 190 C 266 250 236 290 200 292 C 164 290 134 250 130 190 C 126 140 138 82 200 82 Z"
+      fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- щетина -->
+    <path d="M 150 250 Q 200 300 250 250 Q 236 286 200 290 Q 164 286 150 250 Z" fill="#D99E78" opacity="0.55"/>
+    <!-- гогглы с тремя линзами на лбу -->
+    <path d="M 132 110 Q 200 92 268 110" fill="none" stroke="#1E1A2E" stroke-width="12"/>
+    <g stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="166" cy="104" r="17" fill="#FF5C5C"/>
+      <circle cx="200" cy="98" r="17" fill="#5CFF9D"/>
+      <circle cx="234" cy="104" r="17" fill="#5CA8FF"/>
+    </g>
+    <circle cx="160" cy="98" r="4" fill="#fff"/><circle cx="194" cy="92" r="4" fill="#fff"/><circle cx="228" cy="98" r="4" fill="#fff"/>
+    <path d="M 140 118 L 188 132" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/><path d="M 214 132 L 260 116" fill="none" stroke="#EDEBF2" stroke-width="12" stroke-linecap="round"/>
+    <!-- глаза разного размера -->
+    <circle cx="168" cy="162" r="24" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="163" cy="166" r="7" fill="#1E1A2E"/>
+    <circle cx="230" cy="160" r="18" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="235" cy="156" r="5.95" fill="#1E1A2E"/>
+    
+    <!-- нос-крючок -->
+    <path d="M 200 168 C 214 186 246 200 238 214 C 232 222 214 216 204 210" fill="#F2C29B" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 158 240 q 12 -12 24 0 q 12 12 24 0 q 12 -12 24 0 q 6 6 12 0" fill="none" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 270 120 q -10 20 0 28 q 10 -8 0 -28 Z" fill="#5CA8FF" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g></svg><b>Паника</b><i>«Это не по плану»</i></div>
+      </div>
+      <div class="info">
+        <div><b>Силуэт:</b> длинный и тощий, лысина с клоком-антенной (искрит, когда осеняет идея), гогглы с тремя линзами, глаза разного размера, нос-крючок.</div>
+        <div><b>Фишки:</b> прожжённый горчичный халат, пробирки в кармане, одна нога в розовом тапке, вторая босая — носок с неё живёт на руке.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Гектор <small>эмоции</small></h2>
+      <div class="row">
+        <div class="em"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="-110 -340 220 360" width="220" height="360">
+  <g>
+  <g class="hector">
+    <!-- тело носка -->
+    <path d="M -46 0 L -50 -150 Q -52 -235 10 -238 Q 66 -236 62 -170 L 58 -110 Q 54 -60 46 0 Z"
+      fill="#A3A9B4" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- пятка-тень -->
+    <path d="M 58 -110 Q 74 -150 60 -190" fill="none" stroke="#858C99" stroke-width="8"/>
+    <!-- полосы -->
+    <path d="M -47 -28 L 47 -28 L 48 -48 L -47 -48 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -48 -66 L 50 -66 L 51 -80 L -48 -80 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- манжета -->
+    <path d="M -50 -6 L 50 -6 L 46 8 L -48 8 Z" fill="#858C99" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- плюмаж-шлем (красная зубная щётка) -->
+    <rect x="-34" y="-252" width="72" height="14" rx="6" fill="#DDE3EA" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -36 -252 C -48 -300 -6 -330 30 -318 C 58 -306 66 -276 44 -252 Z" fill="#E8412C" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -22 -256 C -26 -290 0 -310 24 -304 M -6 -256 C -8 -282 10 -296 30 -290 M 10 -256 C 12 -274 24 -282 38 -276"
+      fill="none" stroke="#9E1E12" stroke-width="3" stroke-linecap="round"/>
+    
+    <circle cx="-27" cy="-176" r="17" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="-23" cy="-173" r="7.14" fill="#1E1A2E"/>
+    <circle cx="-25" cy="-175" r="2.04" fill="#fff"/>
+    
+    <circle cx="22" cy="-180" r="12" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="19" cy="-178" r="5.04" fill="#1E1A2E"/>
+    <circle cx="17" cy="-180" r="1.44" fill="#fff"/>
+    <path d="M -44 -176 A 17 17 0 0 1 -10 -176 Z" fill="#A3A9B4" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+       <path d="M 10 -180 A 12 12 0 0 1 34 -180 Z" fill="#A3A9B4" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -32 -128 Q -6 -118 26 -136" fill="none" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g></g></svg><b>Презрение</b><i>базовое состояние</i></div>
+        <div class="em"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="-110 -340 220 360" width="220" height="360">
+  <g>
+  <g class="hector">
+    <!-- тело носка -->
+    <path d="M -46 0 L -50 -150 Q -52 -235 10 -238 Q 66 -236 62 -170 L 58 -110 Q 54 -60 46 0 Z"
+      fill="#A3A9B4" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- пятка-тень -->
+    <path d="M 58 -110 Q 74 -150 60 -190" fill="none" stroke="#858C99" stroke-width="8"/>
+    <!-- полосы -->
+    <path d="M -47 -28 L 47 -28 L 48 -48 L -47 -48 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -48 -66 L 50 -66 L 51 -80 L -48 -80 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- манжета -->
+    <path d="M -50 -6 L 50 -6 L 46 8 L -48 8 Z" fill="#858C99" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- плюмаж-шлем (красная зубная щётка) -->
+    <rect x="-34" y="-252" width="72" height="14" rx="6" fill="#DDE3EA" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -36 -252 C -48 -300 -6 -330 30 -318 C 58 -306 66 -276 44 -252 Z" fill="#E8412C" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -22 -256 C -26 -290 0 -310 24 -304 M -6 -256 C -8 -282 10 -296 30 -290 M 10 -256 C 12 -274 24 -282 38 -276"
+      fill="none" stroke="#9E1E12" stroke-width="3" stroke-linecap="round"/>
+    
+    <circle cx="-27" cy="-176" r="17" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="-22" cy="-178" r="7.14" fill="#1E1A2E"/>
+    <circle cx="-24" cy="-180" r="2.04" fill="#fff"/>
+    
+    <circle cx="22" cy="-180" r="12" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="26" cy="-182" r="5.04" fill="#1E1A2E"/>
+    <circle cx="24" cy="-184" r="1.44" fill="#fff"/>
+    <path d="M -44 -176 A 17 17 0 0 1 -10 -176 Z" fill="#A3A9B4" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+       <path d="M 10 -180 A 12 12 0 0 1 34 -180 Z" fill="#A3A9B4" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -32 -132 Q 0 -114 30 -134" fill="none" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M 24 -138 l 10 -4" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g></g></svg><b>Подкол</b><i>«Как в браке»</i></div>
+        <div class="em"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="-110 -340 220 360" width="220" height="360">
+  <g>
+  <g class="hector">
+    <!-- тело носка -->
+    <path d="M -46 0 L -50 -150 Q -52 -235 10 -238 Q 66 -236 62 -170 L 58 -110 Q 54 -60 46 0 Z"
+      fill="#A3A9B4" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- пятка-тень -->
+    <path d="M 58 -110 Q 74 -150 60 -190" fill="none" stroke="#858C99" stroke-width="8"/>
+    <!-- полосы -->
+    <path d="M -47 -28 L 47 -28 L 48 -48 L -47 -48 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -48 -66 L 50 -66 L 51 -80 L -48 -80 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- манжета -->
+    <path d="M -50 -6 L 50 -6 L 46 8 L -48 8 Z" fill="#858C99" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- плюмаж-шлем (красная зубная щётка) -->
+    <rect x="-34" y="-252" width="72" height="14" rx="6" fill="#DDE3EA" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -36 -252 C -48 -300 -6 -330 30 -318 C 58 -306 66 -276 44 -252 Z" fill="#E8412C" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -22 -256 C -26 -290 0 -310 24 -304 M -6 -256 C -8 -282 10 -296 30 -290 M 10 -256 C 12 -274 24 -282 38 -276"
+      fill="none" stroke="#9E1E12" stroke-width="3" stroke-linecap="round"/>
+    
+    <circle cx="-27" cy="-176" r="19" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="-27" cy="-176" r="7.9799999999999995" fill="#1E1A2E"/>
+    <circle cx="-29" cy="-178" r="2.28" fill="#fff"/>
+    
+    <circle cx="22" cy="-180" r="14" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="22" cy="-180" r="5.88" fill="#1E1A2E"/>
+    <circle cx="20" cy="-182" r="1.68" fill="#fff"/>
+    <path d="M -46 -200 L -12 -186" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M 8 -190 L 36 -202" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -30 -118 Q 0 -150 30 -118 Z" fill="#1E1A2E" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M -18 -128 l 6 6 l 6 -7 l 6 6 l 6 -6 l 6 6" fill="none" stroke="#fff" stroke-width="3"/>
+  </g></g></svg><b>Ярость</b><i>«Парис!!!»</i></div>
+        <div class="em"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="-110 -340 220 360" width="220" height="360">
+  <g>
+  <g class="hector">
+    <!-- тело носка -->
+    <path d="M -46 0 L -50 -150 Q -52 -235 10 -238 Q 66 -236 62 -170 L 58 -110 Q 54 -60 46 0 Z"
+      fill="#A3A9B4" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- пятка-тень -->
+    <path d="M 58 -110 Q 74 -150 60 -190" fill="none" stroke="#858C99" stroke-width="8"/>
+    <!-- полосы -->
+    <path d="M -47 -28 L 47 -28 L 48 -48 L -47 -48 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -48 -66 L 50 -66 L 51 -80 L -48 -80 Z" fill="#B23A48" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- манжета -->
+    <path d="M -50 -6 L 50 -6 L 46 8 L -48 8 Z" fill="#858C99" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- плюмаж-шлем (красная зубная щётка) -->
+    <rect x="-34" y="-252" width="72" height="14" rx="6" fill="#DDE3EA" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -36 -252 C -48 -300 -6 -330 30 -318 C 58 -306 66 -276 44 -252 Z" fill="#E8412C" stroke="#1E1A2E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M -22 -256 C -26 -290 0 -310 24 -304 M -6 -256 C -8 -282 10 -296 30 -290 M 10 -256 C 12 -274 24 -282 38 -276"
+      fill="none" stroke="#9E1E12" stroke-width="3" stroke-linecap="round"/>
+    
+    <circle cx="-27" cy="-176" r="17" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="-31" cy="-183" r="7.14" fill="#1E1A2E"/>
+    <circle cx="-33" cy="-185" r="2.04" fill="#fff"/>
+    
+    <circle cx="22" cy="-180" r="12" fill="#fff" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="19" cy="-185" r="5.04" fill="#1E1A2E"/>
+    <circle cx="17" cy="-187" r="1.44" fill="#fff"/>
+    <path d="M -30 -158 q -6 14 0 20 q 6 -6 0 -20 Z" fill="#5CA8FF" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+    <path d="M -26 -116 Q 0 -138 26 -116" fill="none" stroke="#1E1A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g></g></svg><b>Трагедия</b><i>«Я сражался под Троей…»</i></div>
+      </div>
+      <div class="info">
+        <div><b>Образ:</b> серый носок с бордовыми полосами, приклеенные глаза разного размера, полуприкрытые веки — вечное презрение.</div>
+        <div><b>Фишка:</b> «шлем героя Трои» — красный плюмаж из зубной щётки, приклеенный на макушку.</div>
+      </div>
+      <div class="pal"><span class="sw"><i style="background:#E3B23C"></i>Халат #E3B23C</span><span class="sw"><i style="background:#2F6F73"></i>Рубашка #2F6F73</span><span class="sw"><i style="background:#C0392B"></i>Галстук #C0392B</span><span class="sw"><i style="background:#3B3355"></i>Брюки #3B3355</span><span class="sw"><i style="background:#F2C29B"></i>Кожа #F2C29B</span><span class="sw"><i style="background:#A3A9B4"></i>Носок #A3A9B4</span><span class="sw"><i style="background:#B23A48"></i>Полосы #B23A48</span><span class="sw"><i style="background:#E8412C"></i>Плюмаж #E8412C</span><span class="sw"><i style="background:#1E1A2E"></i>Контур #1E1A2E</span></div>
+    </div>
+  </div>
+</div></div></body></html>
