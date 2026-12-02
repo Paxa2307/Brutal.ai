@@ -20,7 +20,7 @@ raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', src, '-ac', '1', '-a
 a = np.frombuffer(raw, np.float32).copy()
 
 log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af',
-                      'silencedetect=n=-42dB:d=0.25', '-f', 'null', '-'],
+                      'silencedetect=n=-42dB:d=0.22', '-f', 'null', '-'],
                      capture_output=True, text=True).stderr
 starts, ends = [], []
 for line in log.splitlines():
@@ -30,9 +30,9 @@ for line in log.splitlines():
         ends.append(float(line.split('silence_end:')[1].split()[0]))
 sil = list(zip(starts, ends))
 
-DEFAULT_KEEP = 0.20
+DEFAULT_KEEP = 0.24
 # video04: hook beat, the "Но…" stop (long, padded), the closing lines
-KEEP = {0.30: 0.12, 66.43: 0.30, 67.54: 1.30, 84.89: 0.35, 86.69: 0.40, 87.86: 0.15}
+KEEP = {63.43: 0.32, 64.26: 1.30, 78.33: 0.40, 80.02: 0.30, 81.65: 0.40}
 
 
 def keep_for(s):

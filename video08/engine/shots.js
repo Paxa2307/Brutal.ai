@@ -1,7 +1,7 @@
 // Video 08 — «Самое опасное животное — вы» (гиганты).
 // finalize() snaps every cut to the 8th-note grid of the 125 BPM score and
 // auto-splits long image shots with a punch-in cut on the beat.
-const BEAT_S = 0.5, GRID = BEAT_S / 2, END = 76.8;
+const BEAT_S = 0.5, GRID = BEAT_S / 2, END = 84.4;
 const I = (src, o = {}) => ({ type: 'img', src, x: 540, y: 820, h: 900, enter: 'pop', ...o });
 const ST = (str, o = {}) => ({ type: 'stamp', str, at: 0.15, size: 96, ...o });
 const T = (str, o = {}) => ({ type: 'text', str, serif: true, size: 120, y: 760, enter: 'blur', ...o });
@@ -86,7 +86,26 @@ const RAW = [
 ];
 
 const SPLITTABLE = new Set(['img', 'stamp', 'vf', 'rays']);
+// Re-time shots written for the old voiceover onto the new one (word-anchored map).
+function RT(t) {
+  if (typeof TIMEMAP === 'undefined') return t;
+  const M = TIMEMAP;
+  if (t <= M[0][0]) return t - M[0][0] + M[0][1];
+  for (let i = 1; i < M.length; i++) if (t <= M[i][0]) { const [a0, b0] = M[i - 1], [a1, b1] = M[i]; return b0 + (t - a0) * (b1 - b0) / (a1 - a0); }
+  const L = M[M.length - 1]; return t - L[0] + L[1];
+}
+function retime(raw) {
+  for (const sh of raw) {
+    const s0 = sh.s, s1 = RT(s0);
+    const rel = v => +(RT(s0 + v) - s1).toFixed(3);
+    for (const k of ['shake', 'flashAt', 'glitchAt']) if (sh[k]) sh[k] = sh[k].map(rel);
+    sh.els = sh.els.map(e => { const o = { ...e }; for (const k of ['at', 'out', 'until', 'hlAt', 'fadeAt']) if (o[k] !== undefined && o[k] > 0) o[k] = rel(o[k]); return o; });
+    sh.s = +s1.toFixed(3);
+  }
+  return raw;
+}
 function finalize(raw) {
+  raw = retime(raw);
   const snap = s => (s === 0 ? 0 : Math.round(s / GRID) * GRID);
   const out = [];
   raw.forEach((sh, i) => {
@@ -112,5 +131,5 @@ function finalize(raw) {
   return out;
 }
 const SHOTS_DEF = finalize(RAW);
-const PULSE_DEF = [[5.6, 35.4], [56.52, 69.9]];
+const PULSE_DEF = [[5.6, 35.4], [56.52, 69.9]].map(([a, b]) => [RT(a), RT(b)]);
 const TITLE_DEF = { until: 2.0, y: 300, lines: [['САМОЕ ОПАСНОЕ', false, 92], ['ЖИВОТНОЕ — ВЫ', true, 140]] };

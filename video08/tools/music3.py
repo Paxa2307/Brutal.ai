@@ -23,6 +23,17 @@ BAR = 4 * B
 rng = np.random.default_rng(11)
 
 # ----------------------------------------------------------------- arrangement (video08 timeline)
+import os as _os
+_TM = json.load(open(f'{OUT}/timemap.json')) if _os.path.exists(f'{OUT}/timemap.json') else None
+
+
+def RT(t):
+    if not _TM or t >= DUR:
+        return t
+    o, n = zip(*_TM)
+    return float(np.interp(t, o, n))
+
+
 SECTIONS = [
     (0.00, 5.60, 'HOOK'),
     (5.60, 16.20, 'PARADE'),
@@ -41,6 +52,16 @@ GIANT_HITS = [7.75, 9.24, 10.78, 12.41, 3.98]     # one hit per giant (+ «ди�
 NO_HITS = [14.26, 15.11, 15.82]                   # «ни клыков / когтей / брони»
 EXTINCT_HITS = [21.34, 23.51, 24.83, 25.95, 34.94, 50.72]
 SOFT_HITS = [1.16, 57.70, 72.14]
+
+
+SECTIONS = [(RT(a), RT(b) if b < DUR else b, n) for a, b, n in SECTIONS]
+BIG_HITS = [RT(x) for x in BIG_HITS]
+HOPE_HIT, FINAL_HIT = RT(HOPE_HIT), RT(FINAL_HIT)
+GIANT_HITS = [RT(x) for x in GIANT_HITS]
+NO_HITS = [RT(x) for x in NO_HITS]
+EXTINCT_HITS = [RT(x) for x in EXTINCT_HITS]
+SOFT_HITS = [RT(x) for x in SOFT_HITS]
+RISERS = [RT(16.20), RT(35.46)]
 
 
 def mtof(m):
@@ -389,8 +410,8 @@ for h in EXTINCT_HITS:
 for h in SOFT_HITS:
     place(drums, TB, h, 0.6)
     place(fx, crash(1.5), h, 0.25)
-place(fx, riser(1.4), 16.20 - 1.4, 0.35)
-place(fx, riser(1.0), 35.46 - 1.0, 0.3)
+place(fx, riser(1.4), RISERS[0] - 1.4, 0.35)
+place(fx, riser(1.0), RISERS[1] - 1.0, 0.3)
 
 # ----------------------------------------------------------------- sidechain, reverb, levels
 sc = np.ones(N)
