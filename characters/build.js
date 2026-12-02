@@ -31,31 +31,42 @@ const S4 = `stroke="${C.ink}" stroke-width="4" stroke-linejoin="round" stroke-li
 // Рисуется в собственной системе координат: низ (манжета) у (0,0), голова вверх.
 // mood: smug | rage | tragic | sneer
 function hectorParts(mood = 'sneer') {
+  // взгляд всегда злой и высокомерный: косые тяжёлые веки (внутренний угол ниже),
+  // брови «домиком наоборот», зрачки смотрят свысока вниз/вбок
+  // ok/ik — высота века у внешнего/внутреннего угла (доля радиуса, + выше центра)
   const eyes = {
-    sneer:  { l: { r: 17, px: 4, py: 3 }, r: { r: 12, px: -3, py: 2 }, lid: true },
-    smug:   { l: { r: 17, px: 5, py: -2 }, r: { r: 12, px: 4, py: -2 }, lid: true },
-    rage:   { l: { r: 19, px: 0, py: 0 }, r: { r: 14, px: 0, py: 0 }, lid: false, brow: true },
-    tragic: { l: { r: 17, px: -4, py: -7 }, r: { r: 12, px: -3, py: -5 }, lid: false, tear: true },
+    sneer:  { l: { r: 17, px: 5, py: 6 },  r: { r: 12, px: 3, py: 4 },  ok: 0.15, ik: -0.4, bt: 10 },
+    smug:   { l: { r: 17, px: 7, py: 5 },  r: { r: 12, px: 5, py: 4 },  ok: 0.05, ik: -0.5, bt: 8 },
+    rage:   { l: { r: 19, px: 2, py: 3 },  r: { r: 14, px: -2, py: 3 }, ok: 0.75, ik: 0.0,  bt: 14, tiny: true },
+    tragic: { l: { r: 17, px: -3, py: 6 }, r: { r: 12, px: -2, py: 4 }, ok: 0.45, ik: -0.1, bt: 9, tear: true },
   }[mood];
   const mouth = {
-    sneer:  `<path d="M -32 -128 Q -6 -118 26 -136" fill="none" ${S4}/>`,
-    smug:   `<path d="M -32 -132 Q 0 -114 30 -134" fill="none" ${S4}/><path d="M 24 -138 l 10 -4" ${S4}/>`,
-    rage:   `<path d="M -30 -118 Q 0 -150 30 -118 Z" fill="${C.ink}" ${S4}/><path d="M -18 -128 l 6 6 l 6 -7 l 6 6 l 6 -6 l 6 6" fill="none" stroke="#fff" stroke-width="3"/>`,
-    tragic: `<path d="M -26 -116 Q 0 -138 26 -116" fill="none" ${S4}/>`,
+    sneer:  `<path d="M -32 -122 Q -6 -118 26 -134" fill="none" ${S4}/><path d="M 22 -136 l 8 -6" ${S4}/>`,
+    smug:   `<path d="M -32 -130 Q 0 -114 30 -136" fill="none" ${S4}/><path d="M 24 -140 l 10 -4" ${S4}/>`,
+    rage:   `<path d="M -30 -116 Q 0 -150 30 -116 Z" fill="${C.ink}" ${S4}/><path d="M -18 -126 l 6 6 l 6 -7 l 6 6 l 6 -6 l 6 6" fill="none" stroke="#fff" stroke-width="3"/>`,
+    tragic: `<path d="M -26 -114 Q 0 -134 26 -114" fill="none" ${S4}/>`,
   }[mood];
 
-  const eye = (cx, cy, e, flip) => `
-    <circle cx="${cx}" cy="${cy}" r="${e.r}" fill="#fff" ${S4}/>
-    <circle cx="${cx + e.px}" cy="${cy + e.py}" r="${e.r * 0.42}" fill="${C.ink}"/>
-    <circle cx="${cx + e.px - 2}" cy="${cy + e.py - 2}" r="${e.r * 0.12}" fill="#fff"/>`;
-
-  const lid = eyes.lid
-    ? `<path d="M -44 -176 A 17 17 0 0 1 -10 -176 Z" fill="${C.sock}" ${S4}/>
-       <path d="M 10 -180 A 12 12 0 0 1 34 -180 Z" fill="${C.sock}" ${S4}/>` : '';
-  const brow = eyes.brow
-    ? `<path d="M -46 -200 L -12 -186" ${S}/><path d="M 8 -190 L 36 -202" ${S}/>` : '';
+  // side: -1 левый глаз (внутренний угол справа), +1 правый (внутренний угол слева)
+  const eye = (cx, cy, e, side, id) => {
+    const outerX = cx + side * (e.r + 4), innerX = cx - side * (e.r + 4);
+    const oy = cy - e.r * eyes.ok, iy = cy - e.r * eyes.ik;
+    const pr = e.r * (eyes.tiny ? 0.26 : 0.38);
+    const browOff = eyes.bt;
+    return `
+    <clipPath id="hc-${id}"><circle cx="${cx}" cy="${cy}" r="${e.r}"/></clipPath>
+    <circle cx="${cx}" cy="${cy}" r="${e.r}" fill="#fff"/>
+    <circle cx="${cx + e.px}" cy="${cy + e.py}" r="${pr}" fill="${C.ink}"/>
+    <circle cx="${cx + e.px - 1.5}" cy="${cy + e.py - 1.5}" r="${pr * 0.3}" fill="#fff"/>
+    <path d="M ${outerX} ${cy - e.r - 6} L ${innerX} ${cy - e.r - 6} L ${innerX} ${iy} L ${outerX} ${oy} Z"
+      fill="${C.sockShade}" clip-path="url(#hc-${id})"/>
+    <path d="M ${outerX} ${oy} L ${innerX} ${iy}" stroke="${C.ink}" stroke-width="4" clip-path="url(#hc-${id})"/>
+    <circle cx="${cx}" cy="${cy}" r="${e.r}" fill="none" ${S4}/>
+    <path d="M ${outerX + side * 4} ${oy - browOff - 4} L ${innerX - side * 2} ${iy - browOff + 2}"
+      stroke="${C.ink}" stroke-width="${eyes.tiny ? 9 : 7}" stroke-linecap="round"/>`;
+  };
   const tear = eyes.tear
-    ? `<path d="M -30 -158 q -6 14 0 20 q 6 -6 0 -20 Z" fill="${C.lensB}" ${S4} stroke-width="3"/>` : '';
+    ? `<path d="M -30 -158 q -6 14 0 20 q 6 -6 0 -20 Z" fill="#8EC5FF" stroke="${C.ink}" stroke-width="3"/>` : '';
 
   return `
   <g class="hector">
@@ -79,9 +90,9 @@ function hectorParts(mood = 'sneer') {
     <path d="M 40 -220 q 14 -10 8 -24 q -4 -8 6 -14" fill="none" stroke="${C.sockShade}" stroke-width="3" stroke-linecap="round"/>
     <!-- штопка -->
     <path d="M -36 -104 l 16 8 M -36 -96 l 16 -8 M -28 -108 l 0 16" stroke="${C.stripe}" stroke-width="3" stroke-linecap="round"/>
-    ${eye(-27, -176, eyes.l)}
-    ${eye(22, -180, eyes.r)}
-    ${lid}${brow}${tear}
+    ${eye(-27, -176, eyes.l, -1, mood + 'L')}
+    ${eye(22, -180, eyes.r, 1, mood + 'R')}
+    ${tear}
     ${mouth}
   </g>`;
 }
@@ -300,7 +311,7 @@ const sheet = `<!doctype html><html lang="ru"><head><meta charset="utf-8">
   .sw i{width:26px;height:26px;border-radius:8px;border:2px solid #0004;display:inline-block}
 </style></head><body><div class="wrap">
 <h1>Доктор <span>Шпиндель</span> и носок Гектор</h1>
-<div class="sub">Лист персонажей · эскизы v2 · плоская 2D-«вырезная» анимация</div>
+<div class="sub">Лист персонажей · эскизы v3 · плоская 2D-«вырезная» анимация</div>
 <div class="grid">
   <div class="card hero">${inline('spindel_full.svg')}</div>
   <div>
@@ -323,10 +334,10 @@ const sheet = `<!doctype html><html lang="ru"><head><meta charset="utf-8">
         <div class="em">${inline('hector_sneer.svg')}<b>Презрение</b><i>базовое состояние</i></div>
         <div class="em">${inline('hector_smug.svg')}<b>Подкол</b><i>«Как в браке»</i></div>
         <div class="em">${inline('hector_rage.svg')}<b>Ярость</b><i>«Где мой брат?!»</i></div>
-        <div class="em">${inline('hector_tragic.svg')}<b>Трагедия</b><i>«Меня даже не стирали…»</i></div>
+        <div class="em">${inline('hector_tragic.svg')}<b>Злая обида</b><i>«Меня даже не стирали…»</i></div>
       </div>
       <div class="info">
-        <div><b>Образ:</b> поношенный серый носок с бордовыми полосами, приклеенные глаза разного размера, полуприкрытые веки — вечное презрение.</div>
+        <div><b>Образ:</b> поношенный серый носок с бордовыми полосами, приклеенные глаза разного размера под тяжёлыми косыми веками, сведённые брови, взгляд свысока — злой и высокомерный всегда, даже когда ему грустно.</div>
         <div><b>Фишки:</b> пятна, штопка и дырка с торчащей ниткой. Ищет пропавшего брата-близнеца, сбежавшего через стиральную машину.</div>
       </div>
       <div class="pal">${Object.entries({ Халат: C.coat, Рубашка: C.shirt, Галстук: C.tie, Брюки: C.pants, Кожа: C.skin, Носок: C.sock, Полосы: C.stripe, Контур: C.ink }).map(([k, v]) => `<span class="sw"><i style="background:${v}"></i>${k} ${v}</span>`).join('')}</div>
