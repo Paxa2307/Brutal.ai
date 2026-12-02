@@ -230,6 +230,8 @@ def main():
             add(sfx, sfx_whoosh(), int((ev['start'] - 0.2) * SR), 0.35)
         if ev['stamp']:
             add(sfx, sfx_stamp(), int((ev['start'] + 0.38) * SR), 0.5)
+        for name, at in parse_sfx(ev):
+            add(sfx, SFX[name](), int(at * SR), SFX_GAIN.get(name, 0.4))
         if ev['sfx'] == 'drama':
             add(sfx, sfx_drama(), int((ev['start'] + ev['dur'] - 0.1) * SR), 0.45)
         if ev['sfx'] == 'rim':
@@ -243,6 +245,40 @@ def main():
     json.dump(dict(fps=FPS, total=round(total, 3), badge=script.get('badge', ''), lines=tl),
               open(os.path.join(OUT, 'timeline.json'), 'w'), ensure_ascii=False)
     print(f'итого {total:.1f} c')
+
+
+def parse_sfx(ev):
+    """sfx: строка или список вида "beep@end", "ding@0.6f" (доля реплики), "beep@1.2" (сек от начала)."""
+    v = ev.get('sfx')
+    items = v if isinstance(v, list) else ([v] if isinstance(v, str) and '@' in v else [])
+    out = []
+    for it in items:
+        name, _, at = it.partition('@')
+        if at == 'end':
+            t = ev['start'] + ev['dur'] + 0.15
+        elif at.endswith('f'):
+            t = ev['start'] + ev['dur'] * float(at[:-1])
+        else:
+            t = ev['start'] + float(at)
+        out.append((name, t))
+    return out
+
+
+def sfx_beep():
+    n = int(0.32 * SR); t = np.arange(n) / SR
+    env = np.minimum(1, t / 0.01) * np.minimum(1, (t[-1] - t) / 0.03)
+    return 0.6 * np.sign(np.sin(2 * np.pi * 1320 * t)) * env * 0.5 + 0.5 * np.sin(2 * np.pi * 1320 * t) * env
+
+
+def sfx_ding():
+    n = int(0.9 * SR); t = np.arange(n) / SR
+    spring = np.sin(2 * np.pi * (420 + 200 * np.exp(-t / 0.05)) * t) * np.exp(-t / 0.12)
+    bell = sum(np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, d in [(1760, 0.5), (2640, 0.3), (3520, 0.2)])
+    return 0.5 * spring + 0.35 * bell
+
+
+SFX = {'beep': sfx_beep, 'ding': sfx_ding, 'pop': sfx_pop, 'whoosh': sfx_whoosh}
+SFX_GAIN = {'beep': 0.28, 'ding': 0.5}
 
 
 def sfx_stamp():
