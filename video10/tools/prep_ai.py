@@ -13,7 +13,7 @@ from scipy import ndimage as ndi
 
 GREEN = np.array([60, 230, 110], np.float32) / 255.0
 INVERT = set()
-SCENES = {'g_badwater_run', 'g_badwater_run_v', 'g_badwater_water', 'g_badwater_finish', 'g_cargo_net', 'g_pullups_tv', 'g_ironman_finish', 'g_portrait', 'g_run_shirtless', 'v12_18_mountain', 'v12_12_death_valley', 'v12_10_night_road', 'v12_07_log_pt', 'v12_06_surf_torture', 'v12_04_exterminator'}
+SCENES = {'g_before', 'g_before_after', 'g_desert_run', 'g_badwater_run', 'g_badwater_run_v', 'g_badwater_water', 'g_badwater_finish', 'g_cargo_net', 'g_pullups_tv', 'g_ironman_finish', 'g_portrait', 'g_run_shirtless', 'v12_18_mountain', 'v12_12_death_valley', 'v12_10_night_road', 'v12_07_log_pt', 'v12_06_surf_torture', 'v12_04_exterminator'}
 MAXSIDE = 1500
 
 

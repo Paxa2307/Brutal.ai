@@ -5,3 +5,8 @@
 - g_ironman_finish — DVIDS 121713 (30th Ford Ironman World Championship, 2008)
 - g_portrait, g_run_shirtless — crops of DVIDS 4937586 (All Hands "The Toughest Man Alive", 2018)
 Использование изображений DoD не означает одобрения со стороны Минобороны США.
+
+Фото от пользователя (источник не установлен, авторские права — у правообладателей; используются по решению владельца канала):
+- g_before — Гоггинс до похудения
+- g_before_after — «до / после»
+- g_desert_run — бег в пустыне (возможно, сгенерировано ИИ)

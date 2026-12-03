@@ -20,13 +20,13 @@ const RAW = [
   { s: 5.19, bg: 'black', fx: 'zoom', formulas: false, els: [FULL('g_badwater_water', { x: 900, y: 900, h: 1500 })], nosplit: true },
   // ---------------- who he was
   { s: 6.17, bg: 'black', fx: 'flash', formulas: false, els: [FULL('g_portrait', { y: 900, h: 1700 }), T('ДЭВИД ГОГГИНС', { size: 70, y: 1180, serif: false, at: 0.3, enter: 'blur', sub: 'NAVY SEAL · УЛЬТРАМАРАФОНЕЦ', subSize: 34 })], z0: 1.0, z1: 1.06, nosplit: true },
-  { s: 7.35, bg: 'black', fx: 'cut', els: [I('v12_05_scale', { h: 900, y: 760, alpha: 0.3, enter: 'none' }), N({ from: 0, to: 135, dur: 1.0, sub: 'КИЛОГРАММОВ', at: 0.9 })], nosplit: true, shake: [1.9] },
+  { s: 7.35, bg: 'black', fx: 'cut', els: [PH('g_before', { h: 740, y: 600, rot: -2 }), N({ from: 0, to: 135, dur: 1.0, sub: 'КИЛОГРАММОВ', at: 0.9, y: 1160, size: 190, bands: false })], nosplit: true, shake: [1.9] },
   { s: 10.06, bg: 'black', fx: 'blur', formulas: false, els: [FULL('v12_04_exterminator', { x: 430, y: 960 })], z0: 1.0, z1: 1.08, nosplit: true },
   { s: 10.70, bg: 'black', fx: 'glitch', els: [I('v12_03_cockroach', { h: 950, drot: 12 })], nosplit: true },
   { s: 11.92, bg: 'black', fx: 'cut', els: [I('v12_17_statue_rise', { h: 760, alpha: 0.9 })], nosplit: true },
   { s: 13.81, bg: 'black', fx: 'glitch', els: [I('v12_17_statue_rise', { h: 760, enter: 'none' }), ST('NULLA SPES', { at: 0.7, y: 1150 })], shake: [0.7], nosplit: true },
   // ---------------- the transformation
-  { s: 15.41, bg: 'black', fx: 'whip', els: [I('v12_05_scale', { h: 900, y: 760, alpha: 0.3, enter: 'none' }), N({ from: 135, to: 87, dur: 1.4, sub: 'КИЛОГРАММОВ', at: 0.4 })], nosplit: true },
+  { s: 15.41, bg: 'black', fx: 'whip', els: [PH('g_before_after', { h: 600, y: 620, rot: 2 }), N({ from: 0, to: 48, dur: 1.2, fmt: v => '−' + Math.round(v), sub: 'КИЛОГРАММОВ', at: 0.4, y: 1160, size: 200, bands: false })], nosplit: true },
   { s: 17.22, bg: 'green', fx: 'gflash', els: [N({ from: 0, to: 3, dur: 0.4, sub: 'МЕСЯЦА', size: 360 })], nosplit: true },
   { s: 18.03, bg: 'black', fx: 'flash', formulas: false, els: [FULL('g_cargo_net', { x: 120, y: 960 })], z0: 1.0, z1: 1.08, nosplit: true },
   // ---------------- Hell Week
@@ -50,7 +50,7 @@ const RAW = [
   { s: 43.39, bg: 'green', fx: 'gflash', els: [N({ from: 0, to: 19, dur: 0.6, sub: 'ЧАСОВ', size: 360 })], shake: [0.6], nosplit: true },
   // ---------------- Badwater (real photos)
   { s: 45.01, bg: 'black', fx: 'flash', formulas: false, els: [FULL('v12_12_death_valley', { x: 540, y: 960 })], z0: 1.0, z1: 1.08, nosplit: true },
-  { s: 46.02, bg: 'black', fx: 'cut', els: [PH('g_badwater_run', { rot: 2 }), N({ from: 0, to: 217, dur: 0.8, sub: 'КМ', y: 1300, size: 200, at: 0.4, bands: false })], nosplit: true },
+  { s: 46.02, bg: 'black', fx: 'cut', els: [PH('g_badwater_run', { h: 620, y: 620, rot: 2 }), N({ from: 0, to: 217, dur: 0.8, sub: 'КИЛОМЕТРОВ', y: 1160, size: 190, at: 0.4, bands: false })], nosplit: true },
   { s: 48.50, bg: 'black', fx: 'glitch', els: [PH('g_badwater_water', { rot: -2 }), ST('+50°', { at: 0.4, y: 1250, size: 130 })], shake: [0.4], nosplit: true },
   // ---------------- the hole in the heart
   { s: 49.81, bg: 'black', fx: 'blur', formulas: false, els: [I('v12_13_heart_hole', { h: 1000, pulse: true })], nosplit: true },
@@ -79,7 +79,7 @@ const RAW = [
   // ---------------- DROP
   { s: 76.25, nosnap: true, bg: 'black', fx: 'flash', formulas: false, els: [FULL('v12_18_mountain', { x: 540, y: 960 })], shake: [0.02], z0: 1.0, z1: 1.08, nosplit: true },
   { s: 76.75, bg: 'green', fx: 'flash', els: [{ type: 'rays', y: 820 }, I('v12_01_statue_runner', { h: 1250, y: 860 }), ST('ULTRA', { at: 0.1, y: 1250, size: 130 })], shake: [0.1], nosplit: true },
-  { s: 78.55, bg: 'black', fx: 'whip', formulas: false, els: [FULL('g_badwater_run_v', { x: 540, y: 960, h: 1800 })], nosplit: true },
+  { s: 78.55, bg: 'black', fx: 'whip', formulas: false, els: [FULL('g_desert_run', { x: 540, y: 960, h: 1920 })], z0: 1.0, z1: 1.08, nosplit: true },
   { s: 80.81, bg: 'black', fx: 'flash', formulas: false, els: [PH('g_ironman_finish', { h: 1100, rot: -2 })], nosplit: true },
   { s: 81.81, bg: 'black', fx: 'glitch', els: [I('v12_17_statue_rise', { h: 760 }), ST('НЕ КОНЕЦ', { at: 0.3, y: 1150, size: 110 })], shake: [0.3], nosplit: true },
   { s: 83.14, nosnap: true, bg: 'green', fx: 'flash', els: [{ type: 'rays', y: 820 }, PH('g_badwater_finish', { rot: 2, enter: 'none' }), ST('40%', { at: 0.1, y: 1110, size: 160 })], shake: [0.1], nosplit: true, z0: 1.0, z1: 1.04 },

@@ -171,9 +171,9 @@ E.num = (c, e, lt, d, t) => {
   c.save(); c.globalAlpha = clamp((lt - (e.at || 0)) / 0.08);
   c.font = `900 ${size}px "PF"`; c.textAlign = 'center';
   const col = e.color || GREEN;
-  if (e.bands !== false) { const w = c.measureText(txt).width + 60; bands(c, 540, y - size * 0.85, w); bands(c, 540, y + (e.sub ? Math.max(80, size * 0.4) + 30 : 40), w); }
+  if (e.bands !== false) { const w = c.measureText(txt).width + 60; bands(c, 540, y - size * 0.85, w); bands(c, 540, y + (e.sub ? Math.max(80, size * 0.45 + 20) + 30 : 40), w); }
   if (col === GREEN) glowText(c, txt, 540, y, col, 50); else { c.fillStyle = col; c.fillText(txt, 540, y); }
-  if (e.sub) { c.font = '900 54px "PF"'; c.fillStyle = col; c.fillText(e.sub, 540, y + Math.max(80, size * 0.4)); }
+  if (e.sub) { c.font = '900 54px "PF"'; c.fillStyle = col; c.fillText(e.sub, 540, y + Math.max(80, size * 0.45 + 20)); }
   c.restore();
 };
 
