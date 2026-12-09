@@ -5,7 +5,7 @@ const fs = require('fs'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const FPS = 30;
 const caps = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/captions.json')));
-const DURATION = +(process.env.DUR || 84.7);
+const DURATION = +(process.env.DUR || 89.3);
 const images = fs.readdirSync(path.join(ROOT, 'build/art')).filter(f => f.endsWith('.png')).map(f => f.slice(0, -4));
 
 async function openPage(browser) {

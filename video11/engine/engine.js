@@ -167,13 +167,13 @@ E.num = (c, e, lt, d, t) => {
   const k = eo((lt - (e.at || 0)) / (e.dur || 0.8)); if (lt < (e.at || 0)) return;
   const v = lerp(e.from ?? 0, e.to, k);
   const txt = (e.fmt ? e.fmt(v) : Math.round(v).toLocaleString('ru-RU').replace(/ /g, ' ')) + (e.suffix || '');
-  const y = e.y || 820, size = e.size || 300;
+  const y = e.y || 820, size = e.size || 300, X = e.x || 540;
   c.save(); c.globalAlpha = clamp((lt - (e.at || 0)) / 0.08);
   c.font = `900 ${size}px "PF"`; c.textAlign = 'center';
   const col = e.color || GREEN;
-  if (e.bands !== false) { const w = c.measureText(txt).width + 60; bands(c, 540, y - size * 0.85, w); bands(c, 540, y + (e.sub ? Math.max(80, size * 0.45 + 20) + 30 : 40), w); }
-  if (col === GREEN) glowText(c, txt, 540, y, col, 50); else { c.fillStyle = col; c.fillText(txt, 540, y); }
-  if (e.sub) { c.font = '900 54px "PF"'; c.fillStyle = col; c.fillText(e.sub, 540, y + Math.max(80, size * 0.45 + 20)); }
+  if (e.bands !== false) { const w = c.measureText(txt).width + 60; bands(c, X, y - size * 0.85, w); bands(c, X, y + (e.sub ? Math.max(80, size * 0.45 + 20) + 30 : 40), w); }
+  if (col === GREEN) glowText(c, txt, X, y, col, 50); else { c.fillStyle = col; c.fillText(txt, X, y); }
+  if (e.sub) { c.font = '900 54px "PF"'; c.fillStyle = col; c.fillText(e.sub, X, y + Math.max(80, size * 0.45 + 20)); }
   c.restore();
 };
 
@@ -541,6 +541,43 @@ E.signal = (c, e, lt, d, t) => {
 
 E.fill = (c, e, lt) => { c.save(); c.globalAlpha = e.a ?? 1; c.fillStyle = e.color; c.fillRect(0, 0, W, H); c.restore(); };
 
+// heart-monitor trace: the pen sweeps left->right; beats where tau (trace time) is inside e.beats,
+// flat line elsewhere. e.irregular = arrhythmia (random intervals and heights).
+const ecgShape = ph => {
+  if (ph < 0.08) return 0.12 * Math.sin(Math.PI * ph / 0.08);
+  if (ph < 0.12) return 0;
+  if (ph < 0.15) return -0.15 * (ph - 0.12) / 0.03;
+  if (ph < 0.18) return -0.15 + 1.15 * (ph - 0.15) / 0.03;
+  if (ph < 0.22) return 1 - 1.4 * (ph - 0.18) / 0.04;
+  if (ph < 0.25) return -0.4 + 0.4 * (ph - 0.22) / 0.03;
+  if (ph < 0.35) return 0;
+  if (ph < 0.5) return 0.25 * Math.sin(Math.PI * (ph - 0.35) / 0.15);
+  return 0;
+};
+E.ecg = (c, e, lt, d, t) => {
+  const y0 = e.y || 820, x0 = 40, x1 = 1040, sp = e.speed || 520, amp = e.amp || 260, per = e.period || 0.6;
+  let beatT = [];
+  for (const [a, b] of e.beats || []) {
+    if (e.irregular) { const r = rng(17); let q = a; while (q < b) { beatT.push([q, 0.5 + r() * 0.8]); q += per * (0.35 + r() * 1.3); } }
+    else for (let q = a; q < b; q += per) beatT.push([q, 1]);
+  }
+  const val = tau => { let v = 0; for (const [q, h] of beatT) { const ph = tau - q; if (ph >= 0 && ph < 0.5) v += ecgShape(ph) * h; } return v; };
+  const head = Math.min(x1, x0 + lt * sp);
+  c.save(); c.globalAlpha = clamp(lt / 0.08);
+  // monitor grid
+  c.strokeStyle = 'rgba(59,224,106,0.13)'; c.lineWidth = 2;
+  for (let x = x0; x <= x1; x += 50) { c.beginPath(); c.moveTo(x, y0 - 360); c.lineTo(x, y0 + 360); c.stroke(); }
+  for (let y = y0 - 350; y <= y0 + 350; y += 50) { c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); }
+  c.strokeStyle = GREEN; c.lineWidth = 7; c.lineJoin = 'round'; c.shadowColor = GREEN; c.shadowBlur = 30;
+  c.beginPath();
+  for (let x = x0; x <= head; x += 3) { const y = y0 - val((x - x0) / sp) * amp; x === x0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+  c.stroke();
+  const hy = y0 - val((head - x0) / sp) * amp;
+  c.fillStyle = '#ffffff'; c.shadowBlur = 50; c.beginPath(); c.arc(head, hy, 11, 0, 7); c.fill();
+  if (e.label) { c.shadowBlur = 0; c.font = '900 64px "PF"'; c.textAlign = 'left'; c.fillStyle = GREEN; c.fillText(e.label, x0 + 20, y0 - 290); }
+  c.restore();
+};
+
 // ------------------------------------------------------------------ post effects
 function glitch(c, amount, seed) {
   const r = rng(seed);
@@ -606,7 +643,7 @@ function render(t, frame) {
   sc.save();
   let shx = 0, shy = 0;
   if (sh.shake) for (const s0 of sh.shake) { const k = lt - s0; if (k >= 0 && k < 0.35) { const r = rng(frame); const a = (1 - k / 0.35) * 22; shx += (r() - 0.5) * a; shy += (r() - 0.5) * a; } }
-  let zp = 1; for (const [a, b] of PULSE) if (t >= a && t < b) { const ph = (t % BEAT) / BEAT; zp = 1 + 0.022 * Math.exp(-ph * 7); }
+  let zp = 1; for (const [a, b] of PULSE) if (t >= a && t < b) { const ph = ((t - a) % BEAT) / BEAT; zp = 1 + 0.022 * Math.exp(-ph * 7); }
   sc.translate(540 + shx, 860 + shy); sc.scale(z * zp, z * zp); sc.translate(-540, -860);
   for (const e of sh.els || []) { if (e.until !== undefined && lt > e.until) continue; E[e.type](sc, e, lt, d, t); }
   sc.restore();

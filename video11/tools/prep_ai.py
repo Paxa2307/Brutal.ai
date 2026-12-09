@@ -13,7 +13,7 @@ from scipy import ndimage as ndi
 
 GREEN = np.array([60, 230, 110], np.float32) / 255.0
 INVERT = set()
-SCENES = {'g_before', 'g_before_after', 'g_desert_run', 'g_badwater_run', 'g_badwater_run_v', 'g_badwater_water', 'g_badwater_finish', 'g_cargo_net', 'g_pullups_tv', 'g_ironman_finish', 'g_portrait', 'g_run_shirtless', 'v12_18_mountain', 'v12_12_death_valley', 'v12_10_night_road', 'v12_07_log_pt', 'v12_06_surf_torture', 'v12_04_exterminator'}
+SCENES = {'v13_03_mountains', 'v13_05_ice_hole', 'v13_06_under_ice', 'v13_07_rescuers', 'v13_12_helicopter', 'v13_13_bypass', 'v13_18_sunrise'}
 MAXSIDE = 1500
 
 
@@ -91,7 +91,7 @@ def main():
         elif n in SCENES:
             res = np.dstack([tone, np.ones_like(L)])
         else:
-            a = cutout(L, holes=n in ('v12_14_pullup_bar', 'v12_08_bell'))
+            a = cutout(L, holes=n in ('v13_10_frog_jump',))
             res = glow_compose(tone, a)
         img = Image.fromarray((res * 255).astype(np.uint8), 'RGBA')
         bb = img.getbbox()
