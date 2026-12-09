@@ -1,3 +1,4 @@
 *.heard.txt
 scripts/*/render/
 scripts/*/music/*.wav
+__pycache__/
