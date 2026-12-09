@@ -1,0 +1,2506 @@
+[
+ {
+  "id": "cold_open_00",
+  "section": "cold_open",
+  "kind": "img",
+  "start": 0.0,
+  "end": 5.04,
+  "text": "Forty years from now, men will kneel when you enter a room."
+ },
+ {
+  "id": "cold_open_01",
+  "section": "cold_open",
+  "kind": "img",
+  "start": 5.04,
+  "end": 8.16,
+  "text": "They will call you tono — lord."
+ },
+ {
+  "id": "cold_open_02",
+  "section": "cold_open",
+  "kind": "img",
+  "start": 8.16,
+  "end": 13.424,
+  "text": "Your name will be written on land that feeds ten thousand people."
+ },
+ {
+  "id": "cold_open_03",
+  "section": "cold_open",
+  "kind": "img",
+  "start": 13.424,
+  "end": 19.6,
+  "text": "Tonight, you are seven years old. You are standing in cold water up to your knees."
+ },
+ {
+  "id": "cold_open_04",
+  "section": "cold_open",
+  "kind": "img",
+  "start": 19.6,
+  "end": 20.88,
+  "text": "And you are hungry."
+ },
+ {
+  "id": "ch01_00",
+  "section": "ch01",
+  "kind": "card",
+  "start": 20.88,
+  "end": 26.88,
+  "text": "Chapter One. The Mud."
+ },
+ {
+  "id": "ch01_01",
+  "section": "ch01",
+  "kind": "img",
+  "start": 26.88,
+  "end": 32.6,
+  "text": "Congratulations. You were born in Owari province, in a village with no name worth remembering."
+ },
+ {
+  "id": "ch01_02",
+  "section": "ch01",
+  "kind": "img",
+  "start": 32.6,
+  "end": 38.88,
+  "text": "Forty houses. One well. Rice fields in every direction, and none of them yours."
+ },
+ {
+  "id": "ch01_03",
+  "section": "ch01",
+  "kind": "img",
+  "start": 38.88,
+  "end": 44.32,
+  "text": "Your name is Jirō. Second son. There will be other names later."
+ },
+ {
+  "id": "ch01_04",
+  "section": "ch01",
+  "kind": "img",
+  "start": 44.32,
+  "end": 49.12,
+  "text": "Japan is at war with itself. It has been for almost a hundred years."
+ },
+ {
+  "id": "ch01_05",
+  "section": "ch01",
+  "kind": "img",
+  "start": 49.12,
+  "end": 52.64,
+  "text": "There is an emperor in Kyoto, but nobody listens to him."
+ },
+ {
+  "id": "ch01_06",
+  "section": "ch01",
+  "kind": "img",
+  "start": 52.64,
+  "end": 56.0,
+  "text": "There is a shogun, but nobody listens to him either."
+ },
+ {
+  "id": "ch01_07",
+  "section": "ch01",
+  "kind": "img",
+  "start": 56.0,
+  "end": 60.16,
+  "text": "The country belongs to whoever has the most spears this year."
+ },
+ {
+  "id": "ch01_08",
+  "section": "ch01",
+  "kind": "img",
+  "start": 60.16,
+  "end": 64.8,
+  "text": "None of that matters to you. What matters is rice."
+ },
+ {
+  "id": "ch01_09",
+  "section": "ch01",
+  "kind": "img",
+  "start": 64.8,
+  "end": 69.2,
+  "text": "Your family farms land that belongs to a samurai you have never seen."
+ },
+ {
+  "id": "ch01_10",
+  "section": "ch01",
+  "kind": "img",
+  "start": 69.2,
+  "end": 72.56,
+  "text": "Every autumn, his men come with baskets and a ledger."
+ },
+ {
+  "id": "ch01_11",
+  "section": "ch01",
+  "kind": "img",
+  "start": 72.56,
+  "end": 77.52,
+  "text": "They take four bags out of every ten. In a bad year, they take five."
+ },
+ {
+  "id": "ch01_12",
+  "section": "ch01",
+  "kind": "img",
+  "start": 77.52,
+  "end": 82.987,
+  "text": "They never take less. Your father is a quiet man with enormous hands."
+ },
+ {
+  "id": "ch01_13",
+  "section": "ch01",
+  "kind": "img",
+  "start": 82.987,
+  "end": 86.027,
+  "text": "He never hits you. He never praises you either."
+ },
+ {
+  "id": "ch01_14",
+  "section": "ch01",
+  "kind": "img",
+  "start": 86.027,
+  "end": 94.347,
+  "text": "He teaches you to push a seedling into the mud with one thumb — fast, a hand's width from the last one, a thousand times a day."
+ },
+ {
+  "id": "ch01_15",
+  "section": "ch01",
+  "kind": "img",
+  "start": 94.347,
+  "end": 99.84,
+  "text": "When your row comes out crooked, he doesn't shout. He pulls it up and says, \"Again.\""
+ },
+ {
+  "id": "ch01_16",
+  "section": "ch01",
+  "kind": "img",
+  "start": 99.84,
+  "end": 104.08,
+  "text": "That's the only lesson he ever gives you. Again."
+ },
+ {
+  "id": "ch01_17",
+  "section": "ch01",
+  "kind": "img",
+  "start": 104.08,
+  "end": 106.107,
+  "text": "At night your mother sews."
+ },
+ {
+  "id": "ch01_18",
+  "section": "ch01",
+  "kind": "img",
+  "start": 106.107,
+  "end": 111.2,
+  "text": "She makes you a tiny cloth bag on a string — an omamori, a charm."
+ },
+ {
+  "id": "ch01_19",
+  "section": "ch01",
+  "kind": "img",
+  "start": 111.2,
+  "end": 117.36,
+  "text": "Inside she puts one grain of rice. \"So you never forget what feeds you,\" she says."
+ },
+ {
+  "id": "ch01_20",
+  "section": "ch01",
+  "kind": "img",
+  "start": 117.36,
+  "end": 121.12,
+  "text": "You wear it around your neck. You don't take it off."
+ },
+ {
+  "id": "ch01_21",
+  "section": "ch01",
+  "kind": "img",
+  "start": 121.12,
+  "end": 123.44,
+  "text": "The boy in the next paddy is Kichi."
+ },
+ {
+  "id": "ch01_22",
+  "section": "ch01",
+  "kind": "img",
+  "start": 123.44,
+  "end": 128.8,
+  "text": "He's a year older, slow, stubborn, and the most honest person you will ever meet."
+ },
+ {
+  "id": "ch01_23",
+  "section": "ch01",
+  "kind": "img",
+  "start": 128.8,
+  "end": 135.0,
+  "text": "He has a little sister, Hana, who follows the two of you everywhere and throws mud at you when you ignore her."
+ },
+ {
+  "id": "ch01_24",
+  "section": "ch01",
+  "kind": "img",
+  "start": 135.0,
+  "end": 139.36,
+  "text": "You and Kichi have a plan. One day you'll own a field."
+ },
+ {
+  "id": "ch01_25",
+  "section": "ch01",
+  "kind": "img",
+  "start": 139.36,
+  "end": 145.12,
+  "text": "One field, together. On the dyke between your families' paddies there's a flat stone."
+ },
+ {
+  "id": "ch01_26",
+  "section": "ch01",
+  "kind": "img",
+  "start": 145.12,
+  "end": 149.76,
+  "text": "You scratch two marks on it with a sickle. One for him, one for you."
+ },
+ {
+  "id": "ch01_27",
+  "section": "ch01",
+  "kind": "img",
+  "start": 149.76,
+  "end": 155.227,
+  "text": "That's your field. It doesn't exist yet. You check the stone every day anyway."
+ },
+ {
+  "id": "ch01_28",
+  "section": "ch01",
+  "kind": "img",
+  "start": 155.227,
+  "end": 159.68,
+  "text": "When the tax men come, Kichi's father hides a bag of rice under the floor."
+ },
+ {
+  "id": "ch01_29",
+  "section": "ch01",
+  "kind": "img",
+  "start": 159.68,
+  "end": 162.96,
+  "text": "Kichi tells the tax men. Because they asked."
+ },
+ {
+  "id": "ch01_30",
+  "section": "ch01",
+  "kind": "img",
+  "start": 162.96,
+  "end": 165.6,
+  "text": "His family eats millet that whole winter."
+ },
+ {
+  "id": "ch01_31",
+  "section": "ch01",
+  "kind": "img",
+  "start": 165.6,
+  "end": 170.88,
+  "text": "You bring him half your rice every evening, behind the stone, where nobody can see."
+ },
+ {
+  "id": "ch01_32",
+  "section": "ch01",
+  "kind": "img",
+  "start": 170.88,
+  "end": 176.96,
+  "text": "He never thanks you. He just eats it, and the next day he works your row as well as his own."
+ },
+ {
+  "id": "ch01_33",
+  "section": "ch01",
+  "kind": "img",
+  "start": 176.96,
+  "end": 180.72,
+  "text": "The year you turn eight, the war walks through your village."
+ },
+ {
+  "id": "ch01_34",
+  "section": "ch01",
+  "kind": "img",
+  "start": 180.72,
+  "end": 186.08,
+  "text": "Soldiers from somewhere — you never learn which side — camp in your fields for two nights."
+ },
+ {
+  "id": "ch01_35",
+  "section": "ch01",
+  "kind": "img",
+  "start": 186.08,
+  "end": 189.44,
+  "text": "When they leave, the seedlings are trampled flat."
+ },
+ {
+  "id": "ch01_36",
+  "section": "ch01",
+  "kind": "img",
+  "start": 189.44,
+  "end": 193.28,
+  "text": "Your father stands in the ruined paddy for a long time."
+ },
+ {
+  "id": "ch01_37",
+  "section": "ch01",
+  "kind": "img",
+  "start": 193.28,
+  "end": 197.52,
+  "text": "Then he picks up a single seedling and pushes it back into the mud."
+ },
+ {
+  "id": "ch01_38",
+  "section": "ch01",
+  "kind": "img",
+  "start": 197.52,
+  "end": 200.624,
+  "text": "\"Again,\" he says."
+ },
+ {
+  "id": "ch01_39",
+  "section": "ch01",
+  "kind": "img",
+  "start": 200.624,
+  "end": 206.56,
+  "text": "You don't know it yet, but that is the last time you will see someone fix something by starting again."
+ },
+ {
+  "id": "ch02_00",
+  "section": "ch02",
+  "kind": "card",
+  "start": 206.56,
+  "end": 210.229,
+  "text": "Chapter Two. The Levy."
+ },
+ {
+  "id": "ch02_01",
+  "section": "ch02",
+  "kind": "img",
+  "start": 210.229,
+  "end": 214.88,
+  "text": "A peasant obeys the land. A conscript obeys the drum."
+ },
+ {
+  "id": "ch02_02",
+  "section": "ch02",
+  "kind": "img",
+  "start": 214.88,
+  "end": 219.04,
+  "text": "The lord needs men. A rider comes with a list."
+ },
+ {
+  "id": "ch02_03",
+  "section": "ch02",
+  "kind": "img",
+  "start": 219.04,
+  "end": 224.96,
+  "text": "Every household gives one son. Your older brother died of fever two winters ago."
+ },
+ {
+  "id": "ch02_04",
+  "section": "ch02",
+  "kind": "img",
+  "start": 224.96,
+  "end": 228.88,
+  "text": "Your father is too old. That leaves you."
+ },
+ {
+  "id": "ch02_05",
+  "section": "ch02",
+  "kind": "img",
+  "start": 228.88,
+  "end": 235.44,
+  "text": "Kichi's name is on the list too. The night before you leave, your father sits next to you outside the house."
+ },
+ {
+  "id": "ch02_06",
+  "section": "ch02",
+  "kind": "img",
+  "start": 235.44,
+  "end": 237.92,
+  "text": "For a long time he says nothing."
+ },
+ {
+  "id": "ch02_07",
+  "section": "ch02",
+  "kind": "img",
+  "start": 237.92,
+  "end": 244.52,
+  "text": "Then he takes your hand, turns it over, and looks at the calluses — the ones he gave you."
+ },
+ {
+  "id": "ch02_08",
+  "section": "ch02",
+  "kind": "img",
+  "start": 244.52,
+  "end": 248.4,
+  "text": "\"Come back,\" he says. \"The field will wait.\""
+ },
+ {
+  "id": "ch02_09",
+  "section": "ch02",
+  "kind": "img",
+  "start": 248.4,
+  "end": 254.6,
+  "text": "It's the longest thing he's ever said to you. Your mother checks that the omamori is still around your neck."
+ },
+ {
+  "id": "ch02_10",
+  "section": "ch02",
+  "kind": "img",
+  "start": 254.6,
+  "end": 260.32,
+  "text": "Hana, twelve now, runs after you to the edge of the village and stops at the stone on the dyke."
+ },
+ {
+  "id": "ch02_11",
+  "section": "ch02",
+  "kind": "img",
+  "start": 260.32,
+  "end": 264.942,
+  "text": "She doesn't wave. She just stands there. Kichi elbows you."
+ },
+ {
+  "id": "ch02_12",
+  "section": "ch02",
+  "kind": "img",
+  "start": 264.942,
+  "end": 269.68,
+  "text": "\"If you come back a big man,\" he says, \"maybe she'll stop throwing mud at you.\""
+ },
+ {
+  "id": "ch02_13",
+  "section": "ch02",
+  "kind": "img",
+  "start": 269.68,
+  "end": 272.4,
+  "text": "At the castle, nobody asks your name."
+ },
+ {
+  "id": "ch02_14",
+  "section": "ch02",
+  "kind": "img",
+  "start": 272.4,
+  "end": 276.96,
+  "text": "A clerk hands you a helmet that looks like an iron rice bowl — a jingasa."
+ },
+ {
+  "id": "ch02_15",
+  "section": "ch02",
+  "kind": "img",
+  "start": 276.96,
+  "end": 280.4,
+  "text": "A cheap breastplate, still dented from its last owner."
+ },
+ {
+  "id": "ch02_16",
+  "section": "ch02",
+  "kind": "img",
+  "start": 280.4,
+  "end": 284.293,
+  "text": "It's called okashi gusoku — loan armor."
+ },
+ {
+  "id": "ch02_17",
+  "section": "ch02",
+  "kind": "img",
+  "start": 284.293,
+  "end": 289.28,
+  "text": "If you die, it goes to the next boy. And then they give you the spear."
+ },
+ {
+  "id": "ch02_18",
+  "section": "ch02",
+  "kind": "img",
+  "start": 289.28,
+  "end": 292.52,
+  "text": "It's longer than three men lying end to end."
+ },
+ {
+  "id": "ch02_19",
+  "section": "ch02",
+  "kind": "img",
+  "start": 292.52,
+  "end": 297.92,
+  "text": "Five and a half meters of bamboo and oak, with a blade at the tip no bigger than your hand."
+ },
+ {
+  "id": "ch02_20",
+  "section": "ch02",
+  "kind": "img",
+  "start": 297.92,
+  "end": 301.28,
+  "text": "You are now an ashigaru. A \"light foot.\""
+ },
+ {
+  "id": "ch02_21",
+  "section": "ch02",
+  "kind": "img",
+  "start": 301.28,
+  "end": 305.2,
+  "text": "The lowest rank in the army. Above you, there are samurai."
+ },
+ {
+  "id": "ch02_22",
+  "section": "ch02",
+  "kind": "img",
+  "start": 305.2,
+  "end": 309.547,
+  "text": "Above them, generals. Above them, the lord."
+ },
+ {
+  "id": "ch02_23",
+  "section": "ch02",
+  "kind": "img",
+  "start": 309.547,
+  "end": 314.08,
+  "text": "Below you, there is nobody at all. Your squad is ten men."
+ },
+ {
+  "id": "ch02_24",
+  "section": "ch02",
+  "kind": "img",
+  "start": 314.08,
+  "end": 317.76,
+  "text": "You learn their names the first night, because there's nothing else to do."
+ },
+ {
+  "id": "ch02_25",
+  "section": "ch02",
+  "kind": "img",
+  "start": 317.76,
+  "end": 322.48,
+  "text": "Kichi. Old Tasuke, who has done this twice and survived twice."
+ },
+ {
+  "id": "ch02_26",
+  "section": "ch02",
+  "kind": "img",
+  "start": 322.48,
+  "end": 327.2,
+  "text": "The Matsuda brothers, who never stop arguing. Goemon, who sings."
+ },
+ {
+  "id": "ch02_27",
+  "section": "ch02",
+  "kind": "img",
+  "start": 327.2,
+  "end": 332.693,
+  "text": "Hachi, who doesn't. And three boys younger than you, who don't say anything at all."
+ },
+ {
+  "id": "ch02_28",
+  "section": "ch02",
+  "kind": "img",
+  "start": 332.693,
+  "end": 336.64,
+  "text": "The man who trains you is Gonroku. Captain of ashigaru."
+ },
+ {
+  "id": "ch02_29",
+  "section": "ch02",
+  "kind": "img",
+  "start": 336.64,
+  "end": 341.04,
+  "text": "A scar from ear to chin. Two fingers missing on his left hand."
+ },
+ {
+  "id": "ch02_30",
+  "section": "ch02",
+  "kind": "img",
+  "start": 341.04,
+  "end": 346.0,
+  "text": "On the first morning he walks down the line, stops in front of you and grabs your wrist."
+ },
+ {
+  "id": "ch02_31",
+  "section": "ch02",
+  "kind": "img",
+  "start": 346.0,
+  "end": 349.68,
+  "text": "\"Farmer,\" he says. You ask how he knows."
+ },
+ {
+  "id": "ch02_32",
+  "section": "ch02",
+  "kind": "img",
+  "start": 349.68,
+  "end": 353.04,
+  "text": "\"You hold a spear like you're planting it. Stop planting."
+ },
+ {
+  "id": "ch02_33",
+  "section": "ch02",
+  "kind": "img",
+  "start": 353.04,
+  "end": 354.08,
+  "text": "Start killing.\""
+ },
+ {
+  "id": "ch03_00",
+  "section": "ch03",
+  "kind": "card",
+  "start": 354.08,
+  "end": 358.84,
+  "text": "Chapter Three. The Spear Wall."
+ },
+ {
+  "id": "ch03_01",
+  "section": "ch03",
+  "kind": "img",
+  "start": 358.84,
+  "end": 364.08,
+  "text": "A conscript learns the spear. A spearman learns that the spear doesn't matter."
+ },
+ {
+  "id": "ch03_02",
+  "section": "ch03",
+  "kind": "img",
+  "start": 364.08,
+  "end": 368.96,
+  "text": "The wall does. Ashigaru don't fight like heroes in stories."
+ },
+ {
+  "id": "ch03_03",
+  "section": "ch03",
+  "kind": "img",
+  "start": 368.96,
+  "end": 373.04,
+  "text": "You stand shoulder to shoulder, three ranks deep, spears raised."
+ },
+ {
+  "id": "ch03_04",
+  "section": "ch03",
+  "kind": "img",
+  "start": 373.04,
+  "end": 377.52,
+  "text": "On command, you bring them down together. You don't stab."
+ },
+ {
+  "id": "ch03_05",
+  "section": "ch03",
+  "kind": "img",
+  "start": 377.52,
+  "end": 383.04,
+  "text": "You beat. A hundred spears falling like a hammer on whatever's in front of you."
+ },
+ {
+  "id": "ch03_06",
+  "section": "ch03",
+  "kind": "img",
+  "start": 383.04,
+  "end": 386.72,
+  "text": "\"One man with a spear is a dead man,\" Gonroku says."
+ },
+ {
+  "id": "ch03_07",
+  "section": "ch03",
+  "kind": "img",
+  "start": 386.72,
+  "end": 391.6,
+  "text": "\"A hundred men with spears is a wall. Walls don't die.\""
+ },
+ {
+  "id": "ch03_08",
+  "section": "ch03",
+  "kind": "img",
+  "start": 391.6,
+  "end": 395.76,
+  "text": "Your first battle is in the rain. You never see the enemy general."
+ },
+ {
+  "id": "ch03_09",
+  "section": "ch03",
+  "kind": "img",
+  "start": 395.76,
+  "end": 398.0,
+  "text": "You never learn the name of the field."
+ },
+ {
+  "id": "ch03_10",
+  "section": "ch03",
+  "kind": "img",
+  "start": 398.0,
+  "end": 403.52,
+  "text": "You see mud, the back of the man in front of you, and spears coming down from the other side."
+ },
+ {
+  "id": "ch03_11",
+  "section": "ch03",
+  "kind": "img",
+  "start": 403.52,
+  "end": 407.12,
+  "text": "You hear a sound like a sack of wet rice hitting the ground."
+ },
+ {
+  "id": "ch03_12",
+  "section": "ch03",
+  "kind": "img",
+  "start": 407.12,
+  "end": 411.52,
+  "text": "That was Goemon. He stops singing in the middle of a breath."
+ },
+ {
+  "id": "ch03_13",
+  "section": "ch03",
+  "kind": "img",
+  "start": 411.52,
+  "end": 416.32,
+  "text": "Then your foot slips. You go down on your back in the mud, and the wall closes over you."
+ },
+ {
+  "id": "ch03_14",
+  "section": "ch03",
+  "kind": "img",
+  "start": 416.32,
+  "end": 420.88,
+  "text": "Above you, a forest of spears. Below you, mud filling your mouth."
+ },
+ {
+  "id": "ch03_15",
+  "section": "ch03",
+  "kind": "img",
+  "start": 420.88,
+  "end": 425.52,
+  "text": "A blade comes down toward your face — and another spear knocks it aside."
+ },
+ {
+  "id": "ch03_16",
+  "section": "ch03",
+  "kind": "img",
+  "start": 425.52,
+  "end": 431.6,
+  "text": "Kichi. He's standing over you with his feet on either side of your chest, holding the line alone."
+ },
+ {
+  "id": "ch03_17",
+  "section": "ch03",
+  "kind": "img",
+  "start": 431.6,
+  "end": 435.84,
+  "text": "A blade opens his cheek from eye to jaw. He doesn't move."
+ },
+ {
+  "id": "ch03_18",
+  "section": "ch03",
+  "kind": "img",
+  "start": 435.84,
+  "end": 440.8,
+  "text": "Then he reaches down, grabs the charm cord around your neck, and hauls you up by it."
+ },
+ {
+  "id": "ch03_19",
+  "section": "ch03",
+  "kind": "img",
+  "start": 440.8,
+  "end": 446.48,
+  "text": "It lasts maybe an hour. When it's over, the drum beats, and you're alive."
+ },
+ {
+  "id": "ch03_20",
+  "section": "ch03",
+  "kind": "img",
+  "start": 446.48,
+  "end": 450.48,
+  "text": "You know exactly why. That night you count."
+ },
+ {
+  "id": "ch03_21",
+  "section": "ch03",
+  "kind": "img",
+  "start": 450.48,
+  "end": 454.48,
+  "text": "Ten men marched out. Nine came back."
+ },
+ {
+  "id": "ch03_22",
+  "section": "ch03",
+  "kind": "img",
+  "start": 454.48,
+  "end": 458.8,
+  "text": "Kichi sits next to you with a rag pressed to his face and holds out a rice ball."
+ },
+ {
+  "id": "ch03_23",
+  "section": "ch03",
+  "kind": "img",
+  "start": 458.8,
+  "end": 462.32,
+  "text": "He hasn't eaten his. \"For Goemon,\" he says."
+ },
+ {
+  "id": "ch03_24",
+  "section": "ch03",
+  "kind": "img",
+  "start": 462.32,
+  "end": 467.68,
+  "text": "\"He'd have been hungry.\" You try to thank him for the spear, for the mud, for your life."
+ },
+ {
+  "id": "ch03_25",
+  "section": "ch03",
+  "kind": "img",
+  "start": 467.68,
+  "end": 471.52,
+  "text": "He waves it away. \"We go home together,\" he says."
+ },
+ {
+  "id": "ch03_26",
+  "section": "ch03",
+  "kind": "img",
+  "start": 471.52,
+  "end": 474.56,
+  "text": "\"That was the deal. Two marks on the stone.\""
+ },
+ {
+  "id": "ch04_00",
+  "section": "ch04",
+  "kind": "card",
+  "start": 474.56,
+  "end": 479.44,
+  "text": "Chapter Four. The Head."
+ },
+ {
+  "id": "ch04_01",
+  "section": "ch04",
+  "kind": "img",
+  "start": 479.44,
+  "end": 485.511,
+  "text": "A spearman fights for the lord. A veteran learns how the lord keeps score."
+ },
+ {
+  "id": "ch04_02",
+  "section": "ch04",
+  "kind": "img",
+  "start": 485.511,
+  "end": 492.4,
+  "text": "The score is heads. After every battle, the generals sit on camp stools behind a curtain."
+ },
+ {
+  "id": "ch04_03",
+  "section": "ch04",
+  "kind": "img",
+  "start": 492.4,
+  "end": 499.52,
+  "text": "Soldiers line up with the heads of enemies they've killed — washed, hair combed, sometimes with a touch of makeup."
+ },
+ {
+  "id": "ch04_04",
+  "section": "ch04",
+  "kind": "img",
+  "start": 499.52,
+  "end": 503.76,
+  "text": "A clerk writes everything down. A good head means rice."
+ },
+ {
+  "id": "ch04_05",
+  "section": "ch04",
+  "kind": "img",
+  "start": 503.76,
+  "end": 508.72,
+  "text": "A great head — a samurai's, an officer's — means land."
+ },
+ {
+  "id": "ch04_06",
+  "section": "ch04",
+  "kind": "img",
+  "start": 508.72,
+  "end": 514.32,
+  "text": "After a battle near a river, Kichi finds one. A samurai lying in the reeds."
+ },
+ {
+  "id": "ch04_07",
+  "section": "ch04",
+  "kind": "img",
+  "start": 514.32,
+  "end": 519.28,
+  "text": "Fine armor. Silk underneath. Kichi's spear is still in him."
+ },
+ {
+  "id": "ch04_08",
+  "section": "ch04",
+  "kind": "img",
+  "start": 519.28,
+  "end": 525.825,
+  "text": "Kichi is sitting in the water next to the body, shaking. He's never killed anyone up close before."
+ },
+ {
+  "id": "ch04_09",
+  "section": "ch04",
+  "kind": "img",
+  "start": 525.825,
+  "end": 530.92,
+  "text": "\"He just... ran onto it,\" he whispers. \"He looked at me.\""
+ },
+ {
+  "id": "ch04_10",
+  "section": "ch04",
+  "kind": "img",
+  "start": 530.92,
+  "end": 535.36,
+  "text": "He doesn't want the head. He doesn't want to touch it. You look at the armor."
+ },
+ {
+  "id": "ch04_11",
+  "section": "ch04",
+  "kind": "img",
+  "start": 535.36,
+  "end": 539.76,
+  "text": "You look at the silk. You think about four bags out of ten."
+ },
+ {
+  "id": "ch04_12",
+  "section": "ch04",
+  "kind": "img",
+  "start": 539.76,
+  "end": 544.72,
+  "text": "You think about your father's hands. \"Go back to the line,\" you tell him."
+ },
+ {
+  "id": "ch04_13",
+  "section": "ch04",
+  "kind": "img",
+  "start": 544.72,
+  "end": 550.8,
+  "text": "\"I'll take care of it.\" That evening you kneel behind the curtain with a samurai's head on a board."
+ },
+ {
+  "id": "ch04_14",
+  "section": "ch04",
+  "kind": "img",
+  "start": 550.8,
+  "end": 554.4,
+  "text": "The clerk writes down your name. A general nods."
+ },
+ {
+  "id": "ch04_15",
+  "section": "ch04",
+  "kind": "img",
+  "start": 554.4,
+  "end": 558.48,
+  "text": "Just once. You'll remember that nod for the rest of your life."
+ },
+ {
+  "id": "ch04_16",
+  "section": "ch04",
+  "kind": "img",
+  "start": 558.48,
+  "end": 562.56,
+  "text": "Your reward is three bags of rice and a place in the front rank."
+ },
+ {
+  "id": "ch04_17",
+  "section": "ch04",
+  "kind": "img",
+  "start": 562.56,
+  "end": 567.04,
+  "text": "Gonroku, standing behind the general, looks at you for a long time."
+ },
+ {
+  "id": "ch04_18",
+  "section": "ch04",
+  "kind": "img",
+  "start": 567.04,
+  "end": 573.2,
+  "text": "He saw the river. He knows whose spear it was. Later, by the fire, he says only:"
+ },
+ {
+  "id": "ch04_19",
+  "section": "ch04",
+  "kind": "img",
+  "start": 573.2,
+  "end": 577.6,
+  "text": "\"Good. A man who can take what's in front of him goes far.\""
+ },
+ {
+  "id": "ch04_20",
+  "section": "ch04",
+  "kind": "img",
+  "start": 577.6,
+  "end": 581.984,
+  "text": "That night Kichi finds you. You wait for him to say it."
+ },
+ {
+  "id": "ch04_21",
+  "section": "ch04",
+  "kind": "img",
+  "start": 581.984,
+  "end": 583.187,
+  "text": "He doesn't."
+ },
+ {
+  "id": "ch04_22",
+  "section": "ch04",
+  "kind": "img",
+  "start": 583.187,
+  "end": 590.937,
+  "text": "He just looks at you with the new scar on his face — the one he got for you — and goes to sleep on the other side of the fire."
+ },
+ {
+  "id": "ch04_23",
+  "section": "ch04",
+  "kind": "img",
+  "start": 590.937,
+  "end": 596.52,
+  "text": "For the first time in your lives, you sleep apart. You send the three bags of rice home."
+ },
+ {
+  "id": "ch04_24",
+  "section": "ch04",
+  "kind": "img",
+  "start": 596.52,
+  "end": 599.76,
+  "text": "It's the first time your family eats white rice in winter."
+ },
+ {
+  "id": "ch05_00",
+  "section": "ch05",
+  "kind": "card",
+  "start": 599.76,
+  "end": 604.389,
+  "text": "Chapter Five. The Fire Sticks."
+ },
+ {
+  "id": "ch05_01",
+  "section": "ch05",
+  "kind": "img",
+  "start": 604.389,
+  "end": 609.36,
+  "text": "A veteran stands in the wall. A squad leader decides who stands in front."
+ },
+ {
+  "id": "ch05_02",
+  "section": "ch05",
+  "kind": "img",
+  "start": 609.36,
+  "end": 616.0,
+  "text": "You're made kogashira — leader of a squad. Of your first ten, six are still alive."
+ },
+ {
+  "id": "ch05_03",
+  "section": "ch05",
+  "kind": "img",
+  "start": 616.0,
+  "end": 621.92,
+  "text": "And the war has changed. Portuguese ships brought a new weapon to Japan a generation ago."
+ },
+ {
+  "id": "ch05_04",
+  "section": "ch05",
+  "kind": "img",
+  "start": 621.92,
+  "end": 627.12,
+  "text": "The teppō. An iron tube, a burning cord, a lead ball."
+ },
+ {
+  "id": "ch05_05",
+  "section": "ch05",
+  "kind": "img",
+  "start": 627.12,
+  "end": 630.64,
+  "text": "Slow. Loud. Useless in the rain."
+ },
+ {
+  "id": "ch05_06",
+  "section": "ch05",
+  "kind": "img",
+  "start": 630.64,
+  "end": 635.28,
+  "text": "And any peasant can learn it in a week. That's the part the samurai hate."
+ },
+ {
+  "id": "ch05_07",
+  "section": "ch05",
+  "kind": "img",
+  "start": 635.28,
+  "end": 638.56,
+  "text": "A samurai trains with the sword from the age of five."
+ },
+ {
+  "id": "ch05_08",
+  "section": "ch05",
+  "kind": "img",
+  "start": 638.56,
+  "end": 643.6,
+  "text": "A boy from a rice paddy can kill him from a hundred paces after seven days."
+ },
+ {
+  "id": "ch05_09",
+  "section": "ch05",
+  "kind": "img",
+  "start": 643.6,
+  "end": 647.4,
+  "text": "Gonroku is put in charge of a gun unit, and he takes you with him."
+ },
+ {
+  "id": "ch05_10",
+  "section": "ch05",
+  "kind": "img",
+  "start": 647.4,
+  "end": 651.68,
+  "text": "Three ranks. The first fires, steps back, reloads."
+ },
+ {
+  "id": "ch05_11",
+  "section": "ch05",
+  "kind": "img",
+  "start": 651.68,
+  "end": 657.2,
+  "text": "Then the second. Then the third. \"The samurai fight for glory,\" he says."
+ },
+ {
+  "id": "ch05_12",
+  "section": "ch05",
+  "kind": "img",
+  "start": 657.2,
+  "end": 659.44,
+  "text": "\"We fight for rhythm.\""
+ },
+ {
+  "id": "ch05_13",
+  "section": "ch05",
+  "kind": "img",
+  "start": 659.44,
+  "end": 663.92,
+  "text": "The spring before the big battle, a peddler from Owari passes through the camp."
+ },
+ {
+  "id": "ch05_14",
+  "section": "ch05",
+  "kind": "img",
+  "start": 663.92,
+  "end": 668.8,
+  "text": "He knows your village. He has news. Last year was a bad harvest."
+ },
+ {
+  "id": "ch05_15",
+  "section": "ch05",
+  "kind": "img",
+  "start": 668.8,
+  "end": 671.72,
+  "text": "The tax men took five bags out of ten."
+ },
+ {
+  "id": "ch05_16",
+  "section": "ch05",
+  "kind": "img",
+  "start": 671.72,
+  "end": 676.0,
+  "text": "Your father gave his share to your mother and your little sisters."
+ },
+ {
+  "id": "ch05_17",
+  "section": "ch05",
+  "kind": "img",
+  "start": 676.0,
+  "end": 679.76,
+  "text": "They found him in early spring, face down in the paddy."
+ },
+ {
+  "id": "ch05_18",
+  "section": "ch05",
+  "kind": "img",
+  "start": 679.76,
+  "end": 683.04,
+  "text": "There was a seedling in his hand."
+ },
+ {
+  "id": "ch05_19",
+  "section": "ch05",
+  "kind": "img",
+  "start": 683.04,
+  "end": 687.68,
+  "text": "You stand there holding the peddler's sleeve, and you can't remember how to let go."
+ },
+ {
+  "id": "ch05_20",
+  "section": "ch05",
+  "kind": "img",
+  "start": 687.68,
+  "end": 689.92,
+  "text": "Kichi takes your hand off the sleeve."
+ },
+ {
+  "id": "ch05_21",
+  "section": "ch05",
+  "kind": "img",
+  "start": 689.92,
+  "end": 696.08,
+  "text": "He walks you out past the guns, to the edge of the camp, where there's a flooded field nobody is planting this year."
+ },
+ {
+  "id": "ch05_22",
+  "section": "ch05",
+  "kind": "img",
+  "start": 696.08,
+  "end": 699.12,
+  "text": "He wades in. He motions for you to follow."
+ },
+ {
+  "id": "ch05_23",
+  "section": "ch05",
+  "kind": "img",
+  "start": 699.12,
+  "end": 705.04,
+  "text": "And the two of you stand there in cold water up to your knees, saying nothing, until it's dark."
+ },
+ {
+  "id": "ch05_24",
+  "section": "ch05",
+  "kind": "img",
+  "start": 705.04,
+  "end": 709.04,
+  "text": "It's the closest thing to a funeral your father will get."
+ },
+ {
+  "id": "ch05_25",
+  "section": "ch05",
+  "kind": "img",
+  "start": 709.04,
+  "end": 714.96,
+  "text": "You never send rice home again. There's no one left to send it to who would eat it without crying."
+ },
+ {
+  "id": "ch05_26",
+  "section": "ch05",
+  "kind": "img",
+  "start": 714.96,
+  "end": 724.04,
+  "text": "Three weeks later, you stand behind a wooden fence in a long line of guns, and the most famous cavalry in Japan charges at you across a wet field."
+ },
+ {
+  "id": "ch05_27",
+  "section": "ch05",
+  "kind": "img",
+  "start": 724.04,
+  "end": 728.16,
+  "text": "Fire. Step back. Reload. Fire. Step back."
+ },
+ {
+  "id": "ch05_28",
+  "section": "ch05",
+  "kind": "img",
+  "start": 728.16,
+  "end": 733.6,
+  "text": "Reload. By evening the most feared horsemen in the country are lying in front of the fence."
+ },
+ {
+  "id": "ch05_29",
+  "section": "ch05",
+  "kind": "img",
+  "start": 733.6,
+  "end": 737.787,
+  "text": "Not one of them reached you. And you understand something dangerous."
+ },
+ {
+  "id": "ch05_30",
+  "section": "ch05",
+  "kind": "img",
+  "start": 737.787,
+  "end": 742.24,
+  "text": "The old world — where only the right blood could win wars — is ending."
+ },
+ {
+  "id": "ch05_31",
+  "section": "ch05",
+  "kind": "img",
+  "start": 742.24,
+  "end": 747.761,
+  "text": "The men ending it are people like you. You decide you're going to be at the top when it's over."
+ },
+ {
+  "id": "ch05_32",
+  "section": "ch05",
+  "kind": "img",
+  "start": 747.761,
+  "end": 752.801,
+  "text": "Whatever it costs. Nobody is ever taking five bags from your family again."
+ },
+ {
+  "id": "ch06_00",
+  "section": "ch06",
+  "kind": "card",
+  "start": 752.801,
+  "end": 757.11,
+  "text": "Chapter Six. The Mountain."
+ },
+ {
+  "id": "ch06_01",
+  "section": "ch06",
+  "kind": "img",
+  "start": 757.11,
+  "end": 759.241,
+  "text": "A squad leader commands ten."
+ },
+ {
+  "id": "ch06_02",
+  "section": "ch06",
+  "kind": "img",
+  "start": 759.241,
+  "end": 764.561,
+  "text": "A captain commands a hundred — and carries out orders nobody wants to say out loud."
+ },
+ {
+  "id": "ch06_03",
+  "section": "ch06",
+  "kind": "img",
+  "start": 764.561,
+  "end": 768.641,
+  "text": "Gonroku gets his own banner. You get his old company."
+ },
+ {
+  "id": "ch06_04",
+  "section": "ch06",
+  "kind": "img",
+  "start": 768.641,
+  "end": 773.601,
+  "text": "Kichi is in it. Still a common spearman. Still the back row."
+ },
+ {
+  "id": "ch06_05",
+  "section": "ch06",
+  "kind": "img",
+  "start": 773.601,
+  "end": 777.841,
+  "text": "That autumn the order comes. There's a temple complex in the hills."
+ },
+ {
+  "id": "ch06_06",
+  "section": "ch06",
+  "kind": "img",
+  "start": 777.841,
+  "end": 782.721,
+  "text": "Armed monks who refused to submit. And the villages around it that fed them."
+ },
+ {
+  "id": "ch06_07",
+  "section": "ch06",
+  "kind": "img",
+  "start": 782.721,
+  "end": 786.561,
+  "text": "The order says: none of it should remain."
+ },
+ {
+  "id": "ch06_08",
+  "section": "ch06",
+  "kind": "img",
+  "start": 786.561,
+  "end": 792.321,
+  "text": "You lead your hundred men up the mountain road at dawn. The temple burns for two days."
+ },
+ {
+  "id": "ch06_09",
+  "section": "ch06",
+  "kind": "img",
+  "start": 792.321,
+  "end": 796.641,
+  "text": "Then you reach the last village. Forty houses. One well."
+ },
+ {
+  "id": "ch06_10",
+  "section": "ch06",
+  "kind": "img",
+  "start": 796.641,
+  "end": 798.641,
+  "text": "A dyke between the paddies."
+ },
+ {
+  "id": "ch06_11",
+  "section": "ch06",
+  "kind": "img",
+  "start": 798.641,
+  "end": 804.241,
+  "text": "An old woman stands in a doorway and watches you, the way your mother watched the tax riders."
+ },
+ {
+  "id": "ch06_12",
+  "section": "ch06",
+  "kind": "img",
+  "start": 804.241,
+  "end": 809.641,
+  "text": "You give the order. And one man doesn't move."
+ },
+ {
+  "id": "ch06_13",
+  "section": "ch06",
+  "kind": "img",
+  "start": 809.641,
+  "end": 813.281,
+  "text": "Kichi is standing in the road with an unlit torch in his hand."
+ },
+ {
+  "id": "ch06_14",
+  "section": "ch06",
+  "kind": "img",
+  "start": 813.281,
+  "end": 817.521,
+  "text": "He puts it down on the ground. Carefully. Like a seedling."
+ },
+ {
+  "id": "ch06_15",
+  "section": "ch06",
+  "kind": "img",
+  "start": 817.521,
+  "end": 822.721,
+  "text": "\"No,\" he says. Just that. Because somebody asked."
+ },
+ {
+  "id": "ch06_16",
+  "section": "ch06",
+  "kind": "img",
+  "start": 822.721,
+  "end": 827.361,
+  "text": "A hundred men are watching you. And Gonroku is watching you from his horse."
+ },
+ {
+  "id": "ch06_17",
+  "section": "ch06",
+  "kind": "img",
+  "start": 827.361,
+  "end": 832.161,
+  "text": "Refusing an order in the field is death. Everybody knows the rule."
+ },
+ {
+  "id": "ch06_18",
+  "section": "ch06",
+  "kind": "img",
+  "start": 832.161,
+  "end": 835.441,
+  "text": "Gonroku says quietly: \"Your company."
+ },
+ {
+  "id": "ch06_19",
+  "section": "ch06",
+  "kind": "img",
+  "start": 835.441,
+  "end": 841.761,
+  "text": "Your man. Deal with it.\" So you do the only thing that will keep Kichi's head on his shoulders."
+ },
+ {
+  "id": "ch06_20",
+  "section": "ch06",
+  "kind": "img",
+  "start": 841.761,
+  "end": 847.121,
+  "text": "You take the bamboo rod yourself. Thirty strokes, in front of the whole company."
+ },
+ {
+  "id": "ch06_21",
+  "section": "ch06",
+  "kind": "img",
+  "start": 847.121,
+  "end": 851.361,
+  "text": "You count every one out loud. He doesn't make a sound."
+ },
+ {
+  "id": "ch06_22",
+  "section": "ch06",
+  "kind": "img",
+  "start": 851.361,
+  "end": 859.981,
+  "text": "On the twentieth stroke, he turns his head and looks at you, and you see the scar on his cheek — the one he got pulling you out of the mud."
+ },
+ {
+  "id": "ch06_23",
+  "section": "ch06",
+  "kind": "img",
+  "start": 859.981,
+  "end": 866.321,
+  "text": "You keep counting. The village burns anyway. That night, you go to him with water."
+ },
+ {
+  "id": "ch06_24",
+  "section": "ch06",
+  "kind": "img",
+  "start": 866.321,
+  "end": 870.081,
+  "text": "He won't drink it. \"You saved my life,\" you say."
+ },
+ {
+  "id": "ch06_25",
+  "section": "ch06",
+  "kind": "img",
+  "start": 870.081,
+  "end": 874.881,
+  "text": "\"Gonroku would have taken your head.\" \"I know,\" Kichi says."
+ },
+ {
+  "id": "ch06_26",
+  "section": "ch06",
+  "kind": "img",
+  "start": 874.881,
+  "end": 879.441,
+  "text": "\"That's why I can't stay.\" He leaves the army before dawn."
+ },
+ {
+  "id": "ch06_27",
+  "section": "ch06",
+  "kind": "img",
+  "start": 879.441,
+  "end": 883.361,
+  "text": "Nobody stops him. A beaten peasant isn't worth chasing."
+ },
+ {
+  "id": "ch06_28",
+  "section": "ch06",
+  "kind": "img",
+  "start": 883.361,
+  "end": 889.841,
+  "text": "He takes nothing with him except his old spear. A week later, a messenger brings you a gift from the lord."
+ },
+ {
+  "id": "ch06_29",
+  "section": "ch06",
+  "kind": "img",
+  "start": 889.841,
+  "end": 893.361,
+  "text": "A sword. A real one. And a surname."
+ },
+ {
+  "id": "ch06_30",
+  "section": "ch06",
+  "kind": "img",
+  "start": 893.361,
+  "end": 897.841,
+  "text": "You're a samurai now. Your name isn't Jirō anymore."
+ },
+ {
+  "id": "ch06_31",
+  "section": "ch06",
+  "kind": "img",
+  "start": 897.841,
+  "end": 904.321,
+  "text": "Gonroku pours you sake. \"The lord remembers,\" he says, \"the men who don't hesitate.\""
+ },
+ {
+  "id": "ch07_00",
+  "section": "ch07",
+  "kind": "card",
+  "start": 904.321,
+  "end": 910.721,
+  "text": "Chapter Seven. The Two Swords."
+ },
+ {
+  "id": "ch07_01",
+  "section": "ch07",
+  "kind": "img",
+  "start": 910.721,
+  "end": 916.721,
+  "text": "A captain is the best of the low. A samurai is the lowest of the high."
+ },
+ {
+  "id": "ch07_02",
+  "section": "ch07",
+  "kind": "img",
+  "start": 916.721,
+  "end": 921.281,
+  "text": "You wear two swords now — the long one and the short one."
+ },
+ {
+  "id": "ch07_03",
+  "section": "ch07",
+  "kind": "img",
+  "start": 921.281,
+  "end": 926.241,
+  "text": "Peasants bow to you on the road. Some of them are older than your father was."
+ },
+ {
+  "id": "ch07_04",
+  "section": "ch07",
+  "kind": "img",
+  "start": 926.241,
+  "end": 929.281,
+  "text": "You catch yourself waiting for them to bow lower."
+ },
+ {
+  "id": "ch07_05",
+  "section": "ch07",
+  "kind": "img",
+  "start": 929.281,
+  "end": 934.161,
+  "text": "But to the born samurai, you're still a farmer in borrowed clothes."
+ },
+ {
+  "id": "ch07_06",
+  "section": "ch07",
+  "kind": "img",
+  "start": 934.161,
+  "end": 940.001,
+  "text": "At your first banquet, a young officer from an old family hands you his empty cup without looking."
+ },
+ {
+  "id": "ch07_07",
+  "section": "ch07",
+  "kind": "img",
+  "start": 940.001,
+  "end": 946.481,
+  "text": "He thinks you're a servant. You fill it. And you remember his family name."
+ },
+ {
+  "id": "ch07_08",
+  "section": "ch07",
+  "kind": "img",
+  "start": 946.481,
+  "end": 952.401,
+  "text": "You learn to write — at night, by lamplight, like a child, so no one can see."
+ },
+ {
+  "id": "ch07_09",
+  "section": "ch07",
+  "kind": "img",
+  "start": 952.401,
+  "end": 958.001,
+  "text": "Your hand still shakes. Not from fear. From planting."
+ },
+ {
+  "id": "ch07_10",
+  "section": "ch07",
+  "kind": "img",
+  "start": 958.001,
+  "end": 960.401,
+  "text": "The lord arranges a marriage for you."
+ },
+ {
+  "id": "ch07_11",
+  "section": "ch07",
+  "kind": "img",
+  "start": 960.401,
+  "end": 965.201,
+  "text": "A minor samurai family needs a strong ally more than it needs pure blood."
+ },
+ {
+  "id": "ch07_12",
+  "section": "ch07",
+  "kind": "img",
+  "start": 965.201,
+  "end": 971.361,
+  "text": "Her name is Yuki. She's sharp, and quiet, and unimpressed with you."
+ },
+ {
+  "id": "ch07_13",
+  "section": "ch07",
+  "kind": "img",
+  "start": 971.361,
+  "end": 977.521,
+  "text": "The same month, a letter reaches you — your first letter ever — dictated to a village priest."
+ },
+ {
+  "id": "ch07_14",
+  "section": "ch07",
+  "kind": "img",
+  "start": 977.521,
+  "end": 982.561,
+  "text": "It's from Hana. Kichi came home. His back healed badly."
+ },
+ {
+  "id": "ch07_15",
+  "section": "ch07",
+  "kind": "img",
+  "start": 982.561,
+  "end": 987.921,
+  "text": "He plants anyway. Your mother died last winter, in her sleep."
+ },
+ {
+  "id": "ch07_16",
+  "section": "ch07",
+  "kind": "img",
+  "start": 987.921,
+  "end": 992.881,
+  "text": "Kichi dug her grave himself, next to your father's. She's not married."
+ },
+ {
+  "id": "ch07_17",
+  "section": "ch07",
+  "kind": "img",
+  "start": 992.881,
+  "end": 999.258,
+  "text": "She's twenty-five, which is old for a village girl. At the end there's one line:"
+ },
+ {
+  "id": "ch07_18",
+  "section": "ch07",
+  "kind": "img",
+  "start": 999.258,
+  "end": 1005.281,
+  "text": "\"The stone on the dyke still has two marks.\" You read it three times."
+ },
+ {
+  "id": "ch07_19",
+  "section": "ch07",
+  "kind": "img",
+  "start": 1005.281,
+  "end": 1011.809,
+  "text": "Then you burn it in the lamp, because a samurai's wife shouldn't find letters from a farmer's daughter."
+ },
+ {
+  "id": "ch07_20",
+  "section": "ch07",
+  "kind": "img",
+  "start": 1011.809,
+  "end": 1013.841,
+  "text": "You marry Yuki in the spring."
+ },
+ {
+  "id": "ch07_21",
+  "section": "ch07",
+  "kind": "img",
+  "start": 1013.841,
+  "end": 1020.401,
+  "text": "On your wedding night she sees the cloth charm around your neck, worn grey now, and asks what's inside."
+ },
+ {
+  "id": "ch07_22",
+  "section": "ch07",
+  "kind": "img",
+  "start": 1020.401,
+  "end": 1024.961,
+  "text": "You tell her. One grain of rice. She doesn't laugh."
+ },
+ {
+  "id": "ch07_23",
+  "section": "ch07",
+  "kind": "img",
+  "start": 1024.961,
+  "end": 1026.241,
+  "text": "You're grateful for that."
+ },
+ {
+  "id": "ch08_00",
+  "section": "ch08",
+  "kind": "card",
+  "start": 1026.241,
+  "end": 1030.441,
+  "text": "Chapter Eight. The Ledger."
+ },
+ {
+  "id": "ch08_01",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1030.441,
+  "end": 1034.921,
+  "text": "A samurai serves a castle. A commander rules one."
+ },
+ {
+  "id": "ch08_02",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1034.921,
+  "end": 1038.348,
+  "text": "The lord gives you a small castle and twelve villages."
+ },
+ {
+  "id": "ch08_03",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1038.348,
+  "end": 1042.641,
+  "text": "And with them, a job you know better than any man alive."
+ },
+ {
+  "id": "ch08_04",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1042.641,
+  "end": 1048.934,
+  "text": "Collecting rice. Every autumn now, your men go out with baskets and a ledger."
+ },
+ {
+  "id": "ch08_05",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1048.934,
+  "end": 1053.361,
+  "text": "Four bags out of ten. This year the harvest is poor."
+ },
+ {
+  "id": "ch08_06",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1053.361,
+  "end": 1056.801,
+  "text": "A group of farmers comes to your gate to ask for mercy."
+ },
+ {
+  "id": "ch08_07",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1056.801,
+  "end": 1062.721,
+  "text": "The one doing the talking has mud dried on his shins — the exact line of a paddy's water."
+ },
+ {
+  "id": "ch08_08",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1062.721,
+  "end": 1067.041,
+  "text": "You know that line. You had it every day until you were fifteen."
+ },
+ {
+  "id": "ch08_09",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1067.041,
+  "end": 1071.841,
+  "text": "Your treasurer whispers that the lord is watching every castle's numbers this year."
+ },
+ {
+  "id": "ch08_10",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1071.841,
+  "end": 1077.001,
+  "text": "Gonroku, now one of the lord's senior officers, rides through that same month."
+ },
+ {
+  "id": "ch08_11",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1077.001,
+  "end": 1081.681,
+  "text": "He looks over your ledger and says: \"Generosity is a samurai's privilege."
+ },
+ {
+  "id": "ch08_12",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1081.681,
+  "end": 1085.841,
+  "text": "Not a commander's.\" You take five."
+ },
+ {
+  "id": "ch08_13",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1085.841,
+  "end": 1088.561,
+  "text": "You know exactly what five means."
+ },
+ {
+  "id": "ch08_14",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1088.561,
+  "end": 1094.721,
+  "text": "Somewhere in your twelve villages, a quiet man with big hands will give his share to his children this winter."
+ },
+ {
+  "id": "ch08_15",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1094.721,
+  "end": 1099.121,
+  "text": "And in spring, someone will find him face down in a paddy."
+ },
+ {
+  "id": "ch08_16",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1099.121,
+  "end": 1103.441,
+  "text": "That night you open the charm for the first time in twenty-six years."
+ },
+ {
+  "id": "ch08_17",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1103.441,
+  "end": 1107.601,
+  "text": "The cloth is thin as paper. The grain of rice is still there."
+ },
+ {
+  "id": "ch08_18",
+  "section": "ch08",
+  "kind": "img",
+  "start": 1107.601,
+  "end": 1112.241,
+  "text": "Dry, yellow, small. You close it again."
+ },
+ {
+  "id": "ch09_00",
+  "section": "ch09",
+  "kind": "card",
+  "start": 1112.241,
+  "end": 1117.801,
+  "text": "Chapter Nine. The Sword Hunt."
+ },
+ {
+  "id": "ch09_01",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1117.801,
+  "end": 1123.441,
+  "text": "A commander collects rice. In 1588, he collects something else."
+ },
+ {
+  "id": "ch09_02",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1123.441,
+  "end": 1127.121,
+  "text": "An order arrives from the most powerful man in Japan."
+ },
+ {
+  "id": "ch09_03",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1127.121,
+  "end": 1131.121,
+  "text": "He was born a peasant too. He started as a sandal-bearer."
+ },
+ {
+  "id": "ch09_04",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1131.121,
+  "end": 1135.441,
+  "text": "Now he rules the whole country. And his order is this:"
+ },
+ {
+  "id": "ch09_05",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1135.441,
+  "end": 1139.521,
+  "text": "every farmer in Japan must give up his weapons. Swords."
+ },
+ {
+  "id": "ch09_06",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1139.521,
+  "end": 1142.321,
+  "text": "Spears. Bows. Guns."
+ },
+ {
+  "id": "ch09_07",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1142.321,
+  "end": 1147.889,
+  "text": "Officially, the metal will be melted down for a giant statue of the Buddha."
+ },
+ {
+  "id": "ch09_08",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1147.889,
+  "end": 1153.281,
+  "text": "Unofficially, everyone understands. A peasant with a spear can become a soldier."
+ },
+ {
+  "id": "ch09_09",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1153.281,
+  "end": 1158.161,
+  "text": "A soldier can become a samurai. A samurai can become a lord."
+ },
+ {
+  "id": "ch09_10",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1158.161,
+  "end": 1163.001,
+  "text": "The men at the top climbed the ladder. Now they're pulling it up behind them."
+ },
+ {
+  "id": "ch09_11",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1163.001,
+  "end": 1167.161,
+  "text": "From now on, a farmer will be a farmer. Forever."
+ },
+ {
+  "id": "ch09_12",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1167.161,
+  "end": 1173.441,
+  "text": "And so will his sons. The lord adds your old village to your lands that same year."
+ },
+ {
+  "id": "ch09_13",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1173.441,
+  "end": 1178.201,
+  "text": "So you're the one who carries out the order there. You ride in with twenty men."
+ },
+ {
+  "id": "ch09_14",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1178.201,
+  "end": 1182.681,
+  "text": "Forty houses. One well. Nobody recognizes you in silk."
+ },
+ {
+  "id": "ch09_15",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1182.681,
+  "end": 1191.414,
+  "text": "At the last house, a man with a bent back and a long scar on his cheek comes out holding a single spear with a cracked shaft."
+ },
+ {
+  "id": "ch09_16",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1191.414,
+  "end": 1197.001,
+  "text": "You recognize the dent in the blade. It's from a battle in the rain, twenty years ago."
+ },
+ {
+  "id": "ch09_17",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1197.001,
+  "end": 1200.561,
+  "text": "The blade that knocked death away from your face."
+ },
+ {
+  "id": "ch09_18",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1200.561,
+  "end": 1204.641,
+  "text": "Kichi kneels in the mud and holds the spear out across his palms."
+ },
+ {
+  "id": "ch09_19",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1204.641,
+  "end": 1209.041,
+  "text": "Behind him, in the doorway, stands Hana. Grey in her hair."
+ },
+ {
+  "id": "ch09_20",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1209.041,
+  "end": 1213.601,
+  "text": "Three children hiding behind her. She married Kichi's neighbor in the end."
+ },
+ {
+  "id": "ch09_21",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1213.601,
+  "end": 1218.161,
+  "text": "Late. A good man, Kichi says. \"Is this all of them?\""
+ },
+ {
+  "id": "ch09_22",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1218.161,
+  "end": 1222.241,
+  "text": "your clerk asks. \"Yes,\" Kichi says."
+ },
+ {
+  "id": "ch09_23",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1222.241,
+  "end": 1225.601,
+  "text": "Because he's still the only honest man in Japan."
+ },
+ {
+  "id": "ch09_24",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1225.601,
+  "end": 1231.574,
+  "text": "You could leave it with him. Nobody would ever check. You take the spear."
+ },
+ {
+  "id": "ch09_25",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1231.574,
+  "end": 1233.281,
+  "text": "That's the order."
+ },
+ {
+  "id": "ch09_26",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1233.281,
+  "end": 1239.106,
+  "text": "As you turn your horse, Kichi says, very quietly — not to the lord, to you:"
+ },
+ {
+  "id": "ch09_27",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1239.106,
+  "end": 1244.321,
+  "text": "\"You were the last one, Jirō. The last one of us who got through.\""
+ },
+ {
+  "id": "ch09_28",
+  "section": "ch09",
+  "kind": "img",
+  "start": 1244.321,
+  "end": 1247.201,
+  "text": "Nobody has called you that name in ten years."
+ },
+ {
+  "id": "ch10_00",
+  "section": "ch10",
+  "kind": "card",
+  "start": 1247.201,
+  "end": 1251.721,
+  "text": "Chapter Ten. The Lord."
+ },
+ {
+  "id": "ch10_01",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1251.721,
+  "end": 1256.481,
+  "text": "A commander rules a castle. A lord rules a domain."
+ },
+ {
+  "id": "ch10_02",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1256.481,
+  "end": 1261.281,
+  "text": "The most powerful man in Japan dies. His heir is a child."
+ },
+ {
+  "id": "ch10_03",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1261.281,
+  "end": 1268.001,
+  "text": "His generals turn on each other. The whole country splits in two, and every lord must choose a side."
+ },
+ {
+  "id": "ch10_04",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1268.001,
+  "end": 1274.081,
+  "text": "The wrong choice means losing everything — land, castle, family, head."
+ },
+ {
+  "id": "ch10_05",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1274.081,
+  "end": 1280.081,
+  "text": "You've spent your whole life choosing right. You choose right again."
+ },
+ {
+  "id": "ch10_06",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1280.081,
+  "end": 1283.881,
+  "text": "In autumn, two armies meet in a narrow valley in the fog."
+ },
+ {
+  "id": "ch10_07",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1283.881,
+  "end": 1289.041,
+  "text": "You're no longer in the wall. You're on a hill, on a camp stool, behind a curtain."
+ },
+ {
+  "id": "ch10_08",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1289.041,
+  "end": 1293.521,
+  "text": "Exactly where the generals sat when you brought them a head that wasn't yours."
+ },
+ {
+  "id": "ch10_09",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1293.521,
+  "end": 1299.721,
+  "text": "Below you, ten thousand farmers' sons bring their spears down on other farmers' sons."
+ },
+ {
+  "id": "ch10_10",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1299.721,
+  "end": 1303.761,
+  "text": "Gonroku is on the other side. His lord chose wrong."
+ },
+ {
+  "id": "ch10_11",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1303.761,
+  "end": 1309.345,
+  "text": "Before evening, they bring you a head on a board. Grey hair."
+ },
+ {
+  "id": "ch10_12",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1309.345,
+  "end": 1314.929,
+  "text": "A scar from ear to chin. The clerk waits for you to say a name."
+ },
+ {
+  "id": "ch10_13",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1314.929,
+  "end": 1318.081,
+  "text": "You say it. Your reward is land."
+ },
+ {
+  "id": "ch10_14",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1318.081,
+  "end": 1323.121,
+  "text": "Ten thousand koku — enough rice to feed ten thousand people for a year."
+ },
+ {
+  "id": "ch10_15",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1323.121,
+  "end": 1327.441,
+  "text": "That number is the line. Below it, you're a samurai with a castle."
+ },
+ {
+  "id": "ch10_16",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1327.441,
+  "end": 1332.801,
+  "text": "Above it, you're a daimyo. A lord. You're above it."
+ },
+ {
+  "id": "ch10_17",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1332.801,
+  "end": 1339.361,
+  "text": "The next spring, you ride to your old village alone. You leave your horse at the edge of the rice fields and walk."
+ },
+ {
+  "id": "ch10_18",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1339.361,
+  "end": 1343.761,
+  "text": "Your parents' graves are on the hill behind the paddies. You expect weeds."
+ },
+ {
+  "id": "ch10_19",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1343.761,
+  "end": 1350.241,
+  "text": "A broken marker. Twenty years of nobody. Instead the grass is cut."
+ },
+ {
+  "id": "ch10_20",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1350.241,
+  "end": 1356.481,
+  "text": "There's a fresh bowl of rice on your father's stone. A seedling planted beside it, still green."
+ },
+ {
+  "id": "ch10_21",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1356.481,
+  "end": 1362.401,
+  "text": "Someone has been coming here. Every spring. For twenty years."
+ },
+ {
+  "id": "ch10_22",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1362.401,
+  "end": 1364.081,
+  "text": "You know who."
+ },
+ {
+  "id": "ch10_23",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1364.081,
+  "end": 1370.401,
+  "text": "You find him in the field below, in cold water up to his knees, his bent back to you, planting."
+ },
+ {
+  "id": "ch10_24",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1370.401,
+  "end": 1374.561,
+  "text": "Fast. A hand's width apart. A thousand times a day."
+ },
+ {
+  "id": "ch10_25",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1374.561,
+  "end": 1380.961,
+  "text": "Kichi doesn't kneel. He doesn't bow. He just looks at your silk and your two swords for a long moment."
+ },
+ {
+  "id": "ch10_26",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1380.961,
+  "end": 1386.209,
+  "text": "Then he holds out a bundle of seedlings. \"Your row's crooked,\" he says."
+ },
+ {
+  "id": "ch10_27",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1386.209,
+  "end": 1389.761,
+  "text": "\"It always was.\" You take off your sandals."
+ },
+ {
+  "id": "ch10_28",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1389.761,
+  "end": 1394.241,
+  "text": "You step into the water. It's as cold as it was when you were seven."
+ },
+ {
+  "id": "ch10_29",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1394.241,
+  "end": 1399.441,
+  "text": "You push a seedling into the mud with one thumb. Your hand still knows how."
+ },
+ {
+  "id": "ch10_30",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1399.441,
+  "end": 1403.761,
+  "text": "On the dyke between you, there's a flat stone with two marks scratched on it."
+ },
+ {
+  "id": "ch10_31",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1403.761,
+  "end": 1408.641,
+  "text": "One for him. One for you. That field never happened."
+ },
+ {
+  "id": "ch10_32",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1408.641,
+  "end": 1413.881,
+  "text": "Behind you, on the path, Kichi's grandson is watching two old men plant rice."
+ },
+ {
+  "id": "ch10_33",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1413.881,
+  "end": 1417.241,
+  "text": "He'll never hold a spear. He'll never wear a sword."
+ },
+ {
+  "id": "ch10_34",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1417.241,
+  "end": 1421.921,
+  "text": "He'll never climb a single step. You made sure of that."
+ },
+ {
+  "id": "ch10_35",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1421.921,
+  "end": 1428.155,
+  "text": "Kichi straightens his back, looks at the stone, and smiles for the first time in twenty years."
+ },
+ {
+  "id": "ch10_36",
+  "section": "ch10",
+  "kind": "img",
+  "start": 1428.155,
+  "end": 1429.921,
+  "text": "\"Again,\" he says."
+ },
+ {
+  "id": "outro_00",
+  "section": "outro",
+  "kind": "img",
+  "start": 1429.921,
+  "end": 1434.961,
+  "text": "From a flooded rice paddy to a lord of ten thousand koku."
+ },
+ {
+  "id": "outro_01",
+  "section": "outro",
+  "kind": "img",
+  "start": 1434.961,
+  "end": 1440.081,
+  "text": "That's how one life rose through feudal Japan, chapter by chapter."
+ },
+ {
+  "id": "outro_02",
+  "section": "outro",
+  "kind": "img",
+  "start": 1440.081,
+  "end": 1445.521,
+  "text": "You climbed the ladder with a spear. Then you were ordered to pull it up behind you."
+ },
+ {
+  "id": "outro_03",
+  "section": "outro",
+  "kind": "img",
+  "start": 1445.521,
+  "end": 1447.121,
+  "text": "And you did."
+ },
+ {
+  "id": "outro_04",
+  "section": "outro",
+  "kind": "img",
+  "start": 1447.121,
+  "end": 1452.921,
+  "text": "The man who never climbed a single step was the one who kept your family's graves."
+ },
+ {
+  "id": "outro_05",
+  "section": "outro",
+  "kind": "img",
+  "start": 1452.921,
+  "end": 1456.641,
+  "text": "...and that was the life you were born into."
+ },
+ {
+  "id": "outro_06",
+  "section": "outro",
+  "kind": "img",
+  "start": 1456.641,
+  "end": 1461.441,
+  "text": "If you made it to the end, tell me in the comments: at which chapter would you have stopped?"
+ },
+ {
+  "id": "outro_07",
+  "section": "outro",
+  "kind": "img",
+  "start": 1461.441,
+  "end": 1467.761,
+  "text": "And choose where you're born next — a Viking longship, a Roman legion, or the streets of 1920s New York?"
+ }
+]

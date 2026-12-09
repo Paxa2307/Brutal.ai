@@ -1,0 +1,12 @@
+{
+ "ch01": {"roman": "I", "title": "THE MUD", "meta": "Age 7 · Peasant · 1560"},
+ "ch02": {"roman": "II", "title": "THE LEVY", "meta": "Age 15 · Conscript · 1568"},
+ "ch03": {"roman": "III", "title": "THE SPEAR WALL", "meta": "Age 16 · Ashigaru spearman · 1569"},
+ "ch04": {"roman": "IV", "title": "THE HEAD", "meta": "Age 18 · Veteran spearman · 1571"},
+ "ch05": {"roman": "V", "title": "THE FIRE STICKS", "meta": "Age 21 · Squad leader · 1575"},
+ "ch06": {"roman": "VI", "title": "THE MOUNTAIN", "meta": "Age 24 · Ashigaru captain · 1578"},
+ "ch07": {"roman": "VII", "title": "THE TWO SWORDS", "meta": "Age 27 · Samurai · 1581"},
+ "ch08": {"roman": "VIII", "title": "THE LEDGER", "meta": "Age 33 · Castle commander · 1587"},
+ "ch09": {"roman": "IX", "title": "THE SWORD HUNT", "meta": "Age 34 · Castle commander · 1588"},
+ "ch10": {"roman": "X", "title": "THE LORD", "meta": "Age 46 · Daimyo · 1600"}
+}
