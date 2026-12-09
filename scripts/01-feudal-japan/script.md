@@ -3,8 +3,10 @@
 **Format:** cold open + 10 chapters · second person · present tense
 **Recurring threads:**
 - **Anchor object:** the *omamori* — a small cloth charm bag your mother sews, with a single grain of rice inside.
-- **Friend / conscience:** Kichi — the boy from the next paddy. Never climbs. Never lies.
-- **Patron / the system:** Gonroku — the scarred ashigaru captain who notices you, and keeps noticing you.
+- **The stone on the dyke:** the flat stone where you and Kichi scratched two marks — the field you'll own together one day.
+- **Your father:** the man who starts again. Dies in "the winter of five bags." His death is mirrored when *you* set the tax at five.
+- **Kichi:** your best friend. Saves your life; you steal his head; you flog him to save him; he tends your parents' graves for twenty years while you climb.
+- **Gonroku:** the scarred ashigaru captain who notices you, and keeps noticing you.
 - **Counter:** the ten men of your first spear squad.
 
 ---
@@ -28,6 +30,8 @@ Congratulations.
 You were born in Owari province, in a village with no name worth remembering.
 Forty houses. One well. Rice fields in every direction, and none of them yours.
 
+Your name is Jirō. Second son. There will be other names later.
+
 Japan is at war with itself.
 It has been for almost a hundred years.
 There is an emperor in Kyoto, but nobody listens to him.
@@ -39,13 +43,16 @@ What matters is rice.
 
 Your family farms land that belongs to a samurai you have never seen.
 Every autumn, his men come with baskets and a ledger.
-They take four bags of rice out of every ten.
+They take four bags out of every ten.
 In a bad year, they take five.
 They never take less.
 
-Your father plants. Your mother plants. You plant.
-You learn to push a seedling into the mud with one thumb, fast, a hand's width from the last one, a thousand times a day.
-Your back learns it before your head does.
+Your father is a quiet man with enormous hands.
+He never hits you. He never praises you either.
+He teaches you to push a seedling into the mud with one thumb — fast, a hand's width from the last one, a thousand times a day.
+When your row comes out crooked, he doesn't shout.
+He pulls it up and says, "Again."
+That's the only lesson he ever gives you. *Again.*
 
 At night your mother sews.
 She makes you a tiny cloth bag on a string — an *omamori*, a charm.
@@ -53,21 +60,28 @@ Inside she puts one grain of rice.
 "So you never forget what feeds you," she says.
 You wear it around your neck. You don't take it off.
 
-Your best friend is Kichi, the boy from the next paddy.
-He is slow, stubborn, and the most honest person you will ever meet.
+The boy in the next paddy is Kichi.
+He's a year older, slow, stubborn, and the most honest person you will ever meet.
+He has a little sister, Hana, who follows the two of you everywhere and throws mud at you when you ignore her.
+
+You and Kichi have a plan.
+One day you'll own a field. One field, together.
+On the dyke between your families' paddies there's a flat stone.
+You scratch two marks on it with a sickle. One for him, one for you.
+That's your field. It doesn't exist yet. You check the stone every day anyway.
+
 When the tax men come, Kichi's father hides a bag of rice under the floor.
 Kichi tells the tax men. Because they asked.
-His family eats millet that whole winter, and Kichi doesn't understand why everyone is angry with him.
-
-You understand.
-You're already learning the first rule of your life:
-The truth is a luxury. Rice is not.
+His family eats millet that whole winter.
+You bring him half your rice every evening, behind the stone, where nobody can see.
+He never thanks you. He just eats it, and the next day he works your row as well as his own.
 
 The year you turn eight, the war walks through your village.
 Soldiers from somewhere — you never learn which side — camp in your fields for two nights.
 When they leave, the seedlings are trampled flat.
 Your father stands in the ruined paddy for a long time.
-Then he picks up a seedling and starts again.
+Then he picks up a single seedling and pushes it back into the mud.
+"Again," he says.
 
 You don't know it yet, but that is the last time you will see someone fix something by starting again.
 
@@ -82,33 +96,36 @@ A conscript obeys the drum.
 The lord needs men.
 A rider comes with a list.
 Every household gives one son.
-Your father is too old. Your little brother is too young.
-That leaves you.
+Your older brother died of fever two winters ago. Your father is too old. That leaves you.
 
 Kichi's name is on the list too.
-He seems almost happy about it. He's never been more than a day's walk from home.
+
+The night before you leave, your father sits next to you outside the house.
+For a long time he says nothing.
+Then he takes your hand, turns it over, and looks at the calluses — the ones he gave you.
+"Come back," he says. "The field will wait."
+It's the longest thing he's ever said to you.
 
 Your mother checks that the *omamori* is still around your neck.
-Then she ties your straw sandals herself, tight, the way she did when you were small.
-She doesn't cry. Nobody in your village cries in front of the rider.
+Hana, twelve now, runs after you to the edge of the village and stops at the stone on the dyke.
+She doesn't wave. She just stands there.
+Kichi elbows you.
+"If you come back a big man," he says, "maybe she'll stop throwing mud at you."
 
 At the castle, nobody asks your name.
 A clerk hands you a helmet that looks like an iron rice bowl — a *jingasa*.
 A cheap breastplate, still dented from its last owner.
 It's called *okashi gusoku* — loan armor.
-The lord lends it to you.
 If you die, it goes to the next boy.
 
 And then they give you the spear.
-It is longer than three men lying end to end.
+It's longer than three men lying end to end.
 Five and a half meters of bamboo and oak, with a blade at the tip no bigger than your hand.
 
 You are now an *ashigaru*. A "light foot."
 The lowest rank in the army.
-Above you, there are samurai.
-Above them, there are generals.
-Above them, the lord.
-And below you, there is nobody at all.
+Above you, there are samurai. Above them, generals. Above them, the lord.
+Below you, there is nobody at all.
 
 Your squad is ten men.
 You learn their names the first night, because there's nothing else to do.
@@ -118,12 +135,12 @@ Goemon, who sings. Hachi, who doesn't.
 And three boys younger than you, who don't say anything at all.
 
 The man who trains you is Gonroku.
-A captain of ashigaru, scar from ear to chin, missing two fingers on his left hand.
+Captain of ashigaru. A scar from ear to chin. Two fingers missing on his left hand.
 On the first morning he walks down the line, stops in front of you and grabs your wrist.
 "Farmer," he says.
 You ask how he knows.
-"You hold a spear like you're planting it," he says.
-"Stop planting. Start killing."
+"You hold a spear like you're planting it.
+Stop planting. Start killing."
 
 ---
 
@@ -137,31 +154,40 @@ Ashigaru don't fight like heroes in stories.
 You stand shoulder to shoulder, three ranks deep, spears raised.
 On command, you bring them down together.
 You don't stab. You beat.
-A hundred spears falling like a hammer on whatever is in front of you — horses, men, other spears.
+A hundred spears falling like a hammer on whatever's in front of you.
 
-Gonroku drills you until you can do it asleep.
-Up. Down. Step. Up. Down. Step.
-"One man with a spear is a dead man," he says.
+"One man with a spear is a dead man," Gonroku says.
 "A hundred men with spears is a wall. Walls don't die."
 
 Your first battle is in the rain.
-You never see the enemy general. You never even learn the name of the field.
-You see mud, the back of the man in front of you, and spears coming down on the other side.
-Somebody's blade cuts the strap of your helmet.
-You hear a sound like dropping a sack of wet rice. That was Goemon.
+You never see the enemy general. You never learn the name of the field.
+You see mud, the back of the man in front of you, and spears coming down from the other side.
+You hear a sound like a sack of wet rice hitting the ground. That was Goemon.
 He stops singing in the middle of a breath.
 
+Then your foot slips.
+You go down on your back in the mud, and the wall closes over you.
+Above you, a forest of spears. Below you, mud filling your mouth.
+A blade comes down toward your face —
+and another spear knocks it aside.
+Kichi.
+He's standing over you with his feet on either side of your chest, holding the line alone.
+A blade opens his cheek from eye to jaw. He doesn't move.
+Then he reaches down, grabs the charm cord around your neck, and hauls you up by it.
+
 It lasts maybe an hour.
-When it's over, the drum beats, and you're alive, and you don't know why.
+When it's over, the drum beats, and you're alive.
+You know exactly why.
 
 That night you count.
 Ten men marched out. Nine came back.
-You lie awake and keep counting, as if the number might change.
 
-Kichi sits next to you and holds out a rice ball.
+Kichi sits next to you with a rag pressed to his face and holds out a rice ball.
 He hasn't eaten his.
 "For Goemon," he says. "He'd have been hungry."
-You eat it. You were hungry too.
+You try to thank him for the spear, for the mud, for your life.
+He waves it away.
+"We go home together," he says. "That was the deal. Two marks on the stone."
 
 ---
 
@@ -173,37 +199,39 @@ A veteran learns how the lord keeps score.
 
 The score is heads.
 
-After every battle, the generals sit on camp stools under a curtain.
-Soldiers line up with the heads of enemies they killed, washed, hair combed, sometimes with a touch of makeup.
+After every battle, the generals sit on camp stools behind a curtain.
+Soldiers line up with the heads of enemies they've killed — washed, hair combed, sometimes with a touch of makeup.
 A clerk writes everything down.
 A good head means rice. A great head — a samurai's, an officer's — means land.
 
-Ashigaru almost never get great heads. You're too far back. You're too busy staying alive in the wall.
+After a battle near a river, Kichi finds one.
+A samurai lying in the reeds. Fine armor. Silk underneath.
+Kichi's spear is still in him.
+Kichi is sitting in the water next to the body, shaking.
+He's never killed anyone up close before.
+"He just — ran onto it," he whispers. "He looked at me."
 
-But after a battle near a river, you find one.
-A samurai lying in the reeds. Fine armor. Silk under the armor.
-Dead. Not by you.
-Kichi is standing over him, holding a bloody spear, looking sick.
-"I didn't mean to," he says. "He just — ran onto it."
-
-Kichi doesn't want the head. He doesn't want to touch it.
+He doesn't want the head. He doesn't want to touch it.
 You look at the armor. You look at the silk.
 You think about four bags out of ten.
+You think about your father's hands.
 "Go back to the line," you tell him. "I'll take care of it."
 
-That evening you kneel under the curtain with a samurai's head on a board.
+That evening you kneel behind the curtain with a samurai's head on a board.
 The clerk writes down your name.
 A general nods. Just once. You'll remember that nod for the rest of your life.
 
-Your reward is three bags of rice and a promotion: you're moved to the front rank.
-And Gonroku, standing behind the general, looks at you for a long time.
+Your reward is three bags of rice and a place in the front rank.
+Gonroku, standing behind the general, looks at you for a long time.
 He saw the river. He knows whose spear it was.
-He says nothing.
 Later, by the fire, he says only:
 "Good. A man who can take what's in front of him goes far."
 
-Kichi never asks you about the head.
-That's worse than if he had.
+That night Kichi finds you.
+You wait for him to say it.
+He doesn't.
+He just looks at you with the new scar on his face — the one he got for you — and goes to sleep on the other side of the fire.
+For the first time in your lives, you sleep apart.
 
 You send the three bags of rice home.
 It's the first time your family eats white rice in winter.
@@ -216,14 +244,13 @@ It's the first time your family eats white rice in winter.
 A veteran stands in the wall.
 A squad leader decides who stands in front.
 
-You are made *kogashira* — leader of a squad.
-Ten men again. New faces. Of your first ten, six are still alive.
+You're made *kogashira* — leader of a squad.
+Of your first ten, six are still alive.
 
 And the war has changed.
-Portuguese ships brought a weapon to Japan a generation ago.
-Now every lord is making copies.
+Portuguese ships brought a new weapon to Japan a generation ago.
 The *teppō*. An iron tube, a burning cord, a lead ball.
-It's slow. It's loud. It fails in the rain.
+Slow. Loud. Useless in the rain.
 And any peasant can learn it in a week.
 
 That's the part the samurai hate.
@@ -231,21 +258,37 @@ A samurai trains with the sword from the age of five.
 A boy from a rice paddy can kill him from a hundred paces after seven days.
 
 Gonroku is put in charge of a gun unit, and he takes you with him.
-He teaches you how a volley works.
-Three ranks. The first fires. Steps back to reload. The second fires. Then the third.
-"The samurai fight for glory," Gonroku says. "We fight for rhythm."
+Three ranks. The first fires, steps back, reloads. Then the second. Then the third.
+"The samurai fight for glory," he says. "We fight for rhythm."
 
-The big battle comes in early summer.
-You stand behind a wooden fence in a long line of guns, and the enemy's famous cavalry charges at you across a wet field.
+The spring before the big battle, a peddler from Owari passes through the camp.
+He knows your village. He has news.
+Last year was a bad harvest. The tax men took five bags out of ten.
+Your father gave his share to your mother and your little sisters.
+They found him in early spring, face down in the paddy.
+There was a seedling in his hand.
+
+You stand there holding the peddler's sleeve, and you can't remember how to let go.
+
+Kichi takes your hand off the sleeve.
+He walks you out past the guns, to the edge of the camp, where there's a flooded field nobody is planting this year.
+He wades in. He motions for you to follow.
+And the two of you stand there in cold water up to your knees, saying nothing, until it's dark.
+It's the closest thing to a funeral your father will get.
+
+You never send rice home again. There's no one left to send it to who would eat it without crying.
+
+Three weeks later, you stand behind a wooden fence in a long line of guns, and the most famous cavalry in Japan charges at you across a wet field.
 Fire. Step back. Reload.
 Fire. Step back. Reload.
-It goes on for hours.
-At the end of the day, the most feared horsemen in Japan are lying in front of the fence.
+By evening the most feared horsemen in the country are lying in front of the fence.
 Not one of them reached you.
 
-For the first time, you understand something dangerous.
-The old world, where only the right blood could win wars, is ending.
-And the men ending it are people like you.
+And you understand something dangerous.
+The old world — where only the right blood could win wars — is ending.
+The men ending it are people like you.
+You decide you're going to be at the top when it's over. Whatever it costs.
+Nobody is ever taking five bags from your family again.
 
 ---
 
@@ -255,38 +298,55 @@ And the men ending it are people like you.
 A squad leader commands ten.
 A captain commands a hundred — and carries out orders nobody wants to say out loud.
 
-Gonroku gets a promotion and his own banner. You get his old company.
+Gonroku gets his own banner. You get his old company.
+Kichi is in it. Still a common spearman. Still the back row.
 
 That autumn the order comes.
-There's a temple complex in the hills.
-Monks with weapons, who refused to submit.
-And the villages around it, which fed the monks.
+There's a temple complex in the hills. Armed monks who refused to submit.
+And the villages around it that fed them.
 The order says: none of it should remain.
-
-You read it twice. You ask Gonroku what "none" means.
-"It means none," he says.
 
 You lead your hundred men up the mountain road at dawn.
 The temple burns for two days.
-So do the villages.
-One of them looks exactly like yours. Forty houses. One well.
-An old woman stands in a doorway and just watches you, the way your mother watched the tax riders.
-Your men look at you. Waiting for the order.
-You give it.
+Then you reach the last village.
+Forty houses. One well. A dyke between the paddies.
+An old woman stands in a doorway and watches you, the way your mother watched the tax riders.
 
-That night you find Kichi sitting alone, far from the fires.
-He's a common spearman still. He never rose a single step.
-He's holding a child's straw sandal he picked up from the road.
-"Do you remember," he asks, "what your mother put in your charm?"
-You touch the little bag on your chest.
-You don't answer.
+You give the order.
+And one man doesn't move.
 
-A week later, a messenger arrives with a gift from your lord.
+Kichi is standing in the road with an unlit torch in his hand.
+He puts it down on the ground. Carefully. Like a seedling.
+"No," he says. Just that. Because somebody asked.
+
+A hundred men are watching you.
+And Gonroku is watching you from his horse.
+Refusing an order in the field is death. Everybody knows the rule.
+Gonroku says quietly: "Your company. Your man. Deal with it."
+
+So you do the only thing that will keep Kichi's head on his shoulders.
+You take the bamboo rod yourself.
+Thirty strokes, in front of the whole company.
+You count every one out loud.
+He doesn't make a sound.
+On the twentieth stroke, he turns his head and looks at you, and you see the scar on his cheek — the one he got pulling you out of the mud.
+You keep counting.
+
+The village burns anyway.
+
+That night, you go to him with water.
+He won't drink it.
+"You saved my life," you say. "Gonroku would have taken your head."
+"I know," Kichi says. "That's why I can't stay."
+He leaves the army before dawn. Nobody stops him. A beaten peasant isn't worth chasing.
+He takes nothing with him except his old spear.
+
+A week later, a messenger brings you a gift from the lord.
 A sword. A real one.
 And a surname.
-You're a samurai now.
+You're a samurai now. Your name isn't Jirō anymore.
 
-Gonroku pours you sake and raises his cup.
+Gonroku pours you sake.
 "The lord remembers," he says, "the men who don't hesitate."
 
 ---
@@ -298,26 +358,35 @@ A captain is the best of the low.
 A samurai is the lowest of the high.
 
 You wear two swords now — the long one and the short one.
-Only samurai may wear both.
-Peasants bow to you on the road. Some of them are older than your father.
+Peasants bow to you on the road. Some of them are older than your father was.
 You catch yourself waiting for them to bow lower.
 
-But to the born samurai, you are still a farmer in borrowed clothes.
-At your first banquet, a young officer from an old family hands you his empty cup without looking at you.
+But to the born samurai, you're still a farmer in borrowed clothes.
+At your first banquet, a young officer from an old family hands you his empty cup without looking.
 He thinks you're a servant.
 You fill it.
 And you remember his family name.
 
-You learn things nobody taught you in the rice fields.
-How to bow to someone above you — and exactly how much less to bow to someone below.
-How to write.
-You practice characters at night by lamplight, like a child, so no one can see.
+You learn to write — at night, by lamplight, like a child, so no one can see.
 Your hand still shakes. Not from fear. From planting.
 
 The lord arranges a marriage for you.
-She's the daughter of a minor samurai family who needs a strong ally more than it needs pure blood.
+A minor samurai family needs a strong ally more than it needs pure blood.
 Her name is Yuki. She's sharp, and quiet, and unimpressed with you.
-On your wedding night she sees the cloth charm around your neck, worn grey now, and asks what's in it.
+
+The same month, a letter reaches you — your first letter ever — dictated to a village priest.
+It's from Hana.
+Kichi came home. His back healed badly. He plants anyway.
+Your mother died last winter, in her sleep. Kichi dug her grave himself, next to your father's.
+She's not married. She's twenty-five, which is old for a village girl.
+At the end there's one line:
+"The stone on the dyke still has two marks."
+
+You read it three times.
+Then you burn it in the lamp, because a samurai's wife shouldn't find letters from a farmer's daughter.
+You marry Yuki in the spring.
+
+On your wedding night she sees the cloth charm around your neck, worn grey now, and asks what's inside.
 You tell her. One grain of rice.
 She doesn't laugh. You're grateful for that.
 
@@ -329,31 +398,32 @@ She doesn't laugh. You're grateful for that.
 A samurai serves a castle.
 A commander rules one.
 
-The lord gives you a small castle and the land around it.
-Twelve villages.
-And with it, a job you know better than any man alive.
+The lord gives you a small castle and twelve villages.
+And with them, a job you know better than any man alive.
 
 Collecting rice.
 
 Every autumn now, your men go out with baskets and a ledger.
 Four bags out of ten.
-In a bad year — you sit in your office and decide whether it's five.
 
-One autumn, a delegation of farmers comes to your gate.
-The harvest was poor. They ask for mercy.
-The one doing the talking has mud dried on his shins, the exact shape of a paddy's water line.
+This year the harvest is poor.
+A group of farmers comes to your gate to ask for mercy.
+The one doing the talking has mud dried on his shins — the exact line of a paddy's water.
 You know that line. You had it every day until you were fifteen.
 
 Your treasurer whispers that the lord is watching every castle's numbers this year.
-Gonroku, who's now one of the lord's senior officers, rides through that same month.
+Gonroku, now one of the lord's senior officers, rides through that same month.
 He looks over your ledger and says:
 "Generosity is a samurai's privilege. Not a commander's."
 
 You take five.
 
-That night you take out the old charm.
-The cloth is thin as paper. You open it for the first time in twenty-six years.
-The grain of rice is still there. Dry, yellow, small.
+You know exactly what five means.
+Somewhere in your twelve villages, a quiet man with big hands will give his share to his children this winter.
+And in spring, someone will find him face down in a paddy.
+
+That night you open the charm for the first time in twenty-six years.
+The cloth is thin as paper. The grain of rice is still there. Dry, yellow, small.
 You close it again.
 
 ---
@@ -367,10 +437,9 @@ In 1588, he collects something else.
 An order arrives from the most powerful man in Japan.
 He was born a peasant too. He started as a sandal-bearer. Now he rules the whole country.
 And his order is this:
-Every farmer in Japan must give up his weapons.
+every farmer in Japan must give up his weapons.
 Swords. Spears. Bows. Guns.
-All of it.
-Officially, the metal will be melted down to build a giant Buddha.
+Officially, the metal will be melted down for a giant statue of the Buddha.
 Unofficially, everyone understands.
 
 A peasant with a spear can become a soldier.
@@ -378,27 +447,32 @@ A soldier can become a samurai.
 A samurai can become a lord.
 The men at the top climbed the ladder.
 Now they're pulling it up behind them.
-
 From now on, a farmer will be a farmer. Forever. And so will his sons.
 
-You're the one who has to carry it out in your twelve villages.
-Your men go house to house.
-Rusty spears come out from under floors. Old swords from collapsed roofs.
+The lord adds your old village to your lands that same year.
+So you're the one who carries out the order there.
 
-In the last village, a grey-haired man brings you a single long spear with a cracked shaft.
+You ride in with twenty men.
+Forty houses. One well. Nobody recognizes you in silk.
+At the last house, a man with a bent back and a long scar on his cheek comes out holding a single spear with a cracked shaft.
 You recognize the dent in the blade.
 It's from a battle in the rain, twenty years ago.
-It's Kichi.
+The blade that knocked death away from your face.
 
-He's back home. He left the army after the mountain. He went back to planting, just like his father.
-He hands you the spear and bows. Low. The way a farmer bows to a lord.
+Kichi kneels in the mud and holds the spear out across his palms.
+Behind him, in the doorway, stands Hana. Grey in her hair. Three children hiding behind her.
+She married Kichi's neighbor in the end. Late. A good man, Kichi says.
+
 "Is this all of them?" your clerk asks.
 "Yes," Kichi says. Because he's still the only honest man in Japan.
-Then he looks up at you.
-"You were the last one, you know," he says. "The last one of us who got through."
 
+You could leave it with him. Nobody would ever check.
 You take the spear.
 That's the order.
+
+As you turn your horse, Kichi says, very quietly — not to the lord, to you:
+"You were the last one, Jirō. The last one of us who got through."
+Nobody has called you that name in ten years.
 
 ---
 
@@ -409,27 +483,25 @@ A commander rules a castle.
 A lord rules a domain.
 
 The most powerful man in Japan dies.
-His heirs are children. His generals turn on each other.
-The whole country splits in two, and every lord has to choose a side.
+His heir is a child. His generals turn on each other.
+The whole country splits in two, and every lord must choose a side.
 The wrong choice means losing everything — land, castle, family, head.
 
 You've spent your whole life choosing right.
 You choose right again.
 
-In autumn, the two armies meet in a narrow valley in the fog.
+In autumn, two armies meet in a narrow valley in the fog.
 You're no longer in the wall. You're on a hill, on a camp stool, behind a curtain.
 Exactly where the generals sat when you brought them a head that wasn't yours.
-Messengers come and go. You move your men with a fan.
-Below you, ten thousand farmers' sons push spears down on other farmers' sons.
+Below you, ten thousand farmers' sons bring their spears down on other farmers' sons.
 
 Gonroku is on the other side.
 His lord chose wrong.
 
-By afternoon it's over.
-And before evening, they bring you a head on a board.
+Before evening, they bring you a head on a board.
 Grey hair. A scar from ear to chin.
-The clerk waits for you to write down a name.
-You write it.
+The clerk waits for you to say a name.
+You say it.
 
 Your reward is land.
 Ten thousand *koku* — enough rice to feed ten thousand people for a year.
@@ -438,37 +510,53 @@ Below it, you're a samurai with a castle.
 Above it, you're a *daimyo*. A lord.
 You're above it.
 
-The next spring, you ride to your old village.
-It's inside your own domain now.
-Forty houses. One well.
-Nobody recognizes you. They kneel in the mud as your horse passes, foreheads in the water.
+The next spring, you ride to your old village alone.
+You leave your horse at the edge of the rice fields and walk.
 
-Your mother's grave is on the hill behind the rice fields.
-You kneel there, alone, in silk.
-You take the charm from around your neck — it's been there thirty-nine years — and you open it.
-The grain of rice is still inside.
+Your parents' graves are on the hill behind the paddies.
+You expect weeds. A broken marker. Twenty years of nobody.
+Instead the grass is cut.
+There's a fresh bowl of rice on your father's stone. A seedling planted beside it, still green.
+Someone has been coming here. Every spring. For twenty years.
 
-You plant it.
-You push it into the mud with one thumb.
+You know who.
+
+You find him in the field below, in cold water up to his knees, his bent back to you, planting.
+Fast. A hand's width apart. A thousand times a day.
+Kichi doesn't kneel. He doesn't bow.
+He just looks at your silk and your two swords for a long moment.
+Then he holds out a bundle of seedlings.
+"Your row's crooked," he says. "It always was."
+
+You take off your sandals.
+You step into the water. It's as cold as it was when you were seven.
+You push a seedling into the mud with one thumb.
 Your hand still knows how.
 
-In the field below, a boy is planting seedlings in cold water up to his knees.
-Fast. A hand's width apart. A thousand times a day.
+On the dyke between you, there's a flat stone with two marks scratched on it.
+One for him. One for you.
+That field never happened.
+Behind you, on the path, Kichi's grandson is watching two old men plant rice.
 He'll never hold a spear.
 He'll never wear a sword.
 He'll never climb a single step.
 You made sure of that.
+
+Kichi straightens his back, looks at the stone, and smiles for the first time in twenty years.
+"Again," he says.
 
 ---
 
 ## OUTRO
 
 From a flooded rice paddy to a lord of ten thousand *koku*.
-That is how one life rose through feudal Japan, chapter by chapter.
+That's how one life rose through feudal Japan, chapter by chapter.
 
 You climbed the ladder with a spear.
 Then you were ordered to pull it up behind you.
 And you did.
+
+The man who never climbed a single step was the one who kept your family's graves.
 
 …and that was the life you were born into.
 
