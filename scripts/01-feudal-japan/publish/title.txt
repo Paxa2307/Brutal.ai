@@ -5,7 +5,7 @@ Alternatives (for an A/B test in YouTube Studio "Test & compare"):
 So You Were Born a Peasant in 1560 Japan
 So You Were Born a Peasant in Feudal Japan (Age 7 to 46)
 
-THUMBNAIL TEXT (must not repeat the title):
-MUD → LORD          (main, thumbnail A)
-KNEEL TO ME         (thumbnail B)
-AGAIN.              (thumbnail C)
+THUMBNAIL: see thumbnail-prompts.md
+A (main): meme duel, peasant boy vs daimyo, no text
+B: rank lineup, headline "FROM MUD TO DAIMYO"
+C: meme duel, recruit vs captain, no text

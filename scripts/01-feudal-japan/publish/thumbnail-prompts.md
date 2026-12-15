@@ -1,60 +1,72 @@
-# Превью (обложка) для ChatGPT
+# Превью (обложка) для ChatGPT: стиль как у канала-референса
+
+У референса было два типа обложек:
+1. **Мем-дуэль:** мультяшные персонажи с круглыми белыми мем-лицами, как в rage-комиксах, на детально нарисованном кинематографичном фоне. Слева испуганный, потеющий «ты»-новичок, справа ухмыляющийся босс на вершине. Текста нет.
+2. **Линейка рангов:** белый фон, сверху крупный заголовок (чёрный и красный), ниже ряд фигурок, растущих слева направо, над ними красные номера, под ними подписи званий.
+
+Делаем так же, но с нашим героем. Реальных политиков, нацистской символики и чужих франшиз у нас нет, и так должно остаться (причины ниже, в README канала).
 
 ## Как пользоваться
-1. Откройте ChatGPT (генерация картинок) и прикрепите `thumbnail-style-reference.png`. Это кадр из нашего видео, чтобы стиль превью совпал со стилем ролика.
-2. Вставьте промпт A целиком. Если надпись получилась кривой, напишите: «Same image, fix the text: exactly "MUD → LORD", nothing else».
-3. ChatGPT выдаёт картинку 3:2 (1536×1024). YouTube нужно 16:9 (1280×720): обрежьте сверху и снизу. Поэтому в промптах важное держится в центральной полосе.
-4. Сделайте 2–3 варианта (A, B, C). В YouTube Studio есть «Test & compare»: загрузите до трёх обложек, и YouTube сам выберет лучшую.
-
-Проверка перед загрузкой: уменьшите картинку до размера ногтя (примерно 160×90). Если всё ещё понятно, что там мальчик в грязи и князь, и читается надпись, превью годится.
+1. В ChatGPT вставьте промпт целиком.
+2. Если вышло не в 16:9, допишите: «Make it 16:9, 1280×720».
+3. Сделайте A и B (и C по желанию) и загрузите их в YouTube Studio → «Test & compare». YouTube сам выберет обложку, на которую чаще кликают.
+4. Проверка: уменьшите картинку до размера ногтя. Лица и эмоции должны читаться.
 
 ---
 
-## Промпт A (основной): «MUD → LORD»
+## A (основная): мем-дуэль «крестьянин против князя»
 
 ```
-YouTube thumbnail, 16:9 composition (keep all important content inside the central 16:9 band, top and bottom 10% are safe to crop).
+YouTube thumbnail, 16:9, 1280x720.
 
-Style: match the attached reference image exactly: graphic novel illustration, bold black ink outlines, muted earthy palette, cinematic lighting, feudal Japan, 16th century. Not photorealistic, not anime, not 3D.
+STYLE: cartoon digital illustration in the style of internet rage-comic memes. Every character has a big round plain WHITE meme face with thick black outlines and a simple, exaggerated expression (like classic rage-comic faces), on a normal cartoon body with detailed, accurate clothing. Background is a detailed, painterly, semi-realistic cinematic scene with depth and dramatic lighting. Clean, bold, high contrast, readable at very small size.
 
-Composition: a split image divided by a sharp diagonal line of golden light running from top-right to bottom-left.
+LEFT CHARACTER ("you", the beginning): a skinny young Japanese peasant boy, waist-up, large in frame. Round white meme face with a nervous, sweaty, forced smile, big shiny worried eyes, several sweat drops. Ragged patched brown kimono, rolled sleeves, conical straw hat, muddy arms. He is standing knee-deep in a muddy flooded rice paddy and clutching a small bundle of green rice seedlings to his chest, shoulders hunched.
 
-LEFT HALF (cold, blue-grey, misty dawn): a thin 7-year-old Japanese peasant boy with messy black hair and a ragged brown kimono, standing knee-deep in a flooded rice paddy, mud on his arms, a tiny cloth charm on a string around his neck. He looks up and to the right, toward the other half, with a hungry, determined stare. Large in frame, from the waist up, face clearly visible and well lit.
+RIGHT CHARACTER (the same person 40 years later, the top): a powerful Japanese daimyo lord, waist-up, slightly bigger than the boy. Round white meme face with a smug, half-lidded smirk and one raised eyebrow, looking down at the boy. Black hair in a samurai topknot (chonmage), black silk kamishimo with wide stiff shoulder wings and a small gold family crest, two katana swords at his belt, holding a closed folding war fan, relaxed confident pose.
 
-RIGHT HALF (warm, gold and deep red, candlelight): the same person forty years later, a Japanese daimyo lord in his mid-forties, grey temples, traditional chonmage topknot, black silk kataginu and hakama with a small family crest (mon), two swords at his side, seated on a raised tatami dais in a Japanese castle hall. In the background, rows of samurai retainers bow with foreheads to the floor. He looks straight at the viewer, cold and calm. Strictly Japanese clothing and architecture: no chairs, no thrones, no Chinese-style robes, no long beards.
+BACKGROUND: split lighting. Left side: cold blue-grey misty dawn over flooded rice paddies. Right side: warm golden sunset, a Japanese castle keep (tenshu) on stone walls, and rows of tiny samurai bowing to the ground in the distance. Strictly 16th-century Japan: no Chinese thrones, no long beards.
 
-TEXT: in the upper middle, across the diagonal, huge bold condensed white letters with a thick black outline and a soft dark shadow: "MUD → LORD". Exactly this text, spelled correctly, nothing else written anywhere in the image.
-
-High contrast, faces readable at very small size, simple uncluttered background, strong rim light on both figures, no watermark, no signature, no frame, no extra text.
+No text, no letters, no watermark, no logo.
 ```
 
-## Промпт B: «KNEEL TO ME»
+## B: линейка рангов «FROM MUD TO DAIMYO»
 
 ```
-YouTube thumbnail, 16:9 composition, important content in the central 16:9 band.
+YouTube thumbnail, 16:9, 1280x720, clean infographic style on a plain white background.
 
-Style: match the attached reference image: graphic novel illustration, bold ink outlines, muted earthy palette, cinematic lighting, feudal Japan, 16th century. Not photorealistic, not anime.
+TOP: a big bold condensed headline across the full width: the words "FROM MUD" in black and "TO DAIMYO" in red. Exactly this text.
 
-Scene: a small, thin 7-year-old Japanese peasant boy in a ragged brown kimono stands alone, knee-deep in a grey flooded rice paddy at dawn, seen from behind and slightly to the side, in the lower left third. Above and behind him, filling the misty sky like a giant ghostly vision, is the faint, enormous silhouette of a Japanese daimyo lord seated on a dais, with rows of tiny samurai bowing before him, painted in warm gold light inside the fog. Huge scale difference: tiny boy, gigantic vision of his future.
+BELOW: a lineup of 9 full-body standing figures from left to right, all the same Japanese man at different stages of his life, getting taller, older and more richly dressed from left to right, all facing the viewer. Semi-realistic cartoon illustration, clean outlines, accurate 16th-century Japanese clothing:
+1 PEASANT: thin boy of 7, ragged brown kimono, barefoot, straw hat
+2 CONSCRIPT: teenager in a plain kimono holding a bundle, iron conical jingasa hat
+3 ASHIGARU: foot soldier in cheap dented lamellar armor and jingasa, very long spear
+4 VETERAN: same armor, scarred, a sashimono banner flag on his back
+5 GUNNER: matchlock arquebus (tanegashima) on his shoulder, smoking fuse cord
+6 CAPTAIN: better armor, a commander's war fan, small banner
+7 SAMURAI: two swords, hakama, kataginu vest, chonmage topknot
+8 COMMANDER: full ornate samurai armor with a crested kabuto helmet
+9 DAIMYO: grey-templed lord in black silk kamishimo with gold crest, war fan, tallest, at the far right
 
-TEXT: on the right side, big bold white letters with a thick black outline: "KNEEL TO ME". Exactly this text, spelled correctly, nothing else written.
+Above each figure a red number 1 to 9. Under each figure a small black uppercase label exactly as written above: PEASANT, CONSCRIPT, ASHIGARU, VETERAN, GUNNER, CAPTAIN, SAMURAI, COMMANDER, DAIMYO.
 
-Strong contrast between the cold grey paddy and the warm gold vision, simple background, readable at small size, no watermark, no extra text.
+Faint grey silhouette of a Japanese castle behind the right side. No other text, no watermark.
 ```
 
-## Промпт C: «AGAIN.» (эмоциональный, про Кичи)
+Если ChatGPT путает подписи под фигурками, сгенерируйте линейку без текста (допишите `no text at all`), а заголовок, номера и подписи добавьте в Canva: шрифт Anton или Bebas Neue, номера красные, подписи чёрные.
+
+## C (запасная): мем-дуэль «новобранец против капитана»
 
 ```
-YouTube thumbnail, 16:9 composition, important content in the central 16:9 band.
+YouTube thumbnail, 16:9, 1280x720.
 
-Style: match the attached reference image: graphic novel illustration, bold ink outlines, muted earthy palette, soft golden spring light, feudal Japan, around 1600. Not photorealistic, not anime.
+STYLE: same as a rage-comic meme cartoon: big round plain WHITE meme faces with thick black outlines and exaggerated expressions, on normal cartoon bodies with detailed accurate clothing; detailed painterly semi-realistic background with dramatic lighting.
 
-Scene: two old Japanese men standing knee-deep in a flooded rice paddy, planting rice seedlings side by side, shot from a low angle close to the water. On the left, a lord in his forties in expensive black silk robes, rolled up to the knees, with a chonmage topknot, his sandals left on the bank. On the right, a bent peasant of the same age in a straw hat and a patched kimono, with a long old scar across his cheek, smiling for the first time, holding out a bundle of green seedlings to the lord. In the foreground, on the earthen dyke, a flat stone with two simple marks scratched into it.
+LEFT: a terrified teenage Japanese foot soldier (ashigaru), waist-up, round white meme face with a wobbly scared smile, teary shiny eyes and sweat drops, wearing a dented cheap iron conical jingasa helmet that is too big for him and loose lamellar armor, awkwardly hugging an absurdly long bamboo spear.
 
-TEXT: in the upper left, big bold white letters with a thick black outline: "AGAIN." Exactly this one word with a period, nothing else written.
+RIGHT: his battle-hardened captain, waist-up, round white meme face with a cold smug grin, a scar running from ear to chin, two fingers missing on his left hand, dark lacquered samurai armor, arms crossed.
 
-Warm, emotional, high contrast faces, simple background, readable at small size, no watermark, no extra text.
+BACKGROUND: a rainy muddy 16th-century Japanese battlefield, a wall of long spears and banners (nobori) in the mist, grey-blue light with a warm torch glow on the captain.
+
+No text, no letters, no watermark, no logo.
 ```
-
-## Если ChatGPT искажает надпись
-Сгенерируйте без текста (уберите блок TEXT и допишите `no text at all`), а надпись добавьте в Canva: шрифт Bebas Neue или Anton, белый цвет, чёрная обводка 8–10 px, примерно треть высоты кадра.

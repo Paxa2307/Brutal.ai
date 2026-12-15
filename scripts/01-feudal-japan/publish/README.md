@@ -8,14 +8,14 @@
 | Описание с таймкодами глав | `publish/description.txt` |
 | Теги | `publish/tags.txt` |
 | Субтитры (английские) | `publish/subtitles.en.srt` |
-| Промпты превью для ChatGPT | `publish/thumbnail-prompts.md` + `publish/thumbnail-style-reference.png` |
+| Промпты превью для ChatGPT (стиль референса) | `publish/thumbnail-prompts.md` |
 | Закреплённый комментарий | `publish/pinned-comment.txt` |
 
 ## Загрузка в YouTube Studio: по шагам
 1. **Create → Upload video**, загрузите mp4.
 2. **Title:** первая строка из `title.txt`.
 3. **Description:** весь `description.txt` как есть. Таймкоды начинаются с 0:00, поэтому главы появятся автоматически.
-4. **Thumbnail:** загрузите превью A. Если доступно «Test & compare», добавьте ещё B и C.
+4. **Thumbnail:** загрузите превью A (мем-дуэль). Если доступно «Test & compare», добавьте B (линейка рангов) и C.
 5. **Audience:** «No, it's not made for kids».
 6. **Show more:**
    - **Altered content:** «Yes». Голос, картинки и музыка сгенерированы. Ролик от этого не теряет ни показов, ни монетизации, а отметка страхует канал.
