@@ -1,0 +1,4 @@
+Square 800x800 YouTube channel avatar, centered composition that still works when cropped to a circle.
+A single cartoon character in rage-comic meme style: a big round plain WHITE meme face with thick black outlines, a sly, confident half-smirk with one raised eyebrow and ONE small sweat drop on the forehead (half nervous beginner, half future boss). Head and shoulders only, plain dark-brown peasant tunic with a simple rope belt.
+Background: solid deep red (#B3121B) with a thin black ring around the edge.
+Bold, flat, high contrast, readable at 48 pixels. No text, no letters, no watermark.

@@ -1,0 +1,18 @@
+YouTube thumbnail, 16:9, 1280x720, clean infographic style on a plain white background.
+
+TOP: a big bold condensed headline across the full width: the words "FROM MUD" in black and "TO DAIMYO" in red. Exactly this text.
+
+BELOW: a lineup of 9 full-body standing figures from left to right, all the same Japanese man at different stages of his life, getting taller, older and more richly dressed from left to right, all facing the viewer. Semi-realistic cartoon illustration, clean outlines, accurate 16th-century Japanese clothing:
+1 PEASANT: thin boy of 7, ragged brown kimono, barefoot, straw hat
+2 CONSCRIPT: teenager in a plain kimono holding a bundle, iron conical jingasa hat
+3 ASHIGARU: foot soldier in cheap dented lamellar armor and jingasa, very long spear
+4 VETERAN: same armor, scarred, a sashimono banner flag on his back
+5 GUNNER: matchlock arquebus (tanegashima) on his shoulder, smoking fuse cord
+6 CAPTAIN: better armor, a commander's war fan, small banner
+7 SAMURAI: two swords, hakama, kataginu vest, chonmage topknot
+8 COMMANDER: full ornate samurai armor with a crested kabuto helmet
+9 DAIMYO: grey-templed lord in black silk kamishimo with gold crest, war fan, tallest, at the far right
+
+Above each figure a red number 1 to 9. Under each figure a small black uppercase label exactly as written above: PEASANT, CONSCRIPT, ASHIGARU, VETERAN, GUNNER, CAPTAIN, SAMURAI, COMMANDER, DAIMYO.
+
+Faint grey silhouette of a Japanese castle behind the right side. No other text, no watermark.
