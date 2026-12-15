@@ -52,11 +52,11 @@
  "ch04_17": "seated general looks like a monk (minor)",
  "ch04_23": "soldiers sitting, not sleeping, WWII-like caps",
  "ch05_01": "European tents, checked vests",
- "ch05_04": "flintlock rather than matchlock (minor)",
- "ch05_06": "modern caps (minor)",
+ "ch05_04": "baseball-cap-like brim with headband, flintlock — upgraded from minor, rewritten bare-headed",
+ "ch05_06": "WWII bucket hats on recruits — upgraded from minor, rewritten bare-headed",
  "ch05_13": "peddler looks like a Western cowboy in a fedora | fix run: peddler fixed, but European A-frame tents both variants; rewritten as road + flat cloth screen",
  "ch05_14": "peddler is a twin of the soldier, European tents",
- "ch05_11": "crossed muskets, one fedora (minor)",
+ "ch05_11": "bowler/beanie hats, crossed muskets — upgraded from minor, rewritten bare-headed",
  "ch05_20": "modern handshake, button-up henley shirt",
  "ch05_21": "WWII soldiers with helmets, boots and bayonet rifles",
  "ch05_23": "cowboy hats",
@@ -115,5 +115,10 @@
  "ch10_32": "boy plants instead of watching (minor)",
  "ch10_36": "power lines in the sky",
  "outro_05": "utility pole in the background, karate-gi look",
- "ch01_23": "utility pole with wires and modern houses in background (found by zoomed sweep) — prompt rewritten: open terraces + thatched farmhouse"
+ "ch01_23": "utility pole with wires and modern houses in background (found by zoomed sweep) — prompt rewritten: open terraces + thatched farmhouse",
+ "ch05_09": "background gunners in WWII-style round helmets, GON with belt buckle — rewritten bare-headed",
+ "ch05_17": "small utility pole with wire in background — painted out",
+ "ch05_22": "small utility pole in background — painted out",
+ "ch01_01": "tiny utility pole in background — painted out",
+ "ch01_03": "tiny utility pole in background — painted out"
 }
