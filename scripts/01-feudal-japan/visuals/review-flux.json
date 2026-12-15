@@ -104,7 +104,7 @@
  "ch10_02": "generals in caps, one wears eyeglasses, no child",
  "ch10_03": "five men duelling instead of two armies",
  "ch09_28": "walking instead of riding (minor)",
- "ch10_06": "bearded soldiers (minor)",
+ "ch10_06": "bearded soldiers in WWI-style brimmed helmets in the foreground — upgraded from minor, rewritten as distant wide shot",
  "ch10_07": "modern shoes (minor)",
  "ch10_08": "European heraldic eagle flag with Latin text",
  "ch10_13": "holds a card with fake text",
@@ -120,5 +120,8 @@
  "ch05_17": "small utility pole with wire in background — painted out",
  "ch05_22": "small utility pole in background — painted out",
  "ch01_01": "tiny utility pole in background — painted out",
- "ch01_03": "tiny utility pole in background — painted out"
+ "ch01_03": "tiny utility pole in background — painted out",
+ "ch08_06": "one farmer in a modern cap (strip sweep) — rewritten bare-headed",
+ "ch09_18": "K40 wears a Western straw boater/fedora (strip sweep) — K40 descriptor now sugegasa",
+ "ch06_27": "wires strung from a leaning pole — painted out"
 }
