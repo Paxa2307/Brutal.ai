@@ -2,9 +2,9 @@
  "_style": "graphic novel illustration, bold ink outlines, muted earthy palette, cinematic lighting, feudal Japan 16th century",
  "J7": "a thin 7 year old Japanese peasant boy with messy black hair in a ragged brown kimono",
  "J15": "a lean 15 year old Japanese peasant youth with messy black hair in a patched brown kimono",
- "J16": "a lean young Japanese ashigaru foot soldier with messy black hair under a conical iron jingasa hat, dented black breastplate",
- "J21": "a lean hardened Japanese ashigaru squad leader in his twenties, conical iron jingasa hat, dark breastplate, white headband",
- "J24": "a grim Japanese ashigaru captain in his twenties, dark lacquered armor, conical jingasa hat, cold eyes",
+ "J16": "a lean young Japanese ashigaru foot soldier with messy black hair under a conical iron jingasa hat, dented black breastplate, clothes tied with a cloth sash",
+ "J21": "a lean hardened Japanese ashigaru squad leader in his twenties, conical iron jingasa hat, dark breastplate, white headband, clothes tied with a cloth sash",
+ "J24": "a grim Japanese ashigaru captain in his twenties, dark lacquered armor, conical jingasa hat, cold eyes, clothes tied with a cloth sash",
  "J27": "a Japanese samurai in his late twenties with a topknot, dark blue kimono, two swords at his hip",
  "J34": "a stern Japanese samurai castle commander in his thirties with a topknot, grey silk hakama, two swords",
  "J46": "a grey-templed Japanese daimyo lord in his forties with a topknot, black silk robes",
@@ -17,7 +17,7 @@
  "HANA6": "a small Japanese peasant girl with two short pigtails, muddy hands, in a faded cotton kimono",
  "HANA12": "a 12 year old Japanese peasant girl with long black hair tied back, in a faded cotton kimono",
  "HANA30": "a Japanese peasant woman in her thirties with grey streaks in her hair, in a faded indigo cotton kimono",
- "GON": "a grizzled Japanese ashigaru captain in his fifties, clean-shaven East Asian face, shaved crown with a small grey topknot, a long scar from ear to chin, wide flat black lacquered jingasa hat, dark iron chest armour laced with dark cord",
+ "GON": "a grizzled Japanese ashigaru captain in his fifties, clean-shaven East Asian face, shaved crown with a small grey topknot, a long scar from ear to chin, wide flat black lacquered jingasa hat, dark iron chest armour laced with dark cord, clothes tied with a cloth sash",
  "GONLORD": "a grizzled Japanese general in his sixties, clean-shaven East Asian face, grey topknot, a long scar from ear to chin, ornate black and red lacquered samurai armour",
  "YUKI": "a composed young Japanese noblewoman with a sharp gaze in an elegant kimono"
 }
