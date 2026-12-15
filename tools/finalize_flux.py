@@ -22,7 +22,7 @@ for s in shots:
         if os.path.exists(f'{ep}/graphics/{i}.png'): continue
         print('no image for', i); continue
     dst = f'{ep}/images/{i}.png'
-    if i in paint and i not in picks:
+    if i in paint:  # specs are written against the finally chosen image
         subprocess.run([sys.executable, f'{here}/paint_out.py', src, dst] + paint[i], check=True)
     else:
         shutil.copyfile(src, dst)
