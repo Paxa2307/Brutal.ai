@@ -765,7 +765,7 @@ async function init(cfg) {
   buildTextures();
   await Promise.all(cfg.images.map(n => loadImg(n, '../build/art/' + n + '.png')));
   await document.fonts.load('800 60px "MS"'); await document.fonts.load('900 60px "MS"'); await document.fonts.load('900 60px "PF"');
-  await document.fonts.load('900 60px "MS"', 'АБВ'); await document.fonts.load('900 60px "PF"', 'АБВ');
+  await document.fonts.load('800 60px "MS"', 'АБВ'); await document.fonts.load('900 60px "MS"', 'АБВ'); await document.fonts.load('900 60px "PF"', 'АБВ');
   return true;
 }
 function grab(q) { return cv.toDataURL('image/jpeg', q || 0.92); }
