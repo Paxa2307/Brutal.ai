@@ -1,8 +1,8 @@
-# Оформление канала
+# Оформление канала Born Into
 
 В стиле референса: мем-лица как в rage-комиксах на детальном мультяшном фоне и чистая инфографика на белом фоне с акцентами чёрным и красным.
 
-Название канала пока не выбрано. В промптах стоит `BORN INTO`: если выберете другое, просто замените эти слова.
+**Название канала: Born Into. Адрес: @BornInto** (резерв, если занят: @BornIntoPOV).
 
 ---
 
@@ -61,7 +61,7 @@ history, history story, so you were born, life at every rank, what if you were b
 - **Channel trailer** (для тех, кто не подписан): эпизод 01.
 - **Featured video for returning subscribers:** самое свежее видео.
 - **Разделы на главной:** «Videos», потом плейлист «So You Were Born a…» (все эпизоды).
-- **Handle:** короткий, например `@BornIntoHistory`. Проверьте, что он свободен.
+- **Handle:** `@BornInto` (запасной: `@BornIntoPOV`).
 - **Country:** United States (или ваша страна, если нужна монетизация по месту жительства), **language:** English.
 - Default upload settings (Settings → Upload defaults): категория Education, язык English, лицензия Standard, «Altered content — Yes» по умолчанию.
 
@@ -79,7 +79,7 @@ history, history story, so you were born, life at every rank, what if you were b
 Свободные адреса (по ним сейчас нет канала):
 | Название | Адрес |
 |---|---|
-| **Born Into** (рекомендую) | @BornInto |
+| **Born Into** ✅ выбрано | @BornInto |
 | Lifespan POV | @LifespanPOV |
 | Chapters of a Life | @ChaptersOfALife |
 | Lives of Nobodies | @LivesOfNobodies |
