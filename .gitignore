@@ -2,4 +2,4 @@
 scripts/*/render/
 scripts/*/music/*.wav
 __pycache__/
-scripts/*/images-flux/
+scripts/*/images-flux*/
