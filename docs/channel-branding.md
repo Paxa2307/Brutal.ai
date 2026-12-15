@@ -73,3 +73,17 @@ history, history story, so you were born, life at every rank, what if you were b
 - очень частые однотипные ролики по одному шаблону: YouTube может посчитать это «неоригинальным» массовым контентом.
 
 Что делаем мы: оригинальные сценарии с персонажами и драматургией, исторические эпохи без чужих брендов, честная пометка про ИИ, выпуск примерно раз в неделю.
+
+## 7. Варианты названия (проверено 15.12.2026)
+
+Свободные адреса (по ним сейчас нет канала):
+| Название | Адрес |
+|---|---|
+| **Born Into** (рекомендую) | @BornInto |
+| Lifespan POV | @LifespanPOV |
+| Chapters of a Life | @ChaptersOfALife |
+| Lives of Nobodies | @LivesOfNobodies |
+| The Long Climb | @TheLongClimbHistory |
+| Born Into POV | @BornIntoPOV |
+
+Заняты, причём часть каналов из нашей же ниши «жизнь на каждом ранге»: So You Were Born (ролики про животных в нашем формате названий), Rags to Ranks (64 видео, выходят каждый день), Mud to Crown и Born at the Bottom (созданы, но видео пока нет), а также Your Other Life, Whole Life POV, Peasant to King, Born Into History, Lowborn History, Dirt Poor History, Start At The Bottom.
