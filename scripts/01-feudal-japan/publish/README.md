@@ -3,7 +3,7 @@
 ## Файлы
 | Что | Где |
 |---|---|
-| Видео (вариант B, оркестровая музыка, 1080p, 24:27) | `render/UPLOAD_So-You-Were-Born-a-Peasant-in-Feudal-Japan.mp4` (файл не в git: 445 МБ; кадры перерисованы FLUX.2 klein, 15.12.2026) |
+| Видео (вариант B, оркестровая музыка, 1080p, 24:27) | `render/UPLOAD_So-You-Were-Born-a-Peasant-in-Feudal-Japan.small.mp4` (файл не в git: 360 МБ, сжатая копия для отправки; полная: UPLOAD_….mp4, 424 МБ; кадры перерисованы FLUX.2 klein, 15.12.2026) |
 | Название и надписи для превью | `publish/title.txt` |
 | Описание с таймкодами глав | `publish/description.txt` |
 | Теги | `publish/tags.txt` |
