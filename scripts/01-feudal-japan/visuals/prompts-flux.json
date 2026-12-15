@@ -74,10 +74,10 @@
  "ch06_28": "A messenger kneels and presents a black lacquered sword box with both hands to {J24}, who stands looking down at it. Two people only.",
  "ch06_29": "Close-up of a gleaming katana being drawn a few inches out of a black lacquered scabbard, one hand on the hilt. One sword only.",
  "ch06_30": "Close-up: a young samurai with a topknot holds a polished katana blade horizontally in front of his face with both hands, his own eye reflected in the bright steel; only one sword in the frame",
- "ch07_01": "{J27} walks along a country road, full body, side view, a long and a short sword in black scabbards at his left hip, hands relaxed at his sides.",
- "ch07_03": "Two old peasants bow deeply at the side of a country road as a samurai's legs and two sword scabbards pass in the foreground.",
+ "ch07_01": "{J27} walks along a dirt country road between thatched farmhouses, full body, side view, two swords sheathed in black scabbards thrust through his sash at his left hip, both hands relaxed and empty",
+ "ch07_03": "Two old Japanese peasants in patched brown kimono kneel and bow deeply with their foreheads to the ground at the side of a dirt village road lined with thatched huts; in the foreground pass the legs of a samurai in grey hakama trousers and straw sandals",
  "ch07_05": "Three elegant samurai nobles in fine robes whisper behind their fans in a hall, sneering, seen waist-up.",
- "ch07_06": "A samurai banquet: a young noble officer, without looking, holds out an empty sake cup in one hand. Low tables, lanterns. Two or three people in focus.",
+ "ch07_06": "A samurai banquet in a tatami hall lit by paper lanterns: samurai sit on the floor behind small individual lacquered tray tables; a young noble officer, without looking, holds out an empty shallow red lacquered sake cup in one hand. Two or three people in focus",
  "ch07_10": "An older samurai lord speaks to {J27} in a formal tatami hall; both kneel facing each other. Two people only.",
  "ch07_11": "Two samurai families meet formally in a tatami room, kneeling in two lines facing each other, hands on their knees.",
  "ch08_04": "Two samurai tax collectors with straw baskets and an account ledger walk into a village in autumn, seen from behind.",
@@ -129,5 +129,8 @@
  "ch05_23": "Two dark silhouettes of bare-headed Japanese peasant soldiers standing knee-deep in a flooded abandoned rice field at dusk, seen from a distance, reflections in the still water, silent",
  "ch06_03": "{J24} kneels on one knee and bows his head low, receiving a large war banner on a pole from {GONLORD}, who stands holding it out to him. Two people only, formal ceremony, white camp curtains behind",
  "ch06_06": "Three Buddhist warrior monks (sohei) stand guard at a large wooden temple gate: white cloth hoods wrapped around their heads leaving only the face visible, dark monk robes over armour, each holding one naginata, a tall pole with a long curved blade at the top",
- "ch06_31": "{GONLORD} kneeling at a low table pours sake from a small white ceramic tokkuri flask into a shallow red lacquered sakazuki cup held out by {J27}, who kneels opposite him; candlelight, tatami room"
+ "ch06_31": "{GONLORD} kneeling at a low table pours sake from a small white ceramic tokkuri flask into a shallow red lacquered sakazuki cup held out by {J27}, who kneels opposite him; candlelight, tatami room",
+ "ch07_04": "{J27} stands on a dirt road looking down coldly at two bare-headed old peasants kneeling with their foreheads pressed to the ground before him",
+ "ch07_07": "{J27} kneels on the tatami and pours sake from a small white ceramic tokkuri flask into a shallow red lacquered cup on a tray, with a cold, controlled face; candlelight",
+ "ch07_08": "{J27} kneels alone at a low writing desk at night practising calligraphy by the light of a paper lamp, holding one ink brush over a sheet of paper; ink stone beside him; no swords"
 }
