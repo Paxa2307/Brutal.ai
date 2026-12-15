@@ -5,9 +5,9 @@
  "ch07_02": "Close-up still life of a samurai's waist: a long katana and a shorter wakizashi, both in black lacquered scabbards with braided hilts, tucked side by side through a knotted grey silk obi over a dark blue kimono. No hands, no face, just the two swords and the sash.",
  "ch10_07": "{J46}, clean-shaven, sits on a simple folding wooden camp stool on a hilltop in front of white field curtains (jinmaku) painted with a large black family crest. He holds a closed war fan in one hand resting on his knee. Below the hill, a misty valley with small coloured banners. Japanese military camp; no chairs, no throne, no Chinese furniture, no long beard.",
  "cold_open_00": "A candlelit Japanese castle hall seen from behind a seated lord: in the foreground his back and black silk shoulders; in front of him, two neat rows of samurai retainers bow with foreheads to the tatami floor, small and evenly spaced, drawn as simple shapes. Symmetrical, calm, golden candlelight.",
- "cold_open_01": "Low angle close to the tatami floor: one samurai retainer kneels with his forehead pressed to the mat, hands flat on the floor in front of him; behind him two more bowing figures, blurred. In the near foreground the hem of a lord's black silk robe.",
+ "cold_open_01": "Low angle close to the tatami floor: one samurai retainer kneels with his forehead pressed to the mat and both hands flat on the floor in front of him. In the left foreground, the dark hem of a lord's silk robe. One kneeling man only.",
  "ch01_06": "A shogun in fine court robes sits alone on a raised tatami platform in a huge empty hall, hands resting on his knees. Far away at the open doors, three warlords in armour walk out, seen from behind as small silhouettes.",
- "ch01_07": "A hillside covered with tall colourful nobori war banners on poles and upright spear shafts, no people visible, wind blowing the banners, cloudy sky. Wide landscape shot.",
+ "ch01_07": "A hillside covered with tall narrow nobori war banners on poles, each banner a plain single colour with one simple round family crest, upright spear shafts between them, no people, wind, cloudy sky. Wide landscape shot.",
  "ch01_10": "Two samurai tax collectors in autumn arrive at a peasant hut: one carries an empty straw basket on his back, the other holds an open account ledger in both hands. A peasant bows at the doorway. Fallen leaves.",
  "ch01_29": "Inside a dim peasant hut, {K8} points at a loose floorboard. Two samurai tax collectors stand at the door looking at it; his father sits on the floor with his head hanging. Four people, clearly separated.",
  "ch01_33": "A column of ashigaru foot soldiers marching along a dirt road toward a small village, seen from far away from a hill, small figures in a line with spears on their shoulders, dust in the air.",
@@ -103,5 +103,7 @@
  "ch10_09": "A huge battle in a foggy valley seen from a high hill: two dark masses of spear formations meeting far below, banners, fog. Tiny figures, epic landscape.",
  "ch10_10": "{GONLORD} rides at the head of troops under unfamiliar banners, seen from far away, side view.",
  "ch10_16": "{J46} sits on a raised tatami dais in a grand castle hall; in front of him, two rows of retainers bow to the floor, small and evenly spaced. Seen from the side.",
- "ch10_17": "{J46} walks alone on a path between flooded rice fields in spring, seen from behind; far behind him, his horse waits tied to a tree."
+ "ch10_17": "{J46} walks alone on a path between flooded rice fields in spring, seen from behind; far behind him, his horse waits tied to a tree.",
+ "cold_open_02": "Endless golden rice fields under a warm evening sky stretching to the horizon, a small castle on a distant hill. No people. Wide landscape.",
+ "ch01_05": "The imperial palace in Kyoto: an old court noble in loose white and purple court robes and a tall black lacquered court hat sits alone in a vast empty hall, quiet and ignored."
 }

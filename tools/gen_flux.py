@@ -13,7 +13,7 @@ from diffusers import Flux2KleinPipeline
 REPO = 'black-forest-labs/FLUX.2-klein-4B'
 STYLE = ('graphic novel illustration, bold black ink outlines, flat muted earthy colours, '
          'cinematic lighting, 16th-century feudal Japan (Sengoku period), historically accurate '
-         'Japanese clothing, armour and architecture, clean readable composition, natural anatomy')
+         'Japanese clothing and architecture, clean readable composition, natural anatomy')
 RULES = ('Show only what is described above and nothing else; keep the background calm and uncluttered. '
          'Natural anatomy, correctly drawn hands. Pre-industrial 16th-century world.')
 
