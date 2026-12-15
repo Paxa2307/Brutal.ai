@@ -14,9 +14,8 @@ REPO = 'black-forest-labs/FLUX.2-klein-4B'
 STYLE = ('graphic novel illustration, bold black ink outlines, flat muted earthy colours, '
          'cinematic lighting, 16th-century feudal Japan (Sengoku period), historically accurate '
          'Japanese clothing, armour and architecture, clean readable composition, natural anatomy')
-RULES = ('Composition rules: at most two or three people in sharp focus, any other people are distant '
-         'silhouettes; every hand has five fingers and belongs to a visible arm; each person holds at most '
-         'one weapon, held naturally; no floating or duplicated weapons, no merged bodies, no text or letters')
+RULES = ('Show only what is described above and nothing else; keep the background calm and uncluttered. '
+         'Natural anatomy, correctly drawn hands. Pre-industrial 16th-century world.')
 
 def args():
     a = sys.argv[1:]; ep, out = a[0], a[1]; v, size, ids = 1, '1024x576', []
