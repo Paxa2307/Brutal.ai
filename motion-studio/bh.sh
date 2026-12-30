@@ -1,0 +1,1 @@
+for s in $(seq 0 60 420); do ./cpp/bh $s $((s+60)) 1 1.5 frames/bh_raw && ffmpeg -y -v error -start_number $s -i frames/bh_raw/%05d.bmp -vf scale=1080:1920:flags=area -q:v 2 -start_number $s frames/bh/%05d.jpg && rm -f frames/bh_raw/*.bmp; done; echo done; ls frames/bh | wc -l

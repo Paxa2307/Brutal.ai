@@ -1,0 +1,8 @@
+node_modules/
+frames/
+out/
+prev/
+fonts.css
+audio/*.wav
+cpp/bh
+__pycache__/
