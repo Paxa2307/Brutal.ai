@@ -6,8 +6,10 @@
 - **The brick by the stoop:** on the stoop of 117 Mulberry Street you and Sal scratch two initials into a brick. One day you'll own this building. Together.
 - **Your father:** a baker who pays a Black Hand envelope every month and says the same thing each time: "Everybody pays." You will make the city live by those words.
 - **Sal Esposito:** your best friend. Becomes a cop. Never takes an envelope, so he's never promoted. Marries your sister. Keeps the bakery alive while you climb.
+- **Your family:** Lucia, a seamstress who never asks where the money comes from; your son Joey, who wants to be you; your daughter Anna, who refuses to.
 - **Carmine Basso:** the soft-spoken neighborhood boss who notices you, raises you, and turns out to be the man who sent your father the letters.
 - **Counter:** the ten newsboys of the Mulberry Street corner.
+- **Ending:** you break the oath to save your son and yourself, and the corner comes to collect.
 
 ---
 
@@ -350,6 +352,12 @@ You stand at the back of the church and leave before the photographs.
 In the envelope you give her, there's enough money to buy a building.
 She sends it back unopened.
 
+That same year, you marry too.
+Lucia Moretti, a seamstress from Elizabeth Street, with a laugh that fills a room.
+On your first night in the new house, she finds the gun in your coat.
+She puts it in a drawer, closes the drawer, and never mentions it again.
+Like your mother, she never asks where the money comes from.
+
 ---
 
 ## CHAPTER VIII — THE ENVELOPE
@@ -358,7 +366,9 @@ She sends it back unopened.
 A captain commands men.
 A captain of rackets commands a whole city.
 
-In December 1933, Prohibition ends.
+In December 1933, your son is born.
+You name him Giuseppe, after your father. Everybody calls him Joey.
+The same week, Prohibition ends.
 Alcohol is legal again, and the money from the sea dries up overnight.
 Half the gangsters in New York are suddenly unemployed.
 
@@ -437,6 +447,12 @@ For the rest of the war, your men watch the docks for the government.
 Not a single act of sabotage happens on the New York waterfront.
 Later, the government will try very hard to forget that it ever asked.
 
+Joey is eight. Anna is five.
+That night, Joey watches from the stairs as the officer leaves, hat in hand.
+"Papa," he whispers, "are you the boss of the Navy?"
+You laugh.
+You don't say no.
+
 That year, Patsy, who used to sing on the corner, is found in the East River.
 Dutch dies in Sing Sing.
 The younger Russo cousin is deported to Italy, a country he's never seen.
@@ -447,7 +463,7 @@ The younger Russo cousin is deported to Italy, a country he's never seen.
 *Age 45 · Boss · 1951*
 
 An underboss has power.
-A boss has a table at the Commission.
+A boss has a seat at the Commission.
 
 Your boss dies of a heart attack in his garden.
 Nobody shot him. In your world, that almost counts as a miracle.
@@ -456,15 +472,20 @@ You take his seat at the table.
 You are now the *boss* of one of the Five Families of New York.
 
 Three hundred men answer to you.
-Judges take your calls. Congressmen come to your daughter's wedding.
+Judges take your calls. Congressmen send flowers on your wife's birthday.
 Benny Kaplan is running casinos in Havana for your friends.
-The building at 117 Mulberry Street could be yours with a single phone call.
-You never make it.
+Joe Lombardo runs your old streets on Mulberry. He never mentions his brother.
+
+Joey is seventeen. He wants to drive for you.
+You send him to college instead. Fordham, in the Bronx. The first Ferrante who will ever own a diploma.
+Anna is fourteen. One night at dinner she asks what you do.
+Lucia answers before you can.
+"Your father is in business."
 
 In March 1951, a Senate committee comes to New York to investigate organized crime.
 For the first time, the hearings are shown live on television.
 Thirty million Americans stop work to watch.
-Bars put the TV on instead of the baseball.
+Bars put the hearings on instead of the baseball.
 
 Your lawyer makes one condition.
 The cameras will not show your face.
@@ -478,45 +499,147 @@ The next spring, you have your driver leave you on Canal Street, and you walk.
 Mulberry Street is smaller than you remember.
 The corner where ten boys used to sell newspapers is empty.
 Of the ten, four are dead.
-Two are in prison. One was deported. Benny is in Havana.
+One is in prison. One was deported. Benny is in Havana. Joe Lombardo works for you.
 The other two are you, and the man in the bakery.
 
 Sal's hair is grey now. He retired last year.
 Still a patrolman. Twenty-eight years, never promoted.
 Rosa is at the register. Their son is sweeping the floor.
 He'll never carry an envelope.
-He'll never make anybody pay.
 He'll never climb a single step.
 Sal made sure of that.
 
 Sal looks at your coat, your shoes, the car waiting at the corner, for a long moment.
 Then he wraps a loaf of bread and puts it in your hands.
-You reach for your wallet.
-Out of habit, your whole life.
+You reach for your wallet. Out of habit. The habit of your whole life.
 Sal shakes his head.
+"Not here," he says. "Here, nobody pays."
 
-On the stoop of number 117, there is a loose brick with two letters scratched into it.
+On the stoop of number 117, there's a loose brick with two letters scratched into it.
 N and S.
 That building never happened.
 
-You open your jacket.
-Saint Anthony is still pinned inside, the tin worn smooth.
-Thirty-seven years, and he never found the thing you lost.
+---
 
-"Not here," Sal says. "Here, nobody pays."
+## CHAPTER XI — THE DEAL
+*Age 51 · Informant · 1957*
+
+A boss gives orders.
+An informant gives names.
+
+On November 14th, 1957, the bosses of America meet at a country house in Apalachin, a small town in upstate New York.
+Around a hundred men, from New York, Chicago, Florida, California.
+A local state trooper notices too many expensive cars with out-of-state plates.
+He sets up a roadblock.
+
+You will remember it for the rest of your life:
+the most powerful criminals in America running through muddy woods in silk suits and city shoes, throwing away their guns and their cash.
+Fifty-eight of them are stopped and written down by name.
+For decades, the head of the FBI has told America that the Mafia doesn't exist.
+After Apalachin, he can't say it anymore.
+
+Joey was your driver that day.
+You told him to stay in college. He didn't listen. He was twenty-three, and he wanted to be you.
+In the trunk of your car, the troopers find what you never let anyone carry near you:
+two kilos of heroin. Somebody in your family has been dealing behind your back.
+The car is in your son's name.
+
+A month later, two federal prosecutors sit across from you in a room with no windows.
+They aren't interested in Joey.
+They're interested in you.
+Twenty years for your son, they say. Or you tell us everything.
+Every name. Every envelope. Every route.
+In return: no charges for you, no charges for Joey, and a new life far away from New York.
+
+You think about the detective in 1923, and the nine hours you didn't say a word.
+You think about the saint burning in your hands.
+*So may my soul burn, if I betray the family.*
+
+Then you think about Joey.
+And, if you're honest — and you've never been honest — about yourself.
+
+You talk.
+For eleven days.
+The prosecutors have to send out for more paper.
+
+The next year, twenty-two men are indicted.
+Soldiers from your own crew. Two of your captains.
+And Joe Lombardo, who used to argue with his twin on a newspaper corner.
+He gets fifteen years in the federal penitentiary in Atlanta.
+At the sentencing, he turns around in court and looks for you.
+You aren't there.
+
+You and Lucia leave New York at night, in a government car, with two suitcases.
+Joey comes with you.
+Anna refuses. She's twenty, and she says she won't live under a name that isn't hers.
+You never see her again.
+
+Your father came to America with one suitcase and a sack of flour.
+You leave it with two suitcases and a different name.
+There will be no more names after this one.
+
+---
+
+## CHAPTER XII — THE GARDEN
+*Age 54 · Nobody · 1960*
+
+A boss is somebody.
+A man with a new name is nobody at all.
+
+Your new name is Anthony Ferris.
+You live in a small town in the West, in a house with a white fence and a garden.
+You sell insurance, badly. Nobody here has ever heard of Mulberry Street.
+Joey works at the lumber yard. Lucia goes to Mass every morning and prays for a daughter who doesn't write.
+
+You plant a fig tree in the garden, like the one at your mother's house.
+The winters here are too cold. It almost dies twice.
+You keep it alive anyway.
+
+For two years, nothing happens.
+You stop checking the street when you walk to your car.
+You stop sitting with your back to the wall in restaurants.
+You start to believe the government's promise:
+that a man can simply stop being who he was.
+
+One Sunday in April, Lucia is at Mass.
+You're in the garden in your shirtsleeves, watering the fig tree.
+It has its first leaves.
+
+Two young men are standing at your gate.
+Twenty-five, maybe. Good suits. Polished city shoes.
+When you were taking your oath in Brooklyn, they were boys on a corner somewhere, shouting headlines.
+"Mr. Ferris?" one of them says, politely.
+You don't answer.
+You know what the shoes mean.
+
+The second one smiles.
+"Joe Lombardo says hello," he says. "From Atlanta."
+
+The watering can falls onto the grass.
+
+The next morning, on a corner in Manhattan, a boy is selling newspapers.
+He shouts the worst headline in the paper, as loud as he can.
+The worse the news, the faster it sells.
+
+In a bakery on Mulberry Street, an old patrolman reads it.
+He reads it twice.
+Then he folds the paper, the way a baker once folded letters with a black hand on them, and goes back to work.
+
+Everybody pays.
 
 ---
 
 ## OUTRO
 
-From a newspaper corner on Mulberry Street to a seat on the Commission.
-That's how one life rose through the New York underworld, chapter by chapter.
+From a newspaper corner on Mulberry Street to a seat at the Commission — and to a garden two thousand miles away.
+That's how one life rose and fell through the New York underworld, chapter by chapter.
 
 You grew up watching your father pay.
 You swore you never would.
-And you built a whole city where everybody pays — everybody but one bakery.
+You built a whole city where everybody pays.
+And in the end, so did you.
 
-The man who never took a single envelope was the only one who could still give you something for free.
+The only man who never paid and never made anyone pay was the one still kneading bread on Mulberry Street.
 
 …and that was the life you were born into.
 
