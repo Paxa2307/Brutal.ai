@@ -30,7 +30,7 @@
     { id: 'seat', at: 'The Commission votes', tr: 'wipe', draw(u, D, t) {
         const ty = rel('You take his seat', 'The Commission votes'), tb = rel('You are now the boss', 'The Commission votes');
         const cam = u < ty ? S.mv(u, ty, { x: 0, y: 40, z: 1.0 }, { x: 0, y: 40, z: 1.05 }) : S.mv(u - ty, D - ty, { x: 0, y: -40, z: 1.4 }, { x: 0, y: -60, z: 1.6 });
-        E.boardroom(cam, t, u, { seats: seats(), vote: .1, headFn: () => { if (u < ty) E.chair(960, 640, .9, .3); else { E.chair(960, 640, .9, .2); C().save(); C().globalAlpha = seg(u, ty, ty + .5); K.character(N, 960, 700, { time: t, expr: 'cold', turn: 0, scale: .6, look: [0, .25] }); C().restore(); } } });
+        E.boardroom(cam, t, u, { seats: seats(), vote: .1, headFn: () => { if (u < ty) E.chair(960, 640, .9, .3); else { E.chair(960, 640, .9, .2); E.ghost(seg(u, ty, ty + .5), () => K.character(N, 960, 700, { time: t, expr: 'cold', turn: 0, scale: .6, look: [0, .25] })); } } });
         S.label('THE COMMISSION VOTES', 70, 106, seg(u, .2, .9)); if (u > tb) S.stamp('BOSS', 1500, 300, seg(u, tb, tb + .5), { size: 110 });
         if (u > tb + .8) S.label('ONE OF THE FIVE FAMILIES', 70, 190, seg(u, tb + .8, tb + 1.4));
       } },
@@ -107,7 +107,7 @@
         const v = u - ts; const cam = u < tc ? S.mv(v, tc - ts, { x: -300, y: 0, z: 1.0 }, { x: 0, y: 0, z: 1.0 }) : S.mv(u - tc, D - tc, { x: 500, y: 100, z: 1.3 }, { x: 560, y: 120, z: 1.45 });
         E.corner(cam, t, { front: () => { if (u < tc) K.character(NH, lerp(400, 1100, seg(v, 0, tc - ts)), G0 + 40, { time: t, expr: 'sad', turn: .5, scale: 1.0, pose: { legs: 'walk', phase: t * 3.5, sh: [.2, .2], el: [.2, .2] } });
           else { const ph = (t * .15) % 1; const c = C(); c.save(); c.translate(lerp(1200, 1900, ph), G0 + 20 - Math.abs(Math.sin(ph * 12)) * 40); c.rotate(ph * 8); K.rect(-50, -34, 100, 68, '#efe6d0', { lift: 4, key: 'npw' }); c.restore();
-            for (let i = 0; i < 4; i++) { const gk = .14 * Math.max(0, Math.sin((u - tc) * .9 - i * .6)); if (gk <= 0) continue; C().save(); C().globalAlpha = gk; K.character(CAST[['nino9', 'sal9', 'patsy9', 'mikey9'][i]], 1360 + i * 150, G0 + 40, { time: t, expr: 'happy', turn: 0, scale: 1 }); C().restore(); } } } });
+            for (let i = 0; i < 4; i++) { const gk = .14 * Math.max(0, Math.sin((u - tc) * .9 - i * .6)); if (gk <= 0) continue; E.ghost(gk, () => K.character(CAST[['nino9', 'sal9', 'patsy9', 'mikey9'][i]], 1360 + i * 150, G0 + 40, { time: t, expr: 'happy', turn: 0, scale: 1 })); } } } });
         S.label(u < tc ? 'SMALLER THAN YOU REMEMBER' : 'THE CORNER IS EMPTY', 70, 106, u < tc ? seg(v, .2, .9) : seg(u, tc, tc + .6));
       } },
     // the board: the final tally

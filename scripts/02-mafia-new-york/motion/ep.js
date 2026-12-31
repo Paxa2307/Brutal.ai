@@ -976,3 +976,9 @@
     c.save(); c.globalCompositeOperation = 'screen'; const sh = .5 + .5 * Math.sin(t * 1.6); c.strokeStyle = `rgba(255,255,255,${.45 + .25 * sh})`; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-136, -26); c.quadraticCurveTo(-120, -50, -86, -58); c.stroke(); c.lineWidth = 3; c.beginPath(); c.moveTo(20, -66); c.lineTo(70, -64); c.stroke(); c.restore();
     c.restore(); };
 })();
+
+// draw fn as one flat layer and fade the whole layer, so overlapping parts never show through each other
+E.ghost = (a, fn) => { if (a <= 0) return; if (a >= .999) return fn(); const main = K.ctx();
+  const cv = window._ghostCv || (window._ghostCv = document.createElement('canvas')); cv.width = main.canvas.width; cv.height = main.canvas.height;
+  const g = cv.getContext('2d'); g.setTransform(main.getTransform()); S.use(g); try { fn(); } finally { S.use(main); }
+  main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = a; main.drawImage(cv, 0, 0); main.restore(); };

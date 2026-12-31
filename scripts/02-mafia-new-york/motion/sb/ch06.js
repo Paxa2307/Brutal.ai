@@ -151,7 +151,7 @@
     // washing your hands for a very long time
     { id: 'wash', at: 'You go to the washroom', tr: 'dip', draw(u, D, t) {
         E.washroom(S.mv(u, D, { x: 120, y: 120, z: 1.35 }, { x: 120, y: 150, z: 1.75 }), t, { skin: N.skin, slow: true,
-          mirror: () => { const c = C(); c.save(); c.beginPath(); c.rect(640, -140, 640, 380); c.clip(); c.globalAlpha = .55; c.translate(960, 220); c.scale(1.3, 1.3); K.head(NB, K.EXPR.cold, { time: t, look: [0, .6] }); c.restore(); } });
+          mirror: () => { const c = C(); c.save(); c.beginPath(); c.rect(640, -140, 640, 380); c.clip(); E.ghost(.55, () => { c.translate(960, 220); c.scale(1.3, 1.3); K.head(NB, K.EXPR.cold, { time: t, look: [0, .6] }); }); c.restore(); } });
         const c = C(); c.save(); c.fillStyle = `rgba(0,0,0,${.25 * seg(u, 2, D)})`; c.fillRect(0, 0, 1920, 1080); c.restore();
         S.label('A VERY LONG TIME', 70, 106, seg(u, 2.2, 3.4));
       } },

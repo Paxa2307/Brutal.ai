@@ -13,7 +13,7 @@
         const tm = rel('A caporegime has men with guns', 'A soldier has a gun');
         const cam = S.mv(u, D, { x: 0, y: 140, z: 1.5 }, { x: 0, y: 40, z: 1.05 });
         S.fill('#1e1a1c'); S.layer(cam, .7, () => S.wallpaper(['#2e2a30', '#29252b'], 100));
-        S.layer(cam, 1, () => { for (let i = 0; i < 6; i++) { const k = seg(u, tm + i * .12, tm + i * .12 + .5); if (k <= 0) continue; const x = [560, 1360, 400, 1520, 240, 1680][i]; C().save(); C().globalAlpha = k; K.character(fed(1000 + i, ['#2a2a30', '#3a3030', '#2e3034'][i % 3]), x, 980 - (i < 2 ? 0 : 30), { time: t, expr: 'cold', turn: x < 960 ? .3 : -.3, scale: i < 2 ? 1.05 : .95, pose: { sh: [.2, 1.1], el: [.2, -.4] }, hold: [null, gun] }); C().restore(); }
+        S.layer(cam, 1, () => { for (let i = 0; i < 6; i++) { const k = seg(u, tm + i * .12, tm + i * .12 + .5); if (k <= 0) continue; const x = [560, 1360, 400, 1520, 240, 1680][i]; E.ghost(k, () => K.character(fed(1000 + i, ['#2a2a30', '#3a3030', '#2e3034'][i % 3]), x, 980 - (i < 2 ? 0 : 30), { time: t, expr: 'cold', turn: x < 960 ? .3 : -.3, scale: i < 2 ? 1.05 : .95, pose: { sh: [.2, 1.1], el: [.2, -.4] }, hold: [null, gun] })); }
           K.character(N, 960, 1000, { time: t, expr: 'cold', turn: 0, scale: 1.15, pose: { sh: [.2, 1.2], el: [.2, -.5] }, hold: [null, gun] }); });
         S.label('A GUN', 70, 106, seg(u, .2, .8) * (1 - seg(u, tm - .3, tm))); if (u > tm) S.label('MEN WITH GUNS', 70, 106, seg(u, tm, tm + .8));
       } },
@@ -39,7 +39,7 @@
         const t0 = T('That September'), tn = T('Maranzano doesn\'t walk out') - t0;
         const cam = S.mv(u, D, { x: 0, y: 60, z: 1.05 }, { x: 0, y: 20, z: 1.2 }); const walk = seg(u, .8, tn - 1.0);
         E.office(cam, t, { lit: u < tn + 1.2, front: () => { for (let i = 0; i < 4; i++) { const x = lerp(-300 - i * 170, 1130 - i * 120, walk), a = 1 - seg(u, tn - 1.2 + i * .15, tn - .8 + i * .15); if (a <= 0) continue;
-          C().save(); C().globalAlpha = a; K.character(fed(1010 + i, '#3a3a40'), x, 1020, { time: t, expr: 'cold', turn: .5, scale: 1.1, pose: walk < 1 ? { legs: 'walk', phase: t * 5 + i, sh: [.2, .2], el: [.2, .2] } : undefined }); C().restore();
+          E.ghost(a, () => K.character(fed(1010 + i, '#3a3a40'), x, 1020, { time: t, expr: 'cold', turn: .5, scale: 1.1, pose: walk < 1 ? { legs: 'walk', phase: t * 5 + i, sh: [.2, .2], el: [.2, .2] } : undefined }));
           } } });
         if (u > 1.2 && u < tn) S.label('“FEDERAL AGENTS”', 70, 190, seg(u, 1.2, 2), { size: 28 });
         if (u > tn) { const c = C(); c.save(); c.fillStyle = `rgba(0,0,0,${.5 * seg(u, tn + 1.2, D)})`; c.fillRect(0, 0, 1920, 1080); c.restore(); S.label('SEPTEMBER 1931', 70, 106, 1); }
@@ -63,7 +63,7 @@
     { id: 'crew', at: 'You are given Carmine\'s crew', tr: 'wipe', draw(u, D, t) {
         const t0 = T('You are given Carmine\'s crew'), tw = T('Twelve soldiers') - t0, ts = T('and every street between') - t0, tc = T('You are now a capo') - t0;
         if (u < ts - .1) { const cam = S.mv(u, ts, { x: 0, y: 40, z: 1.25 }, { x: 0, y: 20, z: 1.0 });
-          E.corner(cam, t, { front: () => { for (let i = 0; i < 12; i++) { const k = seg(u, tw + i * .1, tw + i * .1 + .4); if (k <= 0) continue; const row = i % 2, x = 280 + Math.floor(i / 2) * 260 + row * 130; C().save(); C().globalAlpha = k; K.character(fed(1030 + i, ['#2a2a30', '#3a3030', '#2e3034', '#4a4038'][i % 4]), x, G0 + 40 - row * 40, { time: t, expr: 'cold', turn: 0, scale: .95 - row * .06 }); C().restore(); }
+          E.corner(cam, t, { front: () => { for (let i = 0; i < 12; i++) { const k = seg(u, tw + i * .1, tw + i * .1 + .4); if (k <= 0) continue; const row = i % 2, x = 280 + Math.floor(i / 2) * 260 + row * 130; E.ghost(k, () => K.character(fed(1030 + i, ['#2a2a30', '#3a3030', '#2e3034', '#4a4038'][i % 4]), x, G0 + 40 - row * 40, { time: t, expr: 'cold', turn: 0, scale: .95 - row * .06 })); }
             K.character(N, 960, G0 + 140, { time: t, expr: 'smug', turn: 0, scale: 1.2 }); } });
           S.label('CARMINE\'S CREW', 70, 106, seg(u, .3, 1.1)); if (u > tw) S.label('12 SOLDIERS', 70, 190, seg(u, tw, tw + .6)); return; }
         const v = u - ts; S.map(S.mv(v, D - ts, { x: 160, y: 200, z: 1.6 }, { x: 160, y: 220, z: 1.9 }), t, { extra: () => { const k = seg(v, .3, 1.2); C().save(); C().globalAlpha = .7 * k; K.poly([[860, 690], [1270, 660], [1285, 760], [880, 800]], '#c94b3a', { lift: 4, key: 'cnh' }); C().restore();
@@ -101,7 +101,7 @@
           E.church(cam, t, { altar: () => { K.character({ ...CAST.rosa20, coat: '#f4f0e8', sleeve: '#f4f0e8', collar: '#ffffff' }, 920, 520, { time: t, expr: 'happy', turn: .3, scale: .42 }); K.character(CAST.sal, 1000, 520, { time: t, expr: 'happy', turn: -.3, scale: .44 });
               C().save(); C().globalAlpha = .7; K.poly([[884, 300], [956, 300], [970, 520], [870, 520]], '#ffffff', { lift: 0, shadow: 0, key: 'veil' }); C().restore();
               if (u > tp) { K.rect(1180, 430, 60, 50, '#2a2a2a', { lift: 3, key: 'cam' }); K.rect(1195, 480, 8, 60, '#3a2a1a', { lift: 2, key: 'camt' }); if (Math.floor(t * 1.3) % 3 === 0) S.glow(1210, 440, 200, 'rgba(255,255,255,A)', .7, 'screen'); } },
-            front: () => { C().save(); C().globalAlpha = 1 - leave; K.character(N, lerp(1700, 2200, leave), 1080, { time: t, expr: 'sad', turn: -.4, scale: 1.25, look: [-1, -.1], pose: leave > 0 ? { legs: 'walk', phase: t * 4, sh: [.2, .2], el: [.2, .2] } : undefined }); C().restore(); } });
+            front: () => { E.ghost(1 - leave, () => K.character(N, lerp(1700, 2200, leave), 1080, { time: t, expr: 'sad', turn: -.4, scale: 1.25, look: [-1, -.1], pose: leave > 0 ? { legs: 'walk', phase: t * 4, sh: [.2, .2], el: [.2, .2] } : undefined })); } });
           if (u > tl) S.label('AT THE BACK', 70, 106, seg(u, tl, tl + .8)); return; }
         const v = u - te; S.fill('#2a221c'); S.layer(S.mv(v, D - te, { z: 1.0 }, { z: 1.1 }), 1, () => { K.rect(260, 240, 1400, 760, '#5a3a24', { lift: 8, key: 'wtab' });
           const back = seg(u, tr, tr + 1.2); const ex = lerp(lerp(600, 960, ease(seg(v, 0, .8))), 760, ease(back)), ey = lerp(560, 600, back);

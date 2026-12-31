@@ -87,7 +87,7 @@
           if (u > tw) S.label('“SO MAY MY SOUL BURN…”', 960, 1010, seg(u, tw, tw + .6), { align: 'center' }); return; }
         const v = u - tj; S.fill('#1a1614'); S.layer(S.mv(v, D - tj, { z: 1.0 }, { z: 1.12 }), 1, () => { const sp = ease(seg(u, ty - .3, ty + .6));
           C().save(); C().translate(lerp(960, 620, sp), 560); C().scale(2.2, 2.2); K.head({ ...CAST.joey23 }, K.EXPR.worried, { time: t, turn: .2 }); C().restore();
-          if (sp > 0) { C().save(); C().globalAlpha = sp; C().translate(1300, 560); C().scale(2.2, 2.2); K.head({ ...N, hat: null }, K.EXPR.tired, { time: t, turn: -.2 }); C().restore(); } });
+          if (sp > 0) E.ghost(sp, () => { C().save(); C().translate(1300, 560); C().scale(2.2, 2.2); K.head({ ...N, hat: null }, K.EXPR.tired, { time: t, turn: -.2 }); C().restore(); }); });
         S.label(u > ty ? 'AND YOURSELF' : 'JOEY', 70, 106, u > ty ? seg(u, ty, ty + .6) : seg(v, .2, .8));
       } },
     // you talk: eleven days of paper

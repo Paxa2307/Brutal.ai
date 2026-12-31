@@ -45,7 +45,7 @@
           S.layer(cam, 1, () => { K.poly([[-800, 820], [2800, 760], [2800, 1400], [-800, 1400]], '#c9b88e', { lift: 4, key: 'beach' }); const c = C(); c.fillStyle = 'rgba(8,12,24,.55)'; c.fillRect(-800, 740, 3600, 700);
             E.motorboat(lerp(200, 380, ease(Math.min(1, v))), 760, t, .8, { wake: v < 1 });
             E.truck(1000, 980, t, .8, { night: true, exhaust: true, speed: 0 }); E.truck(1650, 960, t, .7, { night: true, exhaust: true, speed: 0, col: '#3a3a4a' });
-            for (let i = 0; i < 2; i++) { const ph = (v * .3 + i / 2) % 1; const g = S.person(940 + i, { female: false, extra: { hat: i % 2 ? 'newsboy' : 'fedora', coat: '#2a2a30' } }); C().save(); C().globalAlpha = Math.min(1, ph * 8, (1 - ph) * 8); K.character(g, lerp(330, 700, ph), 900, { time: t, expr: 'cold', turn: .5, scale: .62, pose: { legs: 'walk', phase: t * 6 + i, sh: [1.1, 1.1], el: [-1.1, -1.1] }, hold: [null, () => K.rect(-60, -40, 90, 64, '#7a5a34', { lift: 3, key: 'bcr' })] }); C().restore(); } });
+            for (let i = 0; i < 2; i++) { const ph = (v * .3 + i / 2) % 1; const g = S.person(940 + i, { female: false, extra: { hat: i % 2 ? 'newsboy' : 'fedora', coat: '#2a2a30' } }); E.ghost(Math.min(1, ph * 8, (1 - ph) * 8), () => K.character(g, lerp(330, 700, ph), 900, { time: t, expr: 'cold', turn: .5, scale: .62, pose: { legs: 'walk', phase: t * 6 + i, sh: [1.1, 1.1], el: [-1.1, -1.1] }, hold: [null, () => K.rect(-60, -40, 90, 64, '#7a5a34', { lift: 3, key: 'bcr' })] })); } });
           S.label('ENGINES RUNNING', 70, 106, seg(v, .4, 1.2));
         }
       } },
@@ -84,8 +84,7 @@
         const v = u - tg; const cam = S.mv(v, D - tg, { x: 200, y: 0, z: 1.05 }, { x: -100, y: 0, z: 1.15 });
         E.nightRoad(cam, t, { front: () => {
           const tv = tw - tg; E.truck(lerp(300, 700, seg(v, 0, 1.5)), 1000, t, .9, { night: true, lights: true, speed: v < 1.5 ? 10 : 0 });
-          for (let i = 0; i < 3; i++) { const g = S.person(920 + i, { female: false, extra: { hat: 'fedora', coat: '#1a1a1e', outfit: 'coat' } }); C().save(); C().globalAlpha = seg(v, tv + i * .3, tv + i * .3 + .5);
-            K.character(g, 1260 + i * 140, 1010, { time: t, expr: 'cold', turn: -.5, scale: 1.0, pose: { sh: [1.4, .3], el: [-.3, .3] }, hold: [() => { K.rect(-6, -10, 80, 14, '#1a1a1a', { lift: 2 }); K.rect(-16, -4, 20, 30, '#3a2a1a', { lift: 2 }); }, null] }); C().restore(); }
+          for (let i = 0; i < 3; i++) { const g = S.person(920 + i, { female: false, extra: { hat: 'fedora', coat: '#1a1a1e', outfit: 'coat' } }); E.ghost(seg(v, tv + i * .3, tv + i * .3 + .5), () => K.character(g, 1260 + i * 140, 1010, { time: t, expr: 'cold', turn: -.5, scale: 1.0, pose: { sh: [1.4, .3], el: [-.3, .3] }, hold: [() => { K.rect(-6, -10, 80, 14, '#1a1a1a', { lift: 2 }); K.rect(-16, -4, 20, 30, '#3a2a1a', { lift: 2 }); }, null] })); }
         } });
         S.label('OTHER GANGS', 70, 106, seg(v, .2, 1));
       } },
