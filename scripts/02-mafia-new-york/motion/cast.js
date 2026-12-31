@@ -45,3 +45,6 @@ CAST.nicky25 = { ...CAST.nicky9, name: 'Nicky, 24', age: 24, headR: 56, scale: 1
 CAST.joe25 = { ...CAST.nicky25, name: 'Joe, 24', hatCol: '#2a2a2e', coat: '#2a2a2e', tie: '#6a2a2a' };
 CAST.benny25 = { ...CAST.benny9, name: 'Benny, 24', age: 24, headR: 56, scale: 1, bodyW: 64, bodyH: 178, legH: 126, armL: 86, hat: 'fedora', hatCol: '#2f2f36', outfit: 'suit', coat: '#3a3a46', tie: '#a8241c', shirt: '#efe8da' };
 CAST.nino24 = { ...CAST.nino25, name: 'Nino, 24', age: 24 };
+CAST.rosa20 = { ...CAST.rosa4, name: 'Rosa, 20', age: 20, headR: 54, scale: 1, bodyW: 58, bodyH: 160, legH: 116, armL: 80, coat: '#a8423a', blush: .35, eyeSize: 1.05 };
+CAST.motherOld = { ...CAST.mother, name: 'Mother, 54', age: 54, hairCol: '#8a8480', coat: '#3a3440', sleeve: '#3a3440' };
+CAST.nino27 = { ...CAST.nino25, name: 'Nino, 27', age: 27 };
