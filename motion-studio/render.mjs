@@ -1,4 +1,4 @@
-// node render.mjs <scene> [--at 1,2,3] [--cols 6] [--scale .3]
+// node render.mjs <scene> [--at 1,2,3] [--cols 6] [--scale .3] [--range from,to;from,to — пересчитать только эти кадры]
 import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';import {spawnSync} from 'child_process';
 const require=createRequire('/opt/node22/lib/node_modules/');let pw;try{pw=require('playwright')}catch{pw=createRequire(import.meta.url)('playwright')}
 const A=process.argv.slice(2),name=A[0],opt=k=>{const i=A.indexOf('--'+k);return i<0?null:A[i+1]};
@@ -31,9 +31,9 @@ if(opt('at')){const ts=opt('at')==='auto'?Array.from({length:+(opt('n')||18)},(_
  console.log('ms/frame(wall)',(Date.now()-t0)/ts.length);
  const cols=+(opt('cols')||Math.min(6,ts.length)),sc=+(opt('scale')||.3);
  spawnSync('ffmpeg',['-y','-v','error','-i',`${d}/%03d.jpg`,'-vf',`scale=iw*${sc}:-2,tile=${cols}x${Math.ceil(ts.length/cols)}:padding=6`,'-frames:v','1','-update','1',`prev/${name}.jpg`],{stdio:'inherit'});
-}else{const n=Math.round(meta.dur*meta.fps),d=`frames/${name}`;fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});
+}else{const n=Math.round(meta.dur*meta.fps),d=`frames/${name}`;const rg=opt('range'),todo=rg?rg.split(';').flatMap(r=>{const[a,b]=r.split(',').map(Number);return Array.from({length:Math.min(b,n)-a},(_,i)=>a+i)}):Array.from({length:n},(_,i)=>i);if(!rg)fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});
  const pages=[[b0,p0],...await Promise.all(Array.from({length:N-1},open))];let nx=0;const t0=Date.now();
- await Promise.all(pages.map(async([b,p])=>{while(nx<n){const i=nx++;save(await p.evaluate(([i])=>window.frame(i,.95),[i]),`${d}/${String(i).padStart(5,'0')}.jpg`)}await b.close()}));
- console.log(name,n,'frames',((Date.now()-t0)/1000).toFixed(0)+'s');
+ await Promise.all(pages.map(async([b,p])=>{while(nx<todo.length){const i=todo[nx++];save(await p.evaluate(([i])=>window.frame(i,.95),[i]),`${d}/${String(i).padStart(5,'0')}.jpg`)}await b.close()}));
+ console.log(name,todo.length+'/'+n,'frames',((Date.now()-t0)/1000).toFixed(0)+'s');
  spawnSync('bash',['enc.sh',name,String(meta.fps)],{stdio:'inherit'})}
 srv.close();process.exit(0)
