@@ -33,3 +33,5 @@ CAST.sal12 = { ...CAST.sal9, name: 'Sal, 12', age: 12, headR: 58, scale: .8, bod
 CAST.rosa7 = { ...CAST.rosa4, name: 'Rosa, 7', age: 7, scale: .6, bodyH: 135, legH: 84, armL: 60 };
 CAST.nino14 = { ...CAST.nino12, name: 'Nino, 14', age: 14, headR: 57, scale: .86, bodyW: 63, bodyH: 168, legH: 118, armL: 78, coat: '#4a4038', scarf: null, hatCol: '#3d3630', blush: .1 };
 CAST.sal14 = { ...CAST.sal12, name: 'Sal, 14', age: 14, headR: 57, scale: .86, bodyW: 63, bodyH: 168, legH: 118, armL: 78, coat: '#5a4a3a' };
+CAST.mikey17 = { ...CAST.mikey9, name: 'Mikey, 17', age: 17, headR: 56, scale: .92, bodyW: 64, bodyH: 175, legH: 125, armL: 82, coat: '#4a5a3a', scarf: null, blush: .15, eyeSize: 1 };
+CAST.detective = { name: 'Detective', age: 45, skin: '#e0b494', headR: 56, bodyW: 72, bodyH: 178, legH: 122, hair: K.HAIR.slick, hairCol: '#4a3a2a', outfit: 'suit', coat: '#5a5448', shirt: '#efe8da', tie: '#5a2a2a', trousers: '#4a4438', moustache: 1, stubble: 1, nose: 'long', jaw: 1.2, iris: '#3a2a1c', eyeSize: .9, blinkOff: .7 };

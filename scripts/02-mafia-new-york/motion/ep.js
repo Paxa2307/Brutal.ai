@@ -468,3 +468,97 @@
     const c = C(); c.save(); c.translate(960, 520); c.rotate(sec / 60 * Math.PI * 2); K.poly([[-4, 20], [4, 20], [2, -175], [-2, -175]], '#a8241c', { lift: 3, smooth: true }); c.restore();
     S.text(Math.floor(sec) + ' s', 960, 650, { font: S.font(46), col: '#a8241c' }); }); };
 })();
+
+// ================= chapter IV sets =================
+(function () {
+  const W = 1920, H = 1080, { seg, ease, lerp } = K, C = () => K.ctx(), G0 = 900;
+  // night sky with stars and a thin moon
+  E.night = (cam, o = {}) => { S.sky(o.top || '#0f1628', o.bottom || '#2a3248'); S.layer(cam, .03, () => { const r = K.rng(5); const c = C(); c.fillStyle = '#f4efe0';
+    for (let i = 0; i < 140; i++) { c.globalAlpha = .3 + r() * .6; c.beginPath(); c.arc(r() * 2400 - 240, r() * 640, .8 + r() * 1.8, 0, 7); c.fill(); } c.globalAlpha = 1;
+    if (o.moon !== false) { K.ellipse(1560, 170, 46, 46, '#efe6c8', { lift: 4 }); K.ellipse(1582, 158, 44, 44, o.top || '#0f1628', { lift: 0, shadow: 0, texture: false }); } }); };
+  // layered night sea; y0: horizon
+  E.waves = (cam, t, y0 = 620, cols = ['#1c2a40', '#16233a', '#111c30', '#0c1526']) => { cols.forEach((col, i) => S.layer(cam, .3 + i * .25, () => { const c = C(); const yy = y0 + i * 70, amp = 8 + i * 5, sp = 20 + i * 25;
+    c.fillStyle = col; c.beginPath(); c.moveTo(-1200, 1600); for (let x = -1200; x <= 3200; x += 40) c.lineTo(x, yy + Math.sin(x * .012 + t * (1 + i * .3) + i) * amp + Math.sin(x * .031 - t * 1.7) * amp * .4); c.lineTo(3200, 1600); c.fill();
+    c.strokeStyle = 'rgba(200,215,235,.10)'; c.lineWidth = 2; c.beginPath(); for (let x = -1200; x <= 3200; x += 40) c.lineTo(x, yy + Math.sin(x * .012 + t * (1 + i * .3) + i) * amp + Math.sin(x * .031 - t * 1.7) * amp * .4); c.stroke(); })); };
+  // a freighter silhouette with a lit porthole row
+  E.ship = (x, y, sc, t, o = {}) => { const c = C(); c.save(); c.translate(x, y + Math.sin(t * .8 + x) * 4); c.scale(sc, sc); const col = o.col || '#0a0e18';
+    K.poly([[-300, 0], [320, 0], [280, 90], [-270, 90]], col, { lift: 4, key: 'shp' + col }); K.rect(-160, -80, 220, 82, col, { lift: 3, key: 'shp2' + col }); K.rect(-110, -170, 50, 92, col, { lift: 3, key: 'shp3' + col });
+    K.line([[150, 0], [150, -200]], col, 6); K.line([[-250, 0], [-250, -150]], col, 5); K.line([[-250, -150], [150, -200]], col, 2);
+    c.fillStyle = '#f2c97a'; for (let i = 0; i < 6; i++) if ((i * 7 + Math.floor(x)) % 3) c.fillRect(-140 + i * 34, -50, 12, 10);
+    if (o.crates) for (let i = 0; i < 5; i++) K.rect(-240 + i * 46, -40, 40, 40, '#5a4a34', { lift: 2, key: 'shc' + i });
+    if (o.label) S.label(o.label, -120, -260, o.k ?? 1, { size: 26 }); c.restore(); };
+  // a low motorboat with no lights
+  E.motorboat = (x, y, t, sc = 1, o = {}) => { const c = C(); c.save(); c.translate(x, y + Math.sin(t * 6) * 5); c.rotate(Math.sin(t * 5) * .03 - .03); c.scale(sc * (o.flip ? -1 : 1), sc);
+    K.poly([[-220, -40], [200, -40], [260, -70], [230, 20], [-200, 20]], '#2a2420', { lift: 5, key: 'mb1' }); K.rect(-60, -90, 90, 50, '#3a3028', { lift: 3, key: 'mb2' }); K.rect(-40, -82, 60, 26, '#4a5a6a', { lift: 1, key: 'mb3' });
+    for (let i = 0; i < 4; i++) K.rect(-200 + i * 36, -76, 32, 34, '#7a5a34', { lift: 3, key: 'mbc' + i });
+    if (o.wake !== false) { c.fillStyle = 'rgba(220,230,240,.5)'; for (let i = 0; i < 9; i++) { const ph = (t * 3 + i / 9) % 1; c.globalAlpha = .5 * (1 - ph); c.beginPath(); c.ellipse(-230 - ph * 300, 14 + Math.sin(i) * 6, 30 + ph * 50, 8, 0, 0, 7); c.fill(); } c.globalAlpha = 1; }
+    c.restore(); };
+  // a 1920s truck, side view; o.cab(ctx) draws whoever sits inside the cab window
+  E.truck = (x, y, t, sc = 1, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc * (o.flip ? -1 : 1), sc); const col = o.col || '#3a4a3a';
+    K.rect(-420, -330, 420, 260, '#5a4a34', { lift: 7, key: 'trb' }); c.strokeStyle = 'rgba(0,0,0,.3)'; c.lineWidth = 3; for (let k = 1; k < 6; k++) { c.beginPath(); c.moveTo(-420 + k * 70, -330); c.lineTo(-420 + k * 70, -70); c.stroke(); }
+    K.rect(-440, -340, 460, 20, '#3a2e24', { lift: 3, key: 'trbt' });
+    K.rect(10, -300, 190, 230, col, { lift: 7, key: 'trc' + col }); K.rect(30, -280, 130, 100, o.night ? '#1a2234' : '#a8b8c8', { lift: 1, key: 'trw' + !!o.night });
+    if (o.cab) { c.save(); c.beginPath(); c.rect(30, -280, 130, 100); c.clip(); o.cab(c); c.restore(); }
+    K.poly([[200, -200], [330, -190], [340, -70], [200, -70]], col, { lift: 6, key: 'trh' + col }); K.rect(330, -190, 18, 120, '#8a8a80', { lift: 3, key: 'trg' });
+    K.blob([[-380, -60], [-350, -120], [-230, -120], [-200, -60]], '#1a1a1a', { lift: 4 }); K.blob([[120, -60], [150, -125], [270, -125], [300, -60]], col, { lift: 4 });
+    for (const wx of [-290, 210]) { c.save(); c.translate(wx, -40); c.rotate(t * (o.speed ?? 8)); K.ellipse(0, 0, 62, 62, '#161412', { lift: 4 }); K.ellipse(0, 0, 30, 30, '#5a5a52', { lift: 1 }); for (let k = 0; k < 6; k++) { c.rotate(Math.PI / 3); c.fillStyle = '#2a2826'; c.fillRect(-3, 0, 6, 28); } c.restore(); }
+    K.ellipse(345, -150, 20, 20, '#c9b27a', { lift: 3 });
+    if (o.lights) { c.save(); c.globalCompositeOperation = 'screen'; const g = c.createLinearGradient(345, -150, 1300, -60); g.addColorStop(0, 'rgba(255,240,190,.75)'); g.addColorStop(1, 'rgba(255,240,190,0)'); c.fillStyle = g;
+      c.beginPath(); c.moveTo(345, -165); c.lineTo(1400, -260); c.lineTo(1400, 120); c.lineTo(345, -135); c.fill(); c.restore(); }
+    if (o.exhaust) for (let k = 0; k < 4; k++) { const ph = (t * 1.5 + k / 4) % 1; c.save(); c.globalAlpha = .35 * (1 - ph); c.filter = 'blur(4px)'; K.ellipse(-440 - ph * 160, -40 - ph * 60, 20 + ph * 40, 14 + ph * 26, '#9a9a9a', { shadow: 0, texture: false }); c.restore(); }
+    c.restore(); };
+  // a dark road through scrub; o.front
+  E.nightRoad = (cam, t, o = {}) => { E.night(cam); S.layer(cam, .2, () => { K.poly([[-600, 640], [300, 600], [900, 630], [1500, 590], [2600, 640], [2600, 1400], [-600, 1400]], '#141a22', { lift: 3, key: 'nrh' }); });
+    S.layer(cam, .5, () => { const r = K.rng(3); for (let i = 0; i < 18; i++) { const x = -400 + i * 170 + r() * 60, h = 80 + r() * 120; K.poly([[x - 40, 760], [x, 760 - h], [x + 40, 760]], '#0e141a', { lift: 2, key: 'nrt' + i }); } K.rect(-800, 740, 3800, 600, '#10161c', { lift: 3, key: 'nrg' }); });
+    S.layer(cam, 1, () => { K.rect(-1200, 860, 4400, 160, '#2a2a2e', { lift: 4, key: 'nrr' }); const c = C(); c.fillStyle = 'rgba(230,220,180,.5)'; for (let k = -1200; k < 3200; k += 200) c.fillRect(k - ((t * (o.scroll ?? 0)) % 200), 935, 90, 8);
+      K.rect(-1200, 1020, 4400, 300, '#141a20', { lift: 3, key: 'nrg2' }); if (o.front) o.front(); }); };
+  // shoreline map of Long Island with the three-mile line and Rum Row
+  E.coastMap = (cam, t, u, o = {}) => { S.fill('#2a221c'); S.layer(cam, 1, () => {
+    K.rect(60, 40, 1800, 1000, '#cfe0e4', { lift: 10, key: 'cm' }); const c = C(); c.strokeStyle = 'rgba(60,90,110,.15)'; c.lineWidth = 2; c.beginPath(); for (let k = 0; k < 18; k++) { c.moveTo(60 + k * 100, 40); c.lineTo(60 + k * 100, 1040); } for (let k = 0; k < 10; k++) { c.moveTo(60, 40 + k * 100); c.lineTo(1860, 40 + k * 100); } c.stroke();
+    K.poly([[60, 40], [1860, 40], [1860, 320], [1500, 330], [1100, 380], [700, 420], [420, 470], [300, 520], [200, 600], [60, 640]], '#e8dcb8', { lift: 6, key: 'cml' });
+    K.poly([[300, 520], [420, 470], [700, 420], [1100, 380], [1500, 330], [1860, 320], [1860, 360], [1500, 372], [1100, 420], [700, 470], [430, 540], [340, 590]], '#e0d2aa', { lift: 4, key: 'cmli' });
+    S.text('LONG ISLAND', 1100, 250, { font: S.font(54), col: '#6a5a3a' }); S.text('NEW YORK', 230, 200, { font: S.font(40), col: '#6a5a3a' }); K.ellipse(250, 300, 12, 12, '#a8241c', { lift: 2 });
+    S.text('ATLANTIC OCEAN', 500, 990, { font: S.font(40, 'type'), col: '#4a6a7a' });
+    const k3 = seg(u, o.lineAt ?? 1, (o.lineAt ?? 1) + 1.2); if (k3 > 0) { c.save(); c.setLineDash([18, 14]); c.strokeStyle = '#1f3a5a'; c.lineWidth = 5; c.beginPath(); c.moveTo(60, 760); for (let x = 60; x <= lerp(60, 1860, k3); x += 30) c.lineTo(x, 760 - (x - 60) * .16 + Math.sin(x * .01) * 10); c.stroke(); c.restore(); S.label('U.S. WATERS END', 1500, 530, k3, { size: 24 }); }
+    const ks = seg(u, o.shipsAt ?? 3, (o.shipsAt ?? 3) + 2); for (let i = 0; i < 9; i++) { const kk = seg(ks, i / 12, i / 12 + .3); if (kk <= 0) continue; const x = 260 + i * 180, y = 840 - (x - 60) * .16 + 40; c.save(); c.globalAlpha = kk; c.translate(x, y + (1 - kk) * 30); K.poly([[-34, 0], [34, 0], [26, 14], [-26, 14]], '#2a2a2e', { lift: 3, key: 'cms' }); K.rect(-10, -16, 18, 16, '#2a2a2e', { lift: 2, key: 'cms2' }); c.restore(); }
+    if (o.stamp) S.stamp('RUM ROW', 1300, 950, seg(u, o.stamp, o.stamp + .5), { size: 64, rot: -.06 }); }); };
+  // interrogation room: lamp, table, detective, wall clock
+  E.interrogation = (cam, t, o = {}) => { S.fill('#141210');
+    S.layer(cam, .7, () => { K.rect(-600, -400, 3200, 1500, '#3a4038', { lift: 0, shadow: 0, key: 'irw' }); S.stone(-600, -400, 3200, 1500, .35);
+      if (o.clock) { const c = C(); c.save(); c.translate(1500, 230); K.ellipse(0, 0, 110, 110, '#2a2a26', { lift: 6 }); K.ellipse(0, 0, 94, 94, '#efe8d6', { lift: 1 }); for (let i = 0; i < 12; i++) { const a = i / 12 * 7; c.fillStyle = '#2a2018'; c.fillRect(Math.sin(a) * 80 - 3, -Math.cos(a) * 80 - 3, 6, 6); }
+        const hr = o.clock; c.save(); c.rotate(hr / 12 * Math.PI * 2); K.rect(-5, -55, 10, 60, '#1b1410', { lift: 2 }); c.restore(); c.save(); c.rotate(hr * Math.PI * 2); K.rect(-3, -80, 6, 84, '#1b1410', { lift: 2 }); c.restore(); c.restore(); } });
+    S.layer(cam, 1, () => {
+      if (o.behind) o.behind();
+      K.rect(200, 720, 1500, 60, '#4a3a2a', { lift: 8, key: 'irt' }); K.rect(240, 780, 1420, 400, '#3a2e22', { lift: 5, key: 'irt2' });
+      if (o.table) o.table();
+      const c = C(); c.strokeStyle = '#1a1816'; c.lineWidth = 4; c.beginPath(); c.moveTo(950, -400); c.lineTo(950, 160); c.stroke();
+      K.poly([[860, 220], [1040, 220], [990, 150], [910, 150]], '#2a3a2a', { lift: 5, key: 'irl' }); K.ellipse(950, 224, 60, 12, '#fff2c0', { lift: 1 });
+      if (o.front) o.front(); });
+    const c = C(); c.save(); c.globalCompositeOperation = 'soft-light'; const g = c.createRadialGradient(960, 600, 40, 960, 560, 900); g.addColorStop(0, 'rgba(255,235,170,.95)'); g.addColorStop(1, 'rgba(0,0,0,.95)'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+    c.save(); c.globalCompositeOperation = 'screen'; const g2 = c.createLinearGradient(960, 230, 960, 760); g2.addColorStop(0, 'rgba(255,240,190,.25)'); g2.addColorStop(1, 'rgba(255,240,190,0)'); c.fillStyle = g2; c.beginPath(); c.moveTo(900, 230); c.lineTo(1000, 230); c.lineTo(1350, 760); c.lineTo(550, 760); c.fill(); c.restore(); };
+  // police station steps
+  E.station = (cam, t, o = {}) => { S.sky('#9aa6b4', '#dcd6c8');
+    S.layer(cam, .4, () => { S.tenement(-300, 600, 760, '#7d5e52', 61, t, { lit: .1 }); S.tenement(1500, 600, 780, '#6d5a5e', 63, t, { lit: .1 }); });
+    S.layer(cam, 1, () => { S.ground({ snow: false });
+      K.rect(300, G0 - 760, 1320, 760, '#a89c8a', { lift: 8, key: 'stw' }); S.stone(300, G0 - 760, 1320, 760, .7); K.rect(280, G0 - 790, 1360, 40, '#8a7e6c', { lift: 5, key: 'stc' });
+      K.rect(560, G0 - 720, 800, 80, '#2a3a5a', { lift: 4, key: 'sts' }); S.text('POLICE  ·  6TH PRECINCT', 960, G0 - 680, { font: S.font(44, 'type'), col: '#efe3c8' });
+      for (const lx of [560, 1360]) { K.rect(lx - 8, G0 - 560, 16, 200, '#2a2523', { lift: 3, key: 'stlp' + lx }); K.ellipse(lx, G0 - 570, 30, 30, '#7fb27a', { lift: 3 }); }
+      K.rect(800, G0 - 560, 320, 400, '#3a2a20', { lift: 4, key: 'std' }); K.rect(820, G0 - 540, 130, 380, '#4a3424', { lift: 2, key: 'std1' }); K.rect(970, G0 - 540, 130, 380, '#4a3424', { lift: 2, key: 'std2' });
+      for (let k = 0; k < 4; k++) K.rect(700 - k * 40, G0 - 160 + k * 40, 520 + k * 80, 40, '#b8ae9e', { lift: 5, key: 'sts' + k });
+      for (let i = 0; i < 6; i++) if (i !== 2 && i !== 3) { const wx = 380 + i * 200; K.rect(wx, G0 - 520, 100, 140, '#2f3a48', { lift: 2, key: 'stwn' + i }); K.rect(wx - 8, G0 - 380, 116, 12, '#c9bfae', { lift: 2, key: 'stws' + i }); }
+      if (o.front) o.front(); }); };
+  // Carmine's black sedan, side view, with Carmine in the rear window; o.talk
+  E.sedan = (x, y, t, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(o.sc || 1, o.sc || 1); const body = '#141418';
+    K.poly([[-380, -80], [-360, -170], [-200, -280], [140, -280], [240, -170], [420, -150], [440, -60], [-380, -60]], body, { lift: 8, key: 'sed1' });
+    K.rect(-180, -260, 150, 90, '#5a6a7a', { lift: 1, key: 'sed2' }); K.rect(-10, -260, 140, 90, '#5a6a7a', { lift: 1, key: 'sed3' });
+    if (o.carmine) { c.save(); c.beginPath(); c.rect(-180, -260, 150, 90); c.clip(); c.translate(-105, -200); c.scale(.55, .55); K.head({ ...CAST.carmine, hat: 'fedora', hatCol: '#2a2a2e' }, typeof o.expr === 'string' ? K.EXPR[o.expr] : (o.expr || K.EXPR.cold), { turn: .55, time: t, talk: o.talk || 0, look: [.8, .1] }); c.restore(); }
+    c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(-170, -255, 18, 80); c.fillRect(0, -255, 18, 80);
+    K.rect(-380, -70, 820, 16, '#2a2a30', { lift: 3, key: 'sed4' }); K.ellipse(430, -120, 18, 18, '#d9c99a', { lift: 2 }); K.rect(420, -170, 14, 90, '#b8b0a0', { lift: 2, key: 'sed5' });
+    for (const wx of [-250, 280]) { c.save(); c.translate(wx, -40); K.ellipse(0, 0, 60, 60, '#0c0c0e', { lift: 4 }); K.ellipse(0, 0, 32, 32, '#d8d4c8', { lift: 1 }); K.ellipse(0, 0, 12, 12, '#8a8a80', { lift: 1 }); c.restore(); }
+    c.restore(); };
+  // steering wheel seen from the front
+  E.wheel = (x, y) => { const c = C(); c.save(); c.translate(x, y); c.lineWidth = 26; c.strokeStyle = '#2a2420'; c.beginPath(); c.ellipse(0, 0, 200, 120, 0, 0, 7); c.stroke(); c.lineWidth = 18; c.beginPath(); c.moveTo(-190, 10); c.lineTo(190, 10); c.moveTo(0, 10); c.lineTo(0, 120); c.stroke(); K.ellipse(0, 10, 34, 26, '#3a3028', { lift: 3 }); c.restore(); };
+  // muzzle flash star
+  E.flash = (x, y, k, sc = 1) => { if (k <= 0) return; const c = C(); c.save(); c.translate(x, y); c.scale(sc * k, sc * k); c.globalAlpha = Math.min(1, k * 1.5); const pts = []; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r = i % 2 ? 26 : 70; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    K.poly(pts, '#ffe08a', { lift: 0, shadow: 0 }); K.ellipse(0, 0, 22, 22, '#fffbe8', { shadow: 0 }); c.restore(); S.glow(x, y, 400 * k, 'rgba(255,220,140,A)', .8 * k); };
+})();
