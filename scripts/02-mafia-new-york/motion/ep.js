@@ -59,7 +59,7 @@
     K.rect(1180, G0 - 46, 120, 46, '#efe6d0', { lift: 4, key: 'stack' }); K.line([[1182, G0 - 30], [1298, G0 - 30]], '#b7ab92', 2);
     S.text((o.left ?? 12) + ' left', 1240, G0 - 14, { font: S.font(30) });
     const wave = Math.sin(t * 5) * .12;
-    K.character(CAST.nino9, o.x ?? 1000, G0 + 8, { time: t, expr: sh ? 'shout' : (o.expr || 'happy'), turn: .25, scale: 1.25, pose: { sh: [.15, 2.25 + wave], el: [.35, .45 - wave] }, hold: [null, K.newspaper(o.head || 'WAR!', o.sub || 'EUROPE', '900 16px "Playfair Display"', '900 21px "Playfair Display"')] });
+    K.character(o.ch || CAST.nino9, o.x ?? 1000, G0 + 8, { time: t, expr: sh ? 'shout' : (o.expr || 'happy'), turn: .25, scale: 1.25, pose: { sh: [.15, 2.25 + wave], el: [.35, .45 - wave] }, hold: [null, K.newspaper(o.head || 'WAR!', o.sub || 'EUROPE', '900 16px "Playfair Display"', '900 21px "Playfair Display"')] });
     if (sh) E.bubble(760, G0 - 560, o.cry || 'EXTRA!', k);
     const bp = (t % 2.2) / 2.2; const ctx = C(); ctx.save(); ctx.globalAlpha = .5 * (1 - bp); K.ellipse((o.x ?? 1000) + 75 + bp * 70, G0 - 255 - bp * 50, 16 + bp * 26, 10 + bp * 16, '#f4f1ea', { shadow: 0 }); ctx.restore();
   };
@@ -900,4 +900,79 @@
   E.brick = (x, y, sc = 1, rot = 0) => { const c = C(); c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc); K.rect(-110, -60, 220, 120, '#e8e4dc', { lift: 6, key: 'hbr' }); K.line([[-110, 0], [110, 0]], '#c9b89a', 8); K.line([[0, -60], [0, 60]], '#c9b89a', 8); S.text('1 KG', 50, 34, { font: S.font(24, 'type'), col: '#3a2a1a' }); c.restore(); };
   // a suitcase
   E.suitcase = (x, y, sc = 1, col = '#6a4a2a') => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc); K.rect(-100, -150, 200, 150, col, { lift: 6, key: 'sc' + col }); K.rect(-100, -82, 200, 10, K.shade(col, -.25), { lift: 1, key: 'scb' + col }); c.strokeStyle = K.shade(col, -.35); c.lineWidth = 10; c.beginPath(); c.moveTo(-30, -150); c.lineTo(-30, -180); c.lineTo(30, -180); c.lineTo(30, -150); c.stroke(); K.rect(-90, -146, 20, 20, '#c9a25a', { lift: 2, key: 'scl1' }); K.rect(70, -146, 20, 20, '#c9a25a', { lift: 2, key: 'scl2' }); c.restore(); };
+})();
+
+// ================= chapter XII sets =================
+(function () {
+  const { seg, ease, lerp } = K, C = () => K.ctx();
+  const mountains = (cam, snow) => S.layer(cam, .12, () => { K.poly([[-800, 720], [-300, 380], [100, 560], [520, 300], [900, 520], [1300, 340], [1800, 560], [2300, 360], [2800, 720]], '#8a96a8', { lift: 4, key: 'mtn' });
+    K.poly([[420, 380], [520, 300], [620, 380], [560, 370], [520, 400], [470, 372]], '#f2f0ea', { lift: 1, key: 'mtns1' }); K.poly([[1200, 410], [1300, 340], [1400, 410], [1340, 400], [1300, 425], [1250, 402]], '#f2f0ea', { lift: 1, key: 'mtns2' }); });
+  const pine = (x, y, s, col = '#2e4a3a') => { K.rect(x - 8 * s, y - 40 * s, 16 * s, 40 * s, '#4a3020', { lift: 2, key: 'pnt' }); for (let k = 0; k < 3; k++) K.poly([[x - (70 - k * 16) * s, y - (30 + k * 60) * s], [x + (70 - k * 16) * s, y - (30 + k * 60) * s], [x, y - (130 + k * 60) * s]], col, { lift: 3, key: 'pn' + k }); };
+  // the young fig tree; leaves 0..1, snow on branches
+  E.figTree = (x, y, sc, t, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc); const br = o.bare ? '#6a5446' : '#5a4030';
+    K.poly([[-14, 0], [14, 0], [8, -200], [-8, -200]], br, { lift: 5, key: 'yfig' }); K.line([[0, -150], [-80, -250]], br, 10); K.line([[0, -170], [70, -270]], br, 9); K.line([[0, -200], [-10, -300]], br, 8); K.line([[-50, -212], [-100, -230]], br, 5); K.line([[40, -228], [100, -246]], br, 5);
+    if (o.snow) { for (const [a, b, w, r] of [[-56, -222, 26, .9], [46, -240, 24, -.95], [-6, -268, 14, 1.5], [-86, -238, 12, .35], [86, -244, 12, -.3]]) { C().save(); C().translate(a, b - 5); C().rotate(r); K.blob([[-w, 3], [-w * .6, -4], [0, -6], [w * .6, -4], [w, 3]], '#f8f4ec', { lift: 1 }); C().restore(); } }
+    const n = Math.round((o.leaves || 0) * 22), r = K.rng(77); for (let i = 0; i < 22; i++) { const a = r() * 6.28, d = 30 + r() * 90, lx = Math.cos(a) * d * 1.2, ly = -250 + Math.sin(a) * d * .7, gs = r(); if (i >= n) continue; const ss = Math.min(1, (o.leaves * 22 - i)) * (o.small ? .45 : 1);
+      c.save(); c.translate(lx, ly); c.rotate(a + Math.sin(t * 1.3 + i) * .06); c.scale(ss, ss); K.poly([[0, -34], [20, -18], [34, -24], [26, 0], [34, 22], [10, 16], [0, 34], [-10, 16], [-34, 22], [-26, 0], [-34, -24], [-20, -18]], gs > .5 ? '#5a9a42' : '#4a8a3a', { lift: 3, key: 'yfl' }); c.restore(); }
+    c.restore(); };
+  // the white house in a small western town. o.season: 'summer' | 'winter' | 'spring'; o.leaves; o.gate (x of the gate opening)
+  E.westHouse = (cam, t, o = {}) => { const win = o.season === 'winter';
+    S.sky(win ? '#b8c0c8' : '#9cc4e0', win ? '#e8e8e4' : '#f2e8d2'); mountains(cam, win);
+    S.layer(cam, .3, () => { K.rect(-800, 640, 3600, 600, win ? '#e8eae6' : '#c9c28a', { lift: 2, key: 'wfar' + win }); for (let i = 0; i < 18; i++) pine(-700 + i * 210 + (i % 3) * 40, 680 + (i % 2) * 20, .9, win ? '#3e5a4a' : '#2e4a3a'); });
+    if (win) S.snow(cam, t, .4, 60, 31, 3);
+    S.layer(cam, 1, () => { K.rect(-800, 860, 3600, 400, win ? '#f2f2ee' : (o.season === 'spring' ? '#7aa04a' : '#8aa850'), { lift: 3, key: 'wg' + o.season });
+      // clapboard house
+      K.rect(760, 380, 820, 500, '#f2eee4', { lift: 10, key: 'wh' }); { const c = C(); c.strokeStyle = 'rgba(120,110,90,.25)'; c.lineWidth = 2; c.beginPath(); for (let yy = 400; yy < 880; yy += 26) { c.moveTo(762, yy); c.lineTo(1578, yy); } c.stroke(); }
+      K.poly([[720, 400], [1170, 170], [1620, 400]], win ? '#e8ecee' : '#4a5a6a', { lift: 8, key: 'whr' + win }); if (win) K.poly([[720, 400], [1170, 170], [1620, 400], [1600, 420], [740, 420]], '#f8f8f4', { lift: 2, key: 'whrs' });
+      K.rect(760, 380, 820, 26, '#d8d0c0', { lift: 2, key: 'wheave' });
+      for (const [wx, wy] of [[830, 470], [1420, 470], [830, 680]]) { K.rect(wx, wy, 110, 140, o.night ? '#f3d9a0' : '#5a7a9a', { lift: 3, key: 'whn' + wx + wy }); K.rect(wx - 22, wy, 18, 140, '#3a5a7a', { lift: 2, key: 'whs1' }); K.rect(wx + 114, wy, 18, 140, '#3a5a7a', { lift: 2, key: 'whs2' }); K.line([[wx + 55, wy], [wx + 55, wy + 140]], '#f2eee4', 4); K.line([[wx, wy + 70], [wx + 110, wy + 70]], '#f2eee4', 4); }
+      K.rect(1140, 620, 130, 260, '#7a3a2a', { lift: 4, key: 'whd' }); K.ellipse(1250, 760, 7, 7, '#c9a25a', { lift: 2 }); K.rect(1080, 600, 250, 22, '#e8e0d0', { lift: 4, key: 'whp' }); K.rect(1090, 620, 14, 260, '#e8e0d0', { lift: 3, key: 'whp1' }); K.rect(1306, 620, 14, 260, '#e8e0d0', { lift: 3, key: 'whp2' });
+      K.rect(1360, 790, 90, 60, '#3a4a5a', { lift: 4, key: 'mailb' }); S.text('FERRIS', 1405, 822, { font: S.font(16, 'type'), col: '#efe8da' }); K.rect(1400, 850, 10, 40, '#5a4030', { lift: 2, key: 'mailp' });
+      // garden bed and the fig tree
+      K.ellipse(470, 900, 220, 34, win ? '#e0e0da' : '#5a4030', { lift: 2 }); E.figTree(470, 905, o.figScale || .95, t, { leaves: o.leaves || 0, snow: win, bare: win, small: o.small });
+      if (o.mid) o.mid();
+      // picket fence with a gate
+      const gx = o.gate ?? 1700; for (let i = 0; i < 34; i++) { const x = -600 + i * 80; if (x > gx - 70 && x < gx + 90) continue; K.poly([[x, 1000], [x + 26, 1000], [x + 26, 900], [x + 13, 880], [x, 900]], '#f8f6f0', { lift: 3, key: 'pk' }); }
+      K.rect(-600, 920, gx - 70 + 600, 14, '#f8f6f0', { lift: 2, key: 'pkr1' }); K.rect(-600, 966, gx - 70 + 600, 14, '#f8f6f0', { lift: 2, key: 'pkr2' }); K.rect(gx + 100, 920, 2200, 14, '#f8f6f0', { lift: 2, key: 'pkr3' }); K.rect(gx + 100, 966, 2200, 14, '#f8f6f0', { lift: 2, key: 'pkr4' });
+      K.rect(gx - 76, 870, 22, 140, '#efece4', { lift: 4, key: 'gp1' }); K.rect(gx + 82, 870, 22, 140, '#efece4', { lift: 4, key: 'gp2' });
+      if (win) K.rect(-800, 996, 3600, 30, '#f8f8f4', { lift: 2, key: 'wsn' });
+      if (o.front) o.front(); });
+    if (win) S.snow(cam, t, 1.2, 40, 47, 5); };
+  // main street of the small town
+  E.mainStreet = (cam, t, o = {}) => { S.sky('#9cc4e0', '#f2e8d2'); mountains(cam, false);
+    S.layer(cam, .5, () => { pine(-300, 700, 1.2); pine(2200, 700, 1.3); });
+    S.layer(cam, 1, () => { K.rect(-900, 880, 3800, 400, '#b8a888', { lift: 3, key: 'msr' }); K.rect(-900, 860, 3800, 30, '#d8d0c0', { lift: 3, key: 'mscurb' });
+      const shop = (x, w, h, col, sign, sc = '#efe8da', tc = '#3a2a1a') => { K.rect(x, 860 - h, w, h, col, { lift: 8, key: 'ms' + x }); K.rect(x - 10, 860 - h - 40, w + 20, 50, K.shade(col, -.2), { lift: 6, key: 'msf' + x });
+        K.rect(x + 30, 860 - h + 20, w - 60, 64, sc, { lift: 3, key: 'mss' + x }); S.text(sign, x + w / 2, 860 - h + 53, { font: S.font(Math.min(34, (w - 80) / sign.length * 1.7), 'type'), col: tc });
+        K.rect(x + 40, 860 - h + 160, w * .45, 180, '#3a5a7a', { lift: 2, key: 'msw' + x }); K.rect(x + w * .62, 860 - h + 160, w * .26, h - 160, '#5a3a2a', { lift: 3, key: 'msd' + x }); };
+      shop(-500, 520, 420, '#c9a888', 'LUMBER CO.'); shop(60, 560, 380, '#e8e0cc', 'FERRIS INSURANCE'); shop(660, 460, 400, '#a8b8a0', 'DINER'); 
+      // church with a steeple
+      K.rect(1200, 420, 420, 440, '#f2eee4', { lift: 8, key: 'msch' }); K.poly([[1170, 440], [1410, 300], [1650, 440]], '#7a5a4a', { lift: 6, key: 'mschr' }); K.rect(1360, 140, 100, 180, '#f2eee4', { lift: 6, key: 'mscht' }); K.poly([[1350, 150], [1410, 40], [1470, 150]], '#7a5a4a', { lift: 5, key: 'mschs' }); K.line([[1410, 40], [1410, -10]], '#3a2a1a', 5); K.line([[1392, 4], [1428, 4]], '#3a2a1a', 5);
+      K.rect(1360, 660, 100, 200, '#6a3a2a', { lift: 3, key: 'mschd' }); K.ellipse(1410, 540, 40, 40, '#c9a25a', { lift: 2 }); S.text("ST. MARY'S", 1410, 610, { font: S.font(22, 'type'), col: '#3a2a1a' });
+      shop(1700, 520, 360, '#b8a0a0', 'GENERAL STORE');
+      // planks stacked at the lumber yard
+      for (let k = 0; k < 6; k++) K.rect(-460 + (k % 2) * 10, 830 - k * 18, 300, 16, k % 2 ? '#c9a06a' : '#b88a50', { lift: 3, key: 'pl' + (k % 2) });
+      if (o.front) o.front(); }); };
+  // inside the diner: a booth, the big window behind
+  E.diner = (cam, t, o = {}) => { S.fill('#3a2a22'); S.layer(cam, .7, () => { K.rect(-700, -400, 3400, 1100, '#e8dcc0', { lift: 0, shadow: 0, key: 'dnwall' }); K.rect(-700, 620, 3400, 700, '#7a4a32', { lift: 2, key: 'dnwain' }); for (let i = 0; i < 26; i++) K.line([[-700 + i * 140, 640], [-700 + i * 140, 1300]], '#5a3424', 3); K.rect(160, 160, 1600, 460, '#9cc4e0', { lift: 4, key: 'dnw' }); K.rect(160, 520, 1600, 100, '#c9c28a', { lift: 0, shadow: 0, key: 'dnwg' }); K.rect(160, 40, 1600, 80, '#c94b3a', { lift: 3, key: 'dnsign' }); S.text('DINER · PIE · COFFEE', 960, 82, { font: S.font(40, 'type'), col: '#efe8da' });
+      for (let i = 0; i < 4; i++) K.rect(160 + i * 400, 160, 16, 460, '#efe8da', { lift: 3, key: 'dnm' + i }); K.rect(140, 600, 1640, 30, '#efe8da', { lift: 4, key: 'dnsill' }); E.sedan(700 + ((t * 40) % 1400) - 400, 600, t, { sc: .4 }); });
+    S.layer(cam, 1, () => { K.rect(480, 590, 960, 440, '#a8342a', { lift: 8, key: 'dnbk' }); for (let i = 0; i < 6; i++) K.line([[520 + i * 160, 610], [520 + i * 160, 1010]], '#8a2a22', 4); K.rect(470, 580, 980, 30, '#c9cdd2', { lift: 3, key: 'dnbkc' });
+      if (o.behind) o.behind(); K.rect(440, 770, 1040, 34, '#efe8da', { lift: 8, key: 'dnt' }); K.rect(440, 800, 1040, 12, '#c9cdd2', { lift: 3, key: 'dntc' }); K.rect(900, 812, 120, 400, '#9a9a9a', { lift: 4, key: 'dntl' });
+      K.ellipse(760, 768, 70, 14, '#f8f6f0', { lift: 3 }); K.poly([[730, 762], [800, 762], [770, 744]], '#c98a4b', { lift: 2, key: 'pie' }); K.rect(1180, 726, 44, 46, '#f8f6f0', { lift: 3, key: 'dncup' }); K.rect(1060, 720, 30, 52, '#c9cdd2', { lift: 3, key: 'dnnap' });
+      if (o.front) o.front(); }); };
+  // a watering can; pour 0..1 tilts it and shows water
+  E.wateringCan = (x, y, sc, rot, t, pour = 0) => { const c = C(); c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc);
+    K.poly([[60, -40], [190, -120], [200, -104], [80, -10]], '#8a9aa0', { lift: 4, key: 'wcs' }); K.ellipse(196, -114, 16, 10, '#7a8a90', { lift: 3 });
+    K.rect(-90, -110, 160, 120, '#9aaab0', { lift: 6, key: 'wcb' }); K.ellipse(-10, -110, 80, 14, '#7a8a90', { lift: 3 }); c.strokeStyle = '#6a7a80'; c.lineWidth = 12; c.beginPath(); c.arc(-10, -120, 60, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+    if (pour > 0) { c.strokeStyle = 'rgba(150,200,230,.75)'; c.lineWidth = 3; for (let k = 0; k < 6; k++) { const ph = (t * 3 + k / 6) % 1; c.beginPath(); c.moveTo(200 + k * 3 - 8, -108); c.quadraticCurveTo(230 + k * 6, -60, 220 + k * 9, 40 + ph * 40); c.stroke(); } }
+    c.restore(); };
+  // polished city shoes and trouser cuffs, close
+  E.shoes = (x, y, sc, t, col = '#16161a', trouser = '#33363f', flip = false) => { const c = C(); c.save(); c.translate(x, y); c.scale(flip ? -sc : sc, sc);
+    // trouser leg with a crease and a break over the shoe; the shoe in profile, toe to the left
+    K.poly([[-40, -700], [70, -700], [80, -70], [60, -52], [-50, -58], [-58, -70]], trouser, { lift: 5, key: 'sht' + trouser }); K.line([[14, -690], [10, -80]], K.shade(trouser, -.25), 3, { alpha: .7 });
+    K.poly([[-150, -8], [-140, -40], [-96, -62], [-20, -70], [40, -76], [84, -66], [96, -30], [94, 0], [-140, 4]], col, { lift: 6, key: 'sho' + col });
+    K.rect(-156, -2, 254, 14, '#0c0c0e', { lift: 2, key: 'sole' }); K.rect(56, -2, 42, 20, '#0c0c0e', { lift: 2, key: 'heel' });
+    K.line([[-92, -60], [-80, -36]], K.shade(col, .25), 3, { alpha: .8 }); for (let k = 0; k < 3; k++) K.line([[-60 + k * 14, -66], [-50 + k * 14, -54]], '#3a3a40', 2);
+    c.save(); c.globalCompositeOperation = 'screen'; const sh = .5 + .5 * Math.sin(t * 1.6); c.strokeStyle = `rgba(255,255,255,${.45 + .25 * sh})`; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-136, -26); c.quadraticCurveTo(-120, -50, -86, -58); c.stroke(); c.lineWidth = 3; c.beginPath(); c.moveTo(20, -66); c.lineTo(70, -64); c.stroke(); c.restore();
+    c.restore(); };
 })();

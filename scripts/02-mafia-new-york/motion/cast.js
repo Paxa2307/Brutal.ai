@@ -79,3 +79,17 @@ CAST.trooper = { name: 'State trooper', age: 30, skin: '#eac4a4', headR: 54, bod
 CAST.pros1 = { name: 'Federal prosecutor', age: 38, skin: '#eac4a4', headR: 54, bodyW: 66, bodyH: 178, legH: 126, hair: K.HAIR.slick, hairCol: '#3a2a1c', outfit: 'suit', coat: '#4a4e56', sleeve: '#4a4e56', shirt: '#efe8da', tie: '#2a2a2a', trousers: '#3a3e46', iris: '#3c5a74', glasses: 1, blinkOff: 1.3 };
 CAST.pros2 = { ...CAST.pros1, name: 'Federal prosecutor 2', skin: '#d9b08c', hairCol: '#7a6a5a', glasses: 0, coat: '#3a3a40', sleeve: '#3a3a40', jaw: 1.12, moustache: 1, blinkOff: 2.1 };
 CAST.fbi = { name: 'FBI director', age: 62, skin: '#e8bea0', headR: 60, bodyW: 78, bodyH: 176, legH: 120, hair: K.HAIR.slick, hairCol: '#2a2420', outfit: 'suit', coat: '#3a3a40', sleeve: '#3a3a40', shirt: '#efe8da', tie: '#2a2a3a', trousers: '#2a2a30', iris: '#2e2620', jaw: 1.25, blinkOff: .6 };
+// shirtsleeves with suspenders (chapter XII)
+K.OUTFITS.shirt = (ch, w, h) => { const c = ch.coat || '#ece6d8', d = K.shade(c, -.18);
+  K.blob([[-w * .64, -h], [w * .64, -h], [w * .72, -h * .3], [w * .68, 0], [-w * .68, 0], [-w * .72, -h * .3]], c, { lift: 6 });
+  K.poly([[-w * .24, -h], [0, -h * .9], [-w * .14, -h * .8]], d, { lift: 2 }); K.poly([[w * .24, -h], [0, -h * .9], [w * .14, -h * .8]], d, { lift: 2 });
+  K.line([[0, -h * .9], [0, -h * .02]], d, 2, { alpha: .6 }); for (let k = 0; k < 4; k++) K.ellipse(0, -h * .78 + k * h * .2, 3.5, 3.5, d, { lift: 1, texture: false });
+  K.line([[-w * .36, -h * .98], [-w * .3, 0]], ch.braces || '#5a2a22', 7); K.line([[w * .36, -h * .98], [w * .3, 0]], ch.braces || '#5a2a22', 7);
+  K.rect(-w * .7, -h * .06, w * 1.4, h * .06, '#2a2220', { lift: 1 }); };
+CAST.ferris = { ...CAST.nino51, name: 'Anthony Ferris', hat: null, outfit: 'shirt', coat: '#ece6d8', sleeve: '#ece6d8', trousers: '#5a5a62' };
+CAST.ferrisSuit = { ...CAST.nino51, name: 'Ferris (suit)', hat: null, coat: '#6a6a5a', sleeve: '#6a6a5a', tie: '#3a4a5a' };
+CAST.joey25 = { ...CAST.joey23, name: 'Joey, 25', hat: null, outfit: 'shirt', coat: '#8a3a2a', sleeve: '#8a3a2a', braces: '#3a3a40', trousers: '#3a4a6a' };
+CAST.lucia50 = { ...CAST.lucia48, name: 'Lucia, 50', coat: '#2a2a30', sleeve: '#2a2a30', hat: null };
+CAST.hit1 = { name: 'Young man 1', age: 25, skin: '#eac4a4', headR: 54, bodyW: 64, bodyH: 178, legH: 128, hair: K.HAIR.slick, hairCol: '#2a1e16', hat: 'fedora', hatCol: '#3a3a42', outfit: 'suit', coat: '#3a3e4a', sleeve: '#3a3e4a', shirt: '#efe8da', tie: '#1e1e24', trousers: '#33363f', iris: '#3a2a1c', jaw: 1.02, blinkOff: .5 };
+CAST.hit2 = { ...CAST.hit1, name: 'Young man 2', skin: '#e0b494', hairCol: '#6a4a2a', hatCol: '#4a3e34', coat: '#4a4038', sleeve: '#4a4038', tie: '#6a1a1a', trousers: '#3e3630', iris: '#4a6a7a', jaw: .96, blinkOff: 1.4 };
+CAST.boy60 = { ...CAST.nino9, name: 'Newsboy 1960', skin: '#f0c8a8', hairCol: '#b88a4a', hatCol: '#5a6a7a', coat: '#7a5a3a', scarf: null, iris: '#3a6a8a', blinkOff: .8 };
