@@ -34,8 +34,8 @@
     { id: 'gentlemen', at: 'The next morning, Carmine calls', tr: 'wipe', draw(u, D, t) {
         const tq = rel('"Gentlemen,"', 'The next morning, Carmine calls');
         const cam = u < tq ? S.mv(u, tq, { x: -300, y: 40, z: 1.0 }, { x: -100, y: 0, z: 1.15 }) : S.mv(u - tq, D - tq, { x: 40, y: -80, z: 2.0 }, { x: 40, y: -95, z: 2.3 });
-        E.club(cam, t, { expr: u > tq ? K.mixExpr('smug', 'grin', seg(u, D - 2.5, D - 1.8)) : 'neutral', talk: S.talk(t, '"Gentlemen,"') + S.talk(t, '"today the government made us rich."'), look: u > tq ? [0, 0] : [-.5, .2],
-          behind: () => { for (let i = 0; i < 4; i++) K.character(S.person(620 + i, { extra: { hat: 'fedora' } }), 260 + i * 150, 1000, { time: t, expr: u > D - 2 ? 'grin' : 'neutral', turn: .6, scale: 1.0, look: [1, 0] }); },
+        E.club(cam, t, { expr: u > tq ? K.mixExpr('smug', 'grin', .45 * seg(u, D - 2.5, D - 1.8)) : 'neutral', talk: S.talk(t, '"Gentlemen,"') + S.talk(t, '"today the government made us rich."'), look: u > tq ? [0, 0] : [-.5, .2],
+          behind: () => { for (let i = 0; i < 4; i++) K.character(S.person(620 + i, { female: false, extra: { hat: 'fedora' } }), 260 + i * 150, 1000, { time: t, expr: u > D - 2 ? 'grin' : 'neutral', turn: .6, scale: 1.0, look: [1, 0] }); },
           front: () => K.character(CAST.nino14, 150, 1150, { time: t, expr: 'neutral', turn: .7, scale: 1.4, look: [1, -.2] }) });
       } },
     // stills in every kitchen
@@ -46,7 +46,7 @@
         S.layer(cam, 1, () => { for (let f = 0; f < 6; f++) for (let r = 0; r < 4; r++) if ((f + r) % 2 === 0) E.still(160 + r * 330 + 260, 900 - f * 190 - 14, .42, t + f + r); });
         S.label('COPPER STILLS IN LITTLE ITALY', 70, 106, seg(u, .3, 1.3));
         S.label('$15 A DAY — MORE THAN YOUR FATHER EVER MADE', 960, 980, seg(u, tm, tm + .8) * (1 - seg(u, ts - .3, ts)), { align: 'center' });
-        if (u > ts) { const c = C(); for (let i = 0; i < 10; i++) { const ph = ((u - ts) * .4 + i / 10) % 1; c.save(); c.globalAlpha = .4 * Math.sin(ph * Math.PI); K.curveLine([200 + i * 170, 1000 - ph * 900], [260 + i * 170 + Math.sin(t + i) * 40, 900 - ph * 900], [210 + i * 170, 800 - ph * 900], '#e8d9a8', 14); c.restore(); }
+        if (u > ts) { const c = C(); for (let i = 0; i < 10; i++) { const ph = ((u - ts) * .4 + i / 10) % 1; c.save(); c.globalAlpha = .18 * Math.sin(ph * Math.PI); K.curveLine([200 + i * 170, 1000 - ph * 900], [260 + i * 170 + Math.sin(t + i) * 40, 900 - ph * 900], [210 + i * 170, 800 - ph * 900], '#f4e8c8', 30, 1.8, 8); c.restore(); }
           S.label('YEAST & BURNT SUGAR', 960, 980, seg(u, ts + .3, ts + 1.2), { align: 'center' }); }
       } },
     { id: 'momstill', at: 'Your mother\'s kitchen is one', draw(u, D, t) {
@@ -79,9 +79,9 @@
         E.stairs(cam, t, { front: () => {
           K.character(CAST.nino14, 1000, G0 - 120, { time: t, expr: 'sly', turn: .5, scale: 1.15, look: [1, .1], pose: { legs: 'sit', sh: [.9, .9], el: [-1.3, -1.3] }, hold: [K.newspaper('THE WORLD', '', '900 14px "Playfair Display"', '900 16px "Playfair Display"'), null] });
           if (u > tf) for (let i = 0; i < 3; i++) { const ch = S.person(820 + i, { extra: { hat: 'fedora' } }); const x = ((i * 700 + (u - tf) * 120) % 2400) - 200; K.character(ch, x, G0 + 90, { time: t, scale: 1.0, turn: .5, pose: { legs: 'walk', phase: t * 5 + i, sh: [.15, .15], el: [.2, .2] } });
-            if (x < 600 || x > 1400) S.label(['VITO · BUTCHER', 'MR. KLEIN', 'THE NEW ONE'][i], x - 120, G0 - 300, seg(u, tf + .4 + i * .5, tf + 1 + i * .5), { size: 22 }); }
+            if ((x < 600 || x > 1400) && u < tc) S.label(['VITO · BUTCHER', 'MR. KLEIN', 'THE NEW ONE'][i], x - 120, G0 - 300, seg(u, tf + .4 + i * .5, tf + 1 + i * .5), { size: 22 }); }
           if (u > tc) { const cop = { ...S.person(830, { extra: { hat: 'police', outfit: 'uniform', coat: '#1f2c4a' } }) }; const x = lerp(2200, 1500, seg(u, tc - .2, tc + 1.6)); K.character(cop, x, G0 + 100, { time: t, scale: 1.05, turn: -.5, pose: { legs: 'walk', phase: t * 5, sh: [.15, .15], el: [.2, .2] } });
-            S.stamp(u > tc + 1.6 ? 'NOT YET' : 'PAID', x, G0 - 330, seg(u, tc + .5, tc + 1), { size: 40 }); }
+            S.stamp(u > tc + 1.6 ? 'NOT YET' : 'PAID', x, G0 - 440, seg(u, tc + .5, tc + 1), { size: 40 }); }
           if (u > ta) { const ak = seg(u, ta, D); E.policeCar(lerp(-600, 600, ak), G0 + 260, t, 1.0, false); S.label('PROHIBITION AGENTS', lerp(-600, 600, ak) - 200, G0 - 60, seg(u, ta + .5, ta + 1.2), { size: 24, paper: '#a8241c', col: '#f4ecd8' }); }
         } });
       } },

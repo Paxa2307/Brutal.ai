@@ -24,7 +24,7 @@
           for (let i = 0; i < 6; i++) { const ch = S.person(500 + i, { extra: { mask: 1 } }); const dir = i % 2 ? 1 : -1; const x = ((i * 430 + t * 60 * dir) % 2600 + 2600) % 2600 - 300;
             K.character(ch, x, G0 + 40 + (i % 3) * 30, { time: t, expr: 'worried', turn: dir * .5, scale: 1.05, pose: { legs: 'walk', phase: t * 5 + i, sh: [.15, .15], el: [.2, .2] } }); } } });
         S.label('OCTOBER 1918  ·  SPANISH FLU', 70, 106, seg(u, .3, 1.3));
-        const kc = seg(u, tk, tk + 2); if (kc > 0) S.stamp(Math.floor(lerp(0, 30000, kc)).toLocaleString('en-US') + ' DEAD IN NEW YORK', 960, 540, Math.min(1, kc * 3), { size: 72, rot: -.04 });
+        const kc = seg(u, tk, tk + 2); if (kc > 0) S.stamp(Math.floor(lerp(0, 30000, kc)).toLocaleString('en-US') + ' DEAD IN NEW YORK', 960, 210, Math.min(1, kc * 3), { size: 72, rot: -.04 });
       } },
     // black ribbons on the doors
     { id: 'ribbons', at: 'In your building, a black ribbon', tr: 'wipe', draw(u, D, t) {
@@ -54,10 +54,10 @@
     { id: 'ovens', at: 'Your mother can\'t run', tr: 'dip', draw(u, D, t) {
         const tr = rel('Your sister Rosa', 'Your mother can\'t run'), tn = rel('The rent is due', 'Your mother can\'t run');
         const cam = S.mv(u, D, { x: 200, y: 0, z: 1.1 }, { x: 60, y: 60, z: 1.3 });
-        S.bakeryIn(cam, t, { fire: false, front: () => {
+        S.bakeryIn(cam, t, { fire: false, year: '1918', front: () => {
           K.character(CAST.mother, 1100, 1080, { time: t, expr: 'sad', turn: .3, scale: 1.25, look: [.6, -.2] });
           if (u > tr - .3) K.character(CAST.rosa7, 1350, 1080, { time: t, expr: 'worried', turn: -.4, scale: 1.25, look: [-.8, -.6], pose: { sh: [.1, 1.0], el: [.2, -.8] } });
-          const kc = seg(u, tn, tn + .5); if (kc > 0) { C().save(); C().translate(300, 380 + (1 - kc) * -200); C().rotate(-.05); K.rect(-150, -170, 300, 340, '#f4ecd8', { lift: 10, key: 'cal' }); K.rect(-150, -170, 300, 70, '#a8241c', { lift: 0, shadow: 0, key: 'calh' });
+          const kc = seg(u, tn, tn + .5); if (kc > 0) { C().save(); C().translate(720, 330 + (1 - kc) * -200); C().rotate(-.05); K.rect(-150, -170, 300, 340, '#f4ecd8', { lift: 10, key: 'cal' }); K.rect(-150, -170, 300, 70, '#a8241c', { lift: 0, shadow: 0, key: 'calh' });
             S.text('NOVEMBER', 0, -135, { font: S.font(36), col: '#f4ecd8' }); S.text('1', 0, -10, { font: S.font(150) }); S.text('RENT DUE', 0, 120, { font: S.font(36, 'type'), col: '#a8241c' }); C().restore(); }
         } });
         S.label('ROSA, 7', 1850, 980, seg(u, tr + .2, tr + 1), { align: 'right' });
@@ -72,17 +72,17 @@
         const ts = rel('He sits in the back', 'Everybody on Mulberry Street knows');
         const cam = S.mv(u, D, { x: -500, y: 40, z: 1.0 }, { x: 0, y: -40, z: 1.25 });
         E.club(cam, t, { expr: 'neutral', look: [0, .4], pose: { sh: [.35, 1.1], el: [-1.3, -1.9] },
-          behind: () => { for (let i = 0; i < 3; i++) K.character(S.person(600 + i, { extra: { hat: 'fedora' } }), 300 + i * 160, 1000, { time: t, expr: 'neutral', turn: .6, scale: 1.0, look: [1, 0] }); } });
+          behind: () => { for (let i = 0; i < 3; i++) K.character(S.person(600 + i, { female: false, extra: { hat: 'fedora' } }), 300 + i * 160, 1000, { time: t, expr: 'neutral', turn: .6, scale: 1.0, look: [1, 0] }); } });
         S.label('CARMINE BASSO', 1850, 980, seg(u, ts, ts + 1), { align: 'right' });
         S.label('LACE CURTAINS  ·  COFFEE  ·  GREY SUIT', 70, 106, seg(u, ts + 1.5, ts + 3));
       } },
     { id: 'quiet', at: 'He speaks quietly', draw(u, D, t) {
         const tf = rel('When there\'s a fight', 'He speaks quietly');
-        const cam = u < tf ? S.mv(u, tf, { x: 40, y: -280, z: 2.3 }, { x: 40, y: -290, z: 2.5 }) : S.mv(u - tf, D - tf, { x: -150, y: 20, z: 1.2 }, { x: -100, y: 0, z: 1.3 });
+        const cam = u < tf ? S.mv(u, tf, { x: 40, y: -70, z: 2.1 }, { x: 40, y: -80, z: 2.35 }) : S.mv(u - tf, D - tf, { x: -150, y: 20, z: 1.2 }, { x: -100, y: 0, z: 1.3 });
         const fight = u > tf, calm = seg(u, tf + 2.6, tf + 3.2);
         E.club(cam, t, { expr: fight ? (calm > 0 ? 'smug' : 'cold') : 'neutral', look: fight ? [-.7, .2] : [-.3, .2], talk: !fight && Math.sin(t * 2) > 0 ? .15 * Math.abs(Math.sin(t * 9)) : 0,
           pose: fight ? { sh: [.35, lerp(1.0, 2.0, seg(u, tf + 2, tf + 2.6))], el: [-1.3, lerp(-1.6, -.4, seg(u, tf + 2, tf + 2.6))] } : undefined,
-          front: fight ? () => { const a = S.person(611, { extra: { hat: 'newsboy' } }), b = S.person(612, { extra: { hat: 'fedora' } });
+          front: fight ? () => { const a = S.person(611, { female: false, extra: { hat: 'newsboy' } }), b = S.person(612, { female: false, extra: { hat: 'fedora' } });
             K.character(a, 360, 1250, { time: t, expr: calm > 0 ? 'happy' : 'furious', turn: .7, scale: 1.3, talk: calm > 0 ? 0 : Math.abs(Math.sin(t * 10)), pose: calm > 0 ? { sh: [.1, 1.4], el: [.3, -.6] } : { sh: [.1, 2.2], el: [.3, .6] } });
             K.character(b, 620, 1250, { time: t, expr: calm > 0 ? 'happy' : 'angry', turn: -.6, scale: 1.3, talk: calm > 0 ? 0 : Math.abs(Math.sin(t * 9 + 1)), pose: calm > 0 ? { sh: [1.4, .1], el: [-.6, .3] } : { sh: [2.2, .1], el: [.6, .3] } }); } : null });
         if (fight) S.label('NOT THE POLICE. CARMINE.', 960, 980, seg(u, tf + 2.8, tf + 3.8), { align: 'center' });
@@ -94,10 +94,10 @@
         const smile = seg(u, 2.6, 3.2);
         E.club(cam, t, { expr: K.mixExpr(K.mixExpr('neutral', 'cold', seg(u, 0, 1)), 'sly', smile), talk: S.talk(t, '"The Ferrante boy,"') + S.talk(t, '"The one who never loses a paper."'), look: [-.6 + .2 * seg(u, td, td + 1), .15],
           pose: { sh: [lerp(.35, 1.0 + .25 * seg(u, td + .3, td + 1.5), seg(u, td - .1, td + .4)), .6], el: [lerp(-1.3, -.2, seg(u, td - .1, td + .5)), -.9] },
+          hold: [u > td - .1 ? () => { C().save(); C().globalAlpha = seg(u, td - .1, td + .3); E.bill(0, 40, .4 + .1 * Math.sin(u * 2), .5); C().restore(); } : null, null],
           front: () => { const e = u < td + .5 ? K.mixExpr('worried', 'scared', seg(u, 1.0, 1.6) * (1 - seg(u, 4, 5))) : K.mixExpr('worried', 'shocked', seg(u, td + .7, td + 1.3));
             K.character(CAST.nino12, 640, 1130, { time: t, expr: e, turn: .7, scale: 1.55, look: [u > td + .5 ? .3 : .8, u > td + .5 ? .5 : -.1], pose: { sh: [.08, .08], el: [.2, .2] } }); } });
-        if (u > td - .1) { const [hx, hy] = K.hands[0], a = seg(u, td - .1, td + .3); C().save(); C().globalAlpha = a; E.bill(hx - 10, hy + 30, -.2 + .1 * Math.sin(u), 1 + .2 * seg(u, td, D)); C().restore(); }
-        S.label('$1 = 2 DAYS OF YOUR FATHER\'S WORK', 960, 980, seg(u, tw, tw + 1.2), { align: 'center' });
+        S.label('$1 = 2 DAYS OF YOUR FATHER\'S WORK', 960, 110, seg(u, tw, tw + 1.2), { align: 'center' });
       } },
     // errand boy montage
     { id: 'errands', at: 'You become his errand boy', tr: 'wipe', draw(u, D, t) {
@@ -154,9 +154,10 @@
         if (u < tm + .5) {
           const cam = S.mv(u, tm + .5, { x: 0, y: 0, z: 1.1 }, { x: 60, y: 30, z: 1.3 });
           S.room(cam, t, { bed: false, front: () => {
-            K.character(CAST.mother, 500, 980, { time: t, expr: 'tired', turn: .4, scale: 1.15, look: u > tm ? [.8, .2] : [.6, -.3], pose: u > tm ? { sh: [.1, 1.3], el: [.2, -.6] } : undefined });
-            K.character(CAST.nino12, 820, 980, { time: t, expr: 'neutral', turn: -.4, scale: 1.25, look: [-.8, .2], pose: { sh: [lerp(.1, .9, seg(u, .3, 1.2)), .1], el: [lerp(.3, -.9, seg(u, .3, 1.2)), .3] } });
-            const k = seg(u, 1.0, 1.6); E.bill(lerp(720, 380, k), lerp(820, 780, k), -.2, 1); E.bill(lerp(730, 400, k), lerp(830, 790, k), .1, 1);
+            const k = seg(u, .3, 1.3), given = u > 1.5, bills = () => { E.bill(0, 30, .3, .32); E.bill(6, 36, -.1, .32); };
+            K.character(CAST.mother, 560, 980, { time: t, expr: given ? 'sad' : 'tired', turn: .4, scale: 1.15, look: u > tm ? [.8, .2] : [.6, -.3],
+              pose: u > tm ? { sh: [.1, 1.3], el: [.2, -.6] } : { sh: [.1, lerp(.1, .7, seg(u, .9, 1.4))], el: [.2, lerp(.2, -.8, seg(u, .9, 1.4))] }, hold: [null, given && u < tm ? bills : null] });
+            K.character(CAST.nino12, 820, 980, { time: t, expr: 'neutral', turn: -.4, scale: 1.25, look: [-.8, .2], pose: { sh: [lerp(.1, .9, k) * (given ? lerp(1, .1, seg(u, 1.5, 2.2)) : 1), .1], el: [lerp(.3, -.9, k), .3] }, hold: [given ? null : bills, null] });
           } });
         } else E.medal(S.mv(u - tm, D - tm, { z: 1.3, x: 200 }, { z: 1.45, x: 260 }), t, u, { pin: 1 });
       } },

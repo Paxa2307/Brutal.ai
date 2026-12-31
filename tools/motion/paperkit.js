@@ -63,9 +63,9 @@
     ctx.beginPath(); ctx.moveTo(0, -w / 2); ctx.lineTo(l, -w / 2 * (opt.taper ?? 1)); ctx.arc(l, 0, w / 2 * (opt.taper ?? 1), -Math.PI / 2, Math.PI / 2); ctx.lineTo(0, w / 2); ctx.arc(0, 0, w / 2, Math.PI / 2, Math.PI * 1.5); ctx.closePath();
     fillPaper(fill, opt); ctx.restore();
   };
-  K.line = (pts, col, w, opt = {}) => { ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.globalAlpha = opt.alpha ?? 1; ctx.beginPath();
+  K.line = (pts, col, w, opt = {}) => { ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.globalAlpha *= opt.alpha ?? 1; ctx.beginPath();
     pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); };
-  K.curveLine = (a, c, b, col, w, alpha = 1) => { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.globalAlpha = alpha; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(c[0], c[1], b[0], b[1]); ctx.stroke(); ctx.restore(); };
+  K.curveLine = (a, c, b, col, w, alpha = 1, blur = 0) => { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.globalAlpha *= alpha; if (blur) ctx.filter = `blur(${blur}px)`; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(c[0], c[1], b[0], b[1]); ctx.stroke(); ctx.restore(); };
 
   // ---------- colour helpers ----------
   K.shade = (hex, k) => { // k<0 darker, k>0 lighter

@@ -242,13 +242,25 @@
   };
 
   // ---------- interiors ----------
-  S.wallpaper = (cols = ['#7d4c3f', '#86564a'], w = 120) => { for (let k = 0; k < 30; k++) K.rect(-700 + k * w, -400, w / 2, 1900, cols[k % 2], { lift: 0, shadow: 0, key: 'wp' + k + cols[0] }); };
-  S.floor = (y, col = '#5a3e2e') => K.rect(-900, y, 3800, 900, col, { lift: 6, key: 'fl' + col + y });
+  const damask = () => pattern('damask', 60, 80, (g) => { g.fillStyle = '#c8bcb0'; g.beginPath(); g.moveTo(30, 18); g.lineTo(38, 40); g.lineTo(30, 62); g.lineTo(22, 40); g.fill();
+    g.fillStyle = '#d8ccc0'; for (const [x, y] of [[30, 10], [30, 70], [14, 40], [46, 40]]) { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } g.fillStyle = '#e4dcd2'; g.beginPath(); g.arc(0, 0, 5, 0, 7); g.arc(60, 0, 5, 0, 7); g.arc(0, 80, 5, 0, 7); g.arc(60, 80, 5, 0, 7); g.fill(); });
+  const planks = () => pattern('planks', 320, 40, (g) => { const r = K.rng(9); g.fillStyle = '#7a6a5a'; g.fillRect(0, 0, 320, 2); g.fillRect(110, 20, 2, 20); g.fillRect(260, 0, 2, 20);
+    g.strokeStyle = 'rgba(150,130,110,.5)'; g.lineWidth = 1; for (let k = 0; k < 6; k++) { const y = 5 + r() * 30; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(100, y + 3, 200, y - 3, 320, y); g.stroke(); } });
+  S.wallpaper = (cols = ['#7d4c3f', '#86564a'], w = 120, x0 = -700, span = 3600) => { for (let k = 0; k * w < span; k++) K.rect(x0 + k * w, -400, w / 2, 1900, cols[k % 2], { lift: 0, shadow: 0, key: 'wp' + k + cols[0] });
+    S.overlay(damask(), x0, -400, span, 1900, .4, 0);
+    ctx.save(); ctx.globalAlpha = .1; const r = K.rng(cols[0].length * 7 + w); ctx.fillStyle = '#3a2a1a'; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.ellipse(-300 + r() * 2600, r() * 900, 60 + r() * 120, 40 + r() * 90, 0, 0, 7); ctx.fill(); } ctx.restore(); };
+  S.floor = (y, col = '#5a3e2e') => { K.rect(-900, y, 3800, 900, col, { lift: 6, key: 'fl' + col + y }); S.overlay(planks(), -900, y, 3800, 900, .55, 2);
+    K.rect(-900, y - 26, 3800, 30, K.shade(col, -.25), { lift: 3, key: 'bb' + col + y }); };
   S.window = (x, y, w, h, o = {}) => {   // window with night/day outside, falling snow, optional curtains
     K.rect(x, y, w, h, o.out || '#2f3e5c', { lift: 3, key: 'win' + x + y });
     if (o.snowT != null) { const r = K.rng(x); ctx.fillStyle = '#f8f3e8'; for (let i = 0; i < 30; i++) { const yy = (r() * h + o.snowT * 60) % h; ctx.beginPath(); ctx.arc(x + 10 + r() * (w - 20), y + yy, 3, 0, 7); ctx.fill(); } }
     if (o.cross !== false) { K.rect(x + w / 2 - 6, y, 12, h, o.frame || '#5a3e2e', { lift: 2, key: 'wx' + x }); K.rect(x, y + h / 2 - 6, w, 12, o.frame || '#5a3e2e', { lift: 2, key: 'wy' + x }); }
-    K.rect(x - 14, y + h - 4, w + 28, 22, o.frame || '#5a3e2e', { lift: 4, key: 'sill' + x });
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.moveTo(x + 20, y + h * .45); ctx.lineTo(x + w * .3, y + 14); ctx.lineTo(x + w * .3 + 30, y + 14); ctx.lineTo(x + 50, y + h * .45); ctx.fill();
+    const fr = o.frame || '#5a3e2e'; K.rect(x - 16, y - 16, w + 32, 18, fr, { lift: 3, key: 'wtop' + x }); K.rect(x - 16, y - 16, 18, h + 16, fr, { lift: 3, key: 'wl' + x }); K.rect(x + w - 2, y - 16, 18, h + 16, fr, { lift: 3, key: 'wr' + x });
+    K.rect(x - 14, y + h - 4, w + 28, 22, fr, { lift: 4, key: 'sill' + x });
+    if (o.curtain !== false) { ctx.save(); ctx.globalAlpha = .85; K.poly([[x - 30, y - 30], [x + w * .28, y - 30], [x + w * .12, y + h * .5], [x + w * .2, y + h + 10], [x - 30, y + h + 10]], '#efe6d2', { lift: 4, key: 'cu1' + x });
+      K.poly([[x + w + 30, y - 30], [x + w * .72, y - 30], [x + w * .88, y + h * .5], [x + w * .8, y + h + 10], [x + w + 30, y + h + 10]], '#efe6d2', { lift: 4, key: 'cu2' + x }); ctx.restore();
+      K.rect(x - 50, y - 44, w + 100, 14, '#3a2a20', { lift: 4, key: 'rod' + x }); }
   };
   // bakery interior: oven, counter, flour tin, Petrosino photo above the counter, street door
   S.bakeryIn = (cam, t, o = {}) => {
@@ -264,6 +276,11 @@
       // shelves with loaves
       K.rect(80, 300, 900, 22, '#5a3e2e', { lift: 4, key: 'sh1' }); K.rect(80, 470, 900, 22, '#5a3e2e', { lift: 4, key: 'sh2' });
       for (let k = 0; k < 9; k++) { K.ellipse(140 + k * 95, 272, 40, 26, k % 3 ? '#c98a4b' : '#b5763c', { lift: 3 }); K.ellipse(140 + k * 95, 442, 42, 24, k % 2 ? '#d49a58' : '#b5763c', { lift: 3 }); }
+      // flour sacks by the oven, a bread peel, a wall calendar, a hanging lamp
+      ctx.save(); ctx.translate(1120, 430); ctx.rotate(.18); K.rect(-10, -260, 20, 300, '#9a7a4a', { lift: 4, key: 'peel' }); K.blob([[-60, 40], [60, 40], [70, 140], [-70, 140]], '#a8864e', { lift: 4 }); ctx.restore(); K.ellipse(1166, 176, 7, 7, '#2a2220', { lift: 2 });
+      K.rect(900, 140, 140, 180, '#f2ead6', { lift: 4, key: 'cal1' }); K.rect(900, 140, 140, 40, '#a8241c', { lift: 1, key: 'cal2', shadow: 0 }); S.text(o.year || '1915', 970, 160, { font: S.font(22), col: '#f2ead6' });
+      ctx.fillStyle = '#6a5a4a'; for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) ctx.fillRect(912 + i * 25, 196 + j * 28, 14, 12);
+      ctx.strokeStyle = '#2a2220'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(700, -400); ctx.lineTo(700, 40); ctx.stroke(); K.poly([[640, 40], [760, 40], [730, 0], [670, 0]], '#3a4a3a', { lift: 4, key: 'plamp' }); K.ellipse(700, 46, 22, 12, '#f6d98c', { lift: 1 });
       // Petrosino: a newspaper photo pinned above the counter
       if (o.photo !== false) S.petrosino(560, 120, .9, o.yellow || 0);
     });
@@ -271,7 +288,13 @@
       if (o.behind) o.behind();
       // counter
       K.rect(-200, 640, 1300, 80, '#6a4a34', { lift: 8, key: 'ctop' }); K.rect(-180, 700, 1260, 500, '#7a573e', { lift: 6, key: 'cfront' });
-      for (let k = 0; k < 5; k++) K.rect(-150 + k * 250, 740, 200, 300, '#6a4a34', { lift: 2, key: 'cp' + k });
+      for (let k = 0; k < 5; k++) { K.rect(-150 + k * 250, 740, 200, 300, '#6a4a34', { lift: 2, key: 'cp' + k }); ctx.strokeStyle = 'rgba(255,230,190,.15)'; ctx.lineWidth = 3; ctx.strokeRect(-130 + k * 250, 760, 160, 260); }
+      ctx.fillStyle = 'rgba(255,230,190,.18)'; ctx.fillRect(-200, 640, 1300, 6);
+      // brass cash register and a bread basket on the counter
+      K.rect(10, 520, 170, 120, '#b8862a', { lift: 6, key: 'reg1' }); K.poly([[20, 520], [170, 520], [150, 470], [40, 470]], '#c9a24a', { lift: 4, key: 'reg2' }); K.rect(60, 480, 70, 30, '#f2ead6', { lift: 1, key: 'reg3' }); S.text('0.05', 95, 496, { font: S.font(16, 'type') });
+      ctx.fillStyle = '#7a5a1a'; for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { ctx.beginPath(); ctx.arc(45 + i * 34, 560 + j * 34, 9, 0, 7); ctx.fill(); }
+      K.blob([[680, 640], [840, 640], [820, 590], [700, 590]], '#9a7a4a', { lift: 4 }); ctx.strokeStyle = '#6a4a2a'; ctx.lineWidth = 2; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(700, 600 + k * 11); ctx.lineTo(825, 600 + k * 11); ctx.stroke(); }
+      K.ellipse(740, 585, 36, 18, '#c98a4b', { lift: 3 }); K.ellipse(785, 580, 30, 16, '#b5763c', { lift: 3 });
       if (o.tin !== false) { K.rect(880, 560, 120, 100, '#b8b8b0', { lift: 5, key: 'tin' }); K.rect(870, 548, 140, 24, '#9a9a92', { lift: 4, key: 'tinl' }); S.text('FARINA', 940, 615, { font: S.font(22, 'type'), col: '#3a3a3a' }); }
       if (o.front) o.front();
     });
@@ -297,11 +320,16 @@
       // stove with pot
       K.rect(200, 520, 300, 380, '#2a2a2e', { lift: 8, key: 'stove' }); K.rect(180, 500, 340, 40, '#3a3a40', { lift: 4, key: 'stovet' }); K.rect(300, 120, 60, 400, '#2a2a2e', { lift: 4, key: 'pipe' });
       K.blob([[260, 500], [420, 500], [410, 420], [270, 420]], '#5a5a62', { lift: 4 });
-      if (o.steam !== false) for (let k = 0; k < 3; k++) { const ph = (t * .5 + k / 3) % 1; ctx.save(); ctx.globalAlpha = .25 * (1 - ph); K.curveLine([330 + k * 20, 410 - ph * 150], [350 + Math.sin(t * 2 + k) * 30, 360 - ph * 150], [335 + k * 12, 310 - ph * 150], '#ffffff', 16); ctx.restore(); }
+      if (o.steam !== false) for (let k = 0; k < 3; k++) { const ph = (t * .5 + k / 3) % 1; ctx.save(); ctx.globalAlpha = .25 * (1 - ph); K.curveLine([330 + k * 20, 410 - ph * 150], [350 + Math.sin(t * 2 + k) * 30, 360 - ph * 150], [335 + k * 12, 310 - ph * 150], '#ffffff', 16, 1, 5); ctx.restore(); }
+      // shelf with dishes, a wedding photo, a calendar
+      K.rect(560, 380, 360, 16, '#5a3e2e', { lift: 4, key: 'rsh' }); for (let k = 0; k < 4; k++) K.ellipse(600 + k * 60, 350, 26, 30, ['#e8e0cc', '#c9d3d9', '#e8e0cc', '#a8b8c0'][k], { lift: 3 });
+      K.rect(840, 330, 50, 50, '#8a6a4a', { lift: 3, key: 'jar' }); K.rect(960, 200, 150, 190, '#c9a25a', { lift: 5, key: 'wph' }); K.rect(975, 215, 120, 160, '#d9c9a6', { lift: 1, key: 'wph2' });
+      ctx.fillStyle = '#6a5a4a'; ctx.beginPath(); ctx.arc(1012, 270, 16, 0, 7); ctx.arc(1058, 266, 17, 0, 7); ctx.fill(); ctx.fillRect(992, 288, 40, 80); ctx.fillStyle = '#f2ead6'; ctx.beginPath(); ctx.moveTo(1040, 286); ctx.lineTo(1078, 286); ctx.lineTo(1088, 370); ctx.lineTo(1030, 370); ctx.fill();
       // crucifix + saint card
       K.rect(760, 180, 14, 80, '#4a3020', { lift: 3, key: 'cr1' }); K.rect(740, 200, 54, 14, '#4a3020', { lift: 3, key: 'cr2' });
     });
-    S.layer(cam, 1, () => { S.floor(900, '#6a4e3a'); if (o.bed !== false) { K.rect(900, 720, 520, 120, '#d9cdb2', { lift: 6, key: 'bed' }); K.rect(900, 680, 520, 60, '#b8a888', { lift: 4, key: 'bedq' }); K.rect(890, 840, 30, 70, '#4a3020', { lift: 3, key: 'bl1' }); K.rect(1400, 840, 30, 70, '#4a3020', { lift: 3, key: 'bl2' }); }
+    S.layer(cam, 1, () => { S.floor(900, '#6a4e3a'); K.ellipse(760, 960, 380, 50, '#8a4a3a', { lift: 2 }); ctx.strokeStyle = 'rgba(240,220,180,.35)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(760, 960, 330, 38, 0, 0, 7); ctx.ellipse(760, 960, 270, 28, 0, 0, 7); ctx.stroke();
+      if (o.bed !== false) { K.rect(900, 720, 520, 120, '#d9cdb2', { lift: 6, key: 'bed' }); K.rect(900, 680, 520, 60, '#b8a888', { lift: 4, key: 'bedq' }); K.rect(890, 840, 30, 70, '#4a3020', { lift: 3, key: 'bl1' }); K.rect(1400, 840, 30, 70, '#4a3020', { lift: 3, key: 'bl2' }); }
       if (o.table !== false) { K.rect(-100, 760, 700, 40, '#7a573e', { lift: 6, key: 'tt' }); K.rect(-60, 800, 30, 140, '#6a4a34', { lift: 3, key: 'tl1' }); K.rect(540, 800, 30, 140, '#6a4a34', { lift: 3, key: 'tl2' }); }
       if (o.front) o.front(); });
     S.glow(o.lampX ?? 600, o.lampY ?? 300, 900, 'rgba(255,200,120,A)', .65);
