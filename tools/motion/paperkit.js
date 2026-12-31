@@ -30,13 +30,15 @@
   // path(ctx) builds the outline; opt: {shadow:0..1, lift (px), texture:bool, edge:col, alpha}
   const wobbleCache = new Map();
   function wobble(pts, key, amp) {
-    if (wobbleCache.has(key)) return wobbleCache.get(key);
+    // the cache key carries a geometry fingerprint, so two different shapes that share a key never swap outlines
+    const m = pts[pts.length >> 1], ck = key + '|' + pts.length + '|' + Math.round(pts[0][0]) + ',' + Math.round(pts[0][1]) + '|' + Math.round(m[0]) + ',' + Math.round(m[1]) + '|' + amp;
+    if (wobbleCache.has(ck)) return wobbleCache.get(ck);
     if (wobbleCache.size > 5000) wobbleCache.clear();   // keys are meant for static shapes; animate with transforms
     const r = K.rng(hash(key)); const o = [];
     for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length];
       const n = Math.max(1, Math.floor(Math.hypot(b[0] - a[0], b[1] - a[1]) / 26));
       for (let k = 0; k < n; k++) o.push([K.lerp(a[0], b[0], k / n) + (r() - .5) * amp, K.lerp(a[1], b[1], k / n) + (r() - .5) * amp]); }
-    wobbleCache.set(key, o); return o;
+    wobbleCache.set(ck, o); return o;
   }
   function fillPaper(fill, opt) {
     const lift = opt.lift ?? 5, sh = opt.shadow ?? .32;

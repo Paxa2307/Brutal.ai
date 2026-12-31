@@ -374,7 +374,7 @@
     });
     S.layer(cam, 1, () => {
       if (o.behind) o.behind();
-      K.character(CAST[o.boss || 'carmine'], o.bx ?? 1000, 1020, { time: t, expr: o.expr || 'cold', turn: o.turn ?? -.3, scale: 1.35, talk: o.talk || 0, look: o.look || [-.6, .15], pose: o.pose || { sh: [.35, .6], el: [-1.3, -.9] }, hold: o.hold });
+      if (o.boss !== false) K.character(CAST[o.boss || 'carmine'], o.bx ?? 1000, 1020, { time: t, expr: o.expr || 'cold', turn: o.turn ?? -.3, scale: 1.35, talk: o.talk || 0, look: o.look || [-.6, .15], pose: o.pose || { sh: [.35, .6], el: [-1.3, -.9] }, hold: o.hold });
       K.blob([[480, 760], [1560, 760], [1640, 1200], [400, 1200]], '#efe7d6', { lift: 10 });
       for (let k = 1; k < 7; k++) K.line([[520 + k * 140, 830], [470 + k * 150, 1200]], '#d9cdb2', 3, { alpha: .6 });
       K.ellipse(1250, 770, 70, 16, '#e6dccb', { lift: 3 }); K.blob([[1210, 700], [1290, 700], [1280, 770], [1220, 770]], '#f8f4ea', { lift: 4 }); K.curveLine([1290, 715], [1325, 730], [1285, 755], '#f8f4ea', 8);
@@ -626,4 +626,65 @@
       for (const gx of [420, 1180, 1660]) { K.poly([[gx - 18, 700], [gx + 18, 700], [gx + 8, 740], [gx - 8, 740]], 'rgba(220,230,240,.5)', { lift: 2, key: 'fgl' }); K.poly([[gx - 14, 712], [gx + 14, 712], [gx + 7, 738], [gx - 7, 738]], '#7a1a24', { lift: 0, shadow: 0, key: 'fwine' }); K.rect(gx - 3, 740, 6, 30, 'rgba(220,230,240,.6)', { lift: 1, key: 'fst' }); }
       if (o.front) o.front(); });
     S.glow(960, 600, 1100, 'rgba(255,170,90,A)', .6 * (1 - dawn * .5)); S.grade({ vig: 'rgba(0,0,0,.55)' }); };
+})();
+
+// ================= chapter VI sets =================
+(function () {
+  const W = 1920, H = 1080, { seg, ease, lerp } = K, C = () => K.ctx();
+  // paper chess king / pawn
+  E.piece = (x, y, sc, col, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.scale(sc, sc); const k = o.kind || 'king';
+    K.ellipse(0, 0, 70, 20, K.shade(col, -.25), { lift: 6 }); K.poly([[-60, 0], [60, 0], [44, -40], [-44, -40]], col, { lift: 6, key: 'pcb' + col });
+    if (k === 'king') { K.poly([[-34, -40], [34, -40], [22, -190], [-22, -190]], col, { lift: 6, key: 'pck' + col }); K.ellipse(0, -200, 46, 22, col, { lift: 5 }); K.rect(-8, -270, 16, 64, col, { lift: 4, key: 'pcc1' + col }); K.rect(-26, -252, 52, 16, col, { lift: 4, key: 'pcc2' + col }); }
+    else { K.poly([[-26, -40], [26, -40], [16, -100], [-16, -100]], col, { lift: 6, key: 'pcp' + col }); K.ellipse(0, -120, 32, 32, col, { lift: 5 }); }
+    if (o.face) { c.save(); c.translate(0, k === 'king' ? -130 : -120); c.scale(o.fs || .55, o.fs || .55); K.head(o.face, K.EXPR[o.expr || 'cold'], { time: o.t || 0, turn: o.turn || 0 }); c.restore(); }
+    if (o.label) { S.text(o.label, 0, 56, { font: S.font(28, 'type'), col: '#3a2a1a' }); }
+    c.restore(); };
+  // New York map as a chessboard
+  E.chess = (cam, t, o = {}) => { S.fill('#1e1814'); S.layer(cam, 1, () => { K.rect(160, 80, 1600, 920, '#d8c9a4', { lift: 12, key: 'chb' }); const c = C();
+    for (let i = 0; i < 16; i++) for (let j = 0; j < 9; j++) if ((i + j) % 2) { c.fillStyle = 'rgba(60,40,20,.16)'; c.fillRect(160 + i * 100, 80 + j * 102, 100, 102); }
+    c.save(); c.globalAlpha = .55; K.poly([[820, 120], [960, 110], [1010, 300], [1000, 560], [940, 900], [880, 960], [840, 700], [800, 400]], '#c2ae84', { lift: 3, key: 'chm' }); K.poly([[1060, 500], [1700, 420], [1720, 980], [1100, 980], [1020, 760]], '#c2ae84', { lift: 3, key: 'chbk' }); c.restore();
+    S.text('MANHATTAN', 905, 520, { font: S.font(26, 'type'), col: '#6a5a3a', rot: -1.45 }); S.text('BROOKLYN', 1400, 760, { font: S.font(28, 'type'), col: '#6a5a3a' }); S.text('THE BRONX', 1250, 170, { font: S.font(24, 'type'), col: '#6a5a3a' });
+    if (o.pieces) o.pieces(); }); S.grade(); };
+  // three death panels with shutters coming down
+  E.triptych = (cam, t, u, o = {}) => { S.fill('#16100e'); const at = o.at || [0, 1, 2]; S.layer(cam, 1, () => {
+    const names = ['BARBERSHOP', 'GARAGE', 'KITCHEN'];
+    names.forEach((nm, i) => { const x = 100 + i * 590, k = seg(u, at[i] - .9, at[i] - .3); if (k <= 0) return; const c = C(); c.save(); c.globalAlpha = Math.min(1, k * 2); c.translate(x, 140);
+      K.rect(0, 0, 540, 700, '#2a2220', { lift: 10, key: 'tp' + i }); c.save(); c.beginPath(); c.rect(10, 10, 520, 680); c.clip();
+      if (i === 0) { K.rect(10, 10, 520, 680, '#cfd8d0', { lift: 0, shadow: 0, key: 'tbw' }); for (let k2 = 0; k2 < 8; k2++) K.rect(10, 420 + k2 * 40, 520, 20, k2 % 2 ? '#e8e8e0' : '#2a2a2a', { lift: 0, shadow: 0, key: 'tbf' + k2 }); K.rect(120, 60, 300, 200, '#9ab0b8', { lift: 3, key: 'tbm' }); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(140, 70, 30, 180);
+        K.rect(200, 380, 140, 160, '#8a1a1a', { lift: 5, key: 'tbc' }); K.rect(190, 330, 160, 60, '#8a1a1a', { lift: 5, key: 'tbc2' }); K.rect(260, 540, 20, 120, '#b8b8b0', { lift: 3, key: 'tbp' }); K.blob([[190, 300], [350, 300], [370, 460], [170, 460]], '#f4f0e8', { lift: 4 });
+        for (let k2 = 0; k2 < 5; k2++) { K.rect(440, 40 + k2 * 30, 60, 22, ['#b8322a', '#f4f0e8', '#2f4a7a'][k2 % 3], { lift: 1, key: 'tbpole' + k2 }); } }
+      if (i === 1) { K.rect(10, 10, 520, 680, '#5a5248', { lift: 0, shadow: 0, key: 'tgw' }); S.brick(10, 10, 520, 680, .4); K.rect(10, 520, 520, 170, '#3a3632', { lift: 0, shadow: 0, key: 'tgf' }); c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(300, 600, 140, 26, 0, 0, 7); c.fill();
+        K.poly([[60, 520], [100, 420], [200, 380], [380, 380], [460, 440], [500, 520]], '#1e2a24', { lift: 5, key: 'tgc' }); K.ellipse(140, 530, 46, 46, '#111', { lift: 4 }); K.ellipse(420, 530, 46, 46, '#111', { lift: 4 }); K.rect(220, 400, 120, 50, '#6a7a7a', { lift: 1, key: 'tgcw' }); K.line([[80, 150], [80, 300]], '#8a8a80', 4); K.ellipse(80, 140, 40, 14, '#f2c97a', { lift: 2 }); }
+      if (i === 2) { K.rect(10, 10, 520, 680, '#c9b88a', { lift: 0, shadow: 0, key: 'tkw' }); for (let k2 = 0; k2 < 13; k2++) K.rect(10 + k2 * 40, 10, 20, 680, '#bba97a', { lift: 0, shadow: 0, key: 'tks' + k2 }); K.rect(10, 560, 520, 130, '#6a4a30', { lift: 0, shadow: 0, key: 'tkf' });
+        K.rect(80, 420, 380, 30, '#efe8d6', { lift: 5, key: 'tkt' }); K.rect(100, 450, 20, 140, '#5a3a22', { lift: 3, key: 'tkl1' }); K.rect(420, 450, 20, 140, '#5a3a22', { lift: 3, key: 'tkl2' }); K.ellipse(200, 412, 50, 12, '#f4eee0', { lift: 3 }); K.ellipse(330, 412, 50, 12, '#f4eee0', { lift: 3 }); K.rect(260, 360, 20, 50, '#3a1a20', { lift: 3, key: 'tkb' });
+        K.rect(340, 80, 140, 180, '#2f3e5c', { lift: 3, key: 'tkwin' }); K.ellipse(200, 120, 30, 30, '#f2c97a', { lift: 2 }); K.line([[200, 10], [200, 90]], '#3a3028', 3); }
+      // shutter
+      const sh = seg(u, at[i] + .9, at[i] + 1.4); if (sh > 0) { const hh = 690 * ease(sh); K.rect(10, 10, 520, hh, '#141010', { lift: 4, key: 'tsh' + i }); c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 3; for (let y = 30; y < hh; y += 30) { c.beginPath(); c.moveTo(14, y); c.lineTo(526, y); c.stroke(); } }
+      c.restore(); S.text(nm, 270, 760, { font: S.font(36, 'type'), col: '#efe3c8' }); c.restore(); }); }); };
+  // washroom: tiles, sink, faucet, hands under running water
+  E.washroom = (cam, t, o = {}) => { S.fill('#1a1a1a'); S.layer(cam, 1, () => { K.rect(-200, -200, 2400, 1500, '#d8dcd4', { lift: 0, shadow: 0, key: 'wrw' }); const c = C(); c.strokeStyle = 'rgba(90,100,100,.35)'; c.lineWidth = 3;
+      for (let x = -200; x < 2200; x += 90) { c.beginPath(); c.moveTo(x, -200); c.lineTo(x, 1300); c.stroke(); } for (let y = -200; y < 1300; y += 90) { c.beginPath(); c.moveTo(-200, y); c.lineTo(2200, y); c.stroke(); }
+      K.rect(620, -160, 680, 420, '#8a9aa0', { lift: 8, key: 'wrm' }); K.rect(640, -140, 640, 380, '#aebcc2', { lift: 1, key: 'wrm2' }); c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect(680, -130, 40, 360); c.fillRect(740, -130, 14, 360);
+      if (o.mirror) o.mirror();
+      K.blob([[480, 600], [1440, 600], [1380, 760], [540, 760]], '#f4f2ec', { lift: 10 }); K.ellipse(960, 640, 380, 50, '#cfd4d0', { lift: 1 });
+      K.rect(930, 400, 60, 140, '#b8bcc0', { lift: 6, key: 'wrf' }); K.rect(930, 400, 160, 40, '#b8bcc0', { lift: 6, key: 'wrf2' }); K.ellipse(880, 430, 40, 20, '#d0d4d8', { lift: 4 }); K.ellipse(1080, 430, 40, 20, '#d0d4d8', { lift: 4 });
+      c.save(); c.globalAlpha = .55; c.fillStyle = '#d8eef8'; c.fillRect(1060, 440, 22 + Math.sin(t * 30) * 2, 220); c.restore();
+      if (o.hands !== false) { const rub = Math.sin(t * (o.slow ? 2.2 : 5)); K.bigHand(1000 + rub * 30, 640, 1.15, -1.9 + rub * .1, { skin: o.skin || '#dcb08c', pose: 'flat', sleeve: '#2f3440', cuff: '#efe8da' }); K.bigHand(1140 - rub * 30, 640, 1.15, 1.9 - rub * .1, { skin: o.skin || '#dcb08c', pose: 'flat', sleeve: '#2f3440', cuff: '#efe8da', flip: true });
+        c.save(); c.globalAlpha = .35; c.fillStyle = '#e8f6ff'; for (let i = 0; i < 14; i++) { const ph = (t * 1.3 + i / 14) % 1; c.beginPath(); c.arc(1000 + Math.sin(i * 7) * 120, 600 + ph * 160, 6 + (i % 3) * 3, 0, 7); c.fill(); } c.restore(); }
+      if (o.front) o.front(); }); };
+  // Coney Island restaurant: window with the Wonder Wheel, checked tablecloth, cards
+  E.coney = (cam, t, o = {}) => { S.fill('#2a1e18'); S.layer(cam, .7, () => { S.wallpaper(['#5a4a3a', '#544434'], 80, -900, 4200);
+      K.rect(1150, 100, 600, 460, '#4a3424', { lift: 6, key: 'cyw' }); const c = C(); const g = c.createLinearGradient(0, 120, 0, 540); g.addColorStop(0, '#9ab6cc'); g.addColorStop(1, '#e8dcc0'); c.fillStyle = g; c.fillRect(1170, 120, 560, 420);
+      c.save(); c.beginPath(); c.rect(1170, 120, 560, 420); c.clip(); c.fillStyle = '#5a7a9a'; c.fillRect(1170, 440, 560, 100); c.strokeStyle = '#6a5a5a'; c.lineWidth = 5; const wx = 1480, wy = 330, R = 150; c.beginPath(); c.arc(wx, wy, R, 0, 7); c.stroke(); c.lineWidth = 2;
+      for (let i = 0; i < 16; i++) { const a = i / 16 * 6.28 + t * .15; c.beginPath(); c.moveTo(wx, wy); c.lineTo(wx + Math.cos(a) * R, wy + Math.sin(a) * R); c.stroke(); K.rect(wx + Math.cos(a) * R - 10, wy + Math.sin(a) * R, 20, 18, ['#b8322a', '#2f6a8a', '#e8c860'][i % 3], { lift: 1, key: 'cyg' + (i % 3) }); }
+      c.lineWidth = 6; c.beginPath(); c.moveTo(wx - 80, 540); c.lineTo(wx, wy); c.lineTo(wx + 80, 540); c.stroke(); c.restore();
+      K.rect(1150, 320, 600, 16, '#4a3424', { lift: 2, key: 'cywm' }); K.rect(1442, 100, 16, 460, '#4a3424', { lift: 2, key: 'cywm2' });
+      K.rect(300, 160, 120, 300, '#3a2a20', { lift: 4, key: 'cydoor' }); K.rect(310, 170, 100, 280, '#4a3428', { lift: 1, key: 'cydoor2' }); S.text('WC', 360, 220, { font: S.font(28, 'type'), col: '#efe3c8' }); });
+    S.layer(cam, 1, () => { if (o.behind) o.behind();
+      K.blob([[480, 760], [1560, 760], [1640, 1200], [400, 1200]], '#efe7d6', { lift: 10 }); const c = C(); c.save(); c.beginPath(); c.moveTo(480, 760); c.lineTo(1560, 760); c.lineTo(1640, 1200); c.lineTo(400, 1200); c.clip(); c.fillStyle = 'rgba(168,36,28,.55)';
+      for (let i = 0; i < 24; i++) for (let j = 0; j < 10; j++) if ((i + j) % 2) c.fillRect(380 + i * 55, 760 + j * 48, 55, 48); c.restore();
+      const r = K.rng(4); for (let i = 0; i < 8; i++) { c.save(); c.translate(700 + i * 90 + r() * 40, 800 + r() * 40); c.rotate(r() - .5); K.rect(-24, -34, 48, 68, '#f8f4ea', { lift: 3, key: 'cyc' }); c.fillStyle = i % 2 ? '#a8241c' : '#1a1a1a'; c.font = S.font(20); c.fillText(['A', 'K', '7', 'Q', '3', 'J', '9', '5'][i], -14, -8); c.restore(); }
+      if (o.table) o.table(); });
+    if (o.front) S.layer(cam, 1.2, o.front);
+    C().save(); C().globalCompositeOperation = 'soft-light'; const g = C().createRadialGradient(960, 500, 50, 960, 500, 900); g.addColorStop(0, 'rgba(255,220,160,.7)'); g.addColorStop(1, 'rgba(30,10,0,.6)'); C().fillStyle = g; C().fillRect(0, 0, W, H); C().restore(); };
 })();
