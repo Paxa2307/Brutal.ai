@@ -41,8 +41,8 @@
         const tw = rel('whiskey was never the business', '[pause] Not you'), te = rel('The business is the envelope', '[pause] Not you');
         const cam = u < te ? S.mv(u, te, { x: 40, y: -60, z: 1.35 }, { x: 40, y: -40, z: 1.25 }) : S.mv(u - te, D - te, { x: 100, y: 120, z: 1.3 }, { x: 100, y: 150, z: 1.6 });
         E.club(cam, t, { boss: 'nino27', bx: 1000, expr: 'smug', look: [-.3, .1], table: () => {
-          const bt = seg(u, te - .2, te + .6); if (bt < 1) { C().save(); C().globalAlpha = 1 - bt; C().translate(760, 800); K.rect(-30, -150, 60, 150, '#6a4a1a', { lift: 6, key: 'wbot' }); K.rect(-14, -210, 28, 64, '#5a3a14', { lift: 4, key: 'wneck' }); K.rect(-26, -110, 52, 60, '#efe3c8', { lift: 1, key: 'wlab' }); C().restore(); }
-          if (u > tw && u < te) S.stamp('NOT THE BUSINESS', 760, 700, seg(u, tw + .2, tw + .6), { size: 38 });
+          const bt = seg(u, te - .2, te + .6); if (bt < 1) E.ghost(1 - bt, () => { C().save(); C().translate(760, 800); K.rect(-30, -150, 60, 150, '#6a4a1a', { lift: 6, key: 'wbot' }); K.rect(-14, -210, 28, 64, '#5a3a14', { lift: 4, key: 'wneck' }); K.rect(-26, -110, 52, 60, '#efe3c8', { lift: 1, key: 'wlab' }); C().restore(); });
+          if (u > tw && u < te) S.stamp('NOT THE BUSINESS', 640, 500, seg(u, tw + .2, tw + .6), { size: 38 });
           const ek = seg(u, te, te + .8); if (ek > 0) E.envelope(lerp(400, 820, ease(ek)), 860, lerp(-.4, -.05, ek), .8); } });
         S.label('NOT YOU', 70, 106, seg(u, .2, .8)); if (u > te) S.label('THE ENVELOPE', 70, 190, seg(u, te, te + .8));
       } },
