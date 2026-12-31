@@ -260,12 +260,19 @@
     coat: (ch, w, h) => { const c = ch.coat || '#4a5a6a';
       K.blob([[-w * .62, -h], [0, -h * 1.04], [w * .62, -h], [w * .78, -h * .55], [w * 1.0, -h * .02], [0, h * .04], [-w * 1.0, -h * .02], [-w * .78, -h * .55]], c, { lift: 6 });
       K.line([[w * .05, -h], [w * .1, 0]], K.shade(c, -.3), 3, { alpha: .6 });
-      for (let k = 0; k < 3; k++) K.ellipse(w * .2, -h * .82 + k * h * .28, 5, 5, '#d8c38a', { lift: 1, texture: false }); },
+      for (let k = 0; k < 3; k++) K.ellipse(w * .2, -h * .82 + k * h * .28, 5, 5, '#d8c38a', { lift: 1, texture: false });
+      const d = K.shade(c, -.22); K.poly([[-w * .42, -h * 1.0], [-w * .02, -h * .99], [-w * .1, -h * .62]], d, { lift: 2 }); K.poly([[w * .42, -h * 1.0], [w * .06, -h * .99], [w * .16, -h * .62]], d, { lift: 2 });
+      K.rect(-w * .7, -h * .38, w * .36, h * .07, d, { lift: 1 }); K.rect(w * .36, -h * .38, w * .36, h * .07, d, { lift: 1 });
+      K.line([[-w * .9, -h * .08], [w * .9, -h * .08]], K.shade(c, -.3), 2, { alpha: .45 });
+      K.curveLine([-w * .45, -h * .3], [-w * .5, -h * .15], [-w * .38, -h * .02], K.shade(c, -.3), 2.5, .4); K.curveLine([w * .55, -h * .55], [w * .6, -h * .3], [w * .52, -h * .1], K.shade(c, -.3), 2.5, .4); },
     suit: (ch, w, h) => { const c = ch.coat || '#2f3440', sh = ch.shirt || '#efe8da';
       K.blob([[-w * .66, -h], [w * .66, -h], [w * .76, -h * .3], [w * .7, 0], [-w * .7, 0], [-w * .76, -h * .3]], c, { lift: 6 });
       K.poly([[-w * .2, -h], [w * .2, -h], [0, -h * .45]], sh, { lift: 2 });
       K.poly([[-w * .06, -h * .95], [w * .06, -h * .95], [w * .08, -h * .5], [0, -h * .4], [-w * .08, -h * .5]], ch.tie || '#8c1c1c', { lift: 2 });
       K.poly([[-w * .22, -h], [-w * .02, -h * .42], [-w * .35, -h * .62]], K.shade(c, -.15), { lift: 3 }); K.poly([[w * .22, -h], [w * .02, -h * .42], [w * .35, -h * .62]], K.shade(c, -.15), { lift: 3 });
+      K.rect(-w * .66, -h * .3, w * .3, h * .06, K.shade(c, -.2), { lift: 1 }); K.rect(w * .36, -h * .3, w * .3, h * .06, K.shade(c, -.2), { lift: 1 });
+      K.ellipse(0, -h * .34, 4.5, 4.5, K.shade(c, -.45), { lift: 1, texture: false }); K.ellipse(0, -h * .18, 4.5, 4.5, K.shade(c, -.45), { lift: 1, texture: false });
+      K.line([[-w * .7, -h * .02], [w * .7, -h * .02]], K.shade(c, -.3), 2, { alpha: .4 });
       if (ch.pocket) K.poly([[w * .32, -h * .78], [w * .52, -h * .8], [w * .5, -h * .7], [w * .34, -h * .7]], '#f2eee2', { lift: 1 }); },
     apron: (ch, w, h) => { const c = ch.coat || '#e8e0cf';
       K.blob([[-w * .62, -h], [w * .62, -h], [w * .72, 0], [-w * .72, 0]], ch.shirt || '#dcd2bd', { lift: 6 });
@@ -275,10 +282,15 @@
       K.blob([[-w * .66, -h], [w * .66, -h], [w * .78, -h * .3], [w * .82, h * .05], [-w * .82, h * .05], [-w * .78, -h * .3]], c, { lift: 6 });
       K.rect(-w * .8, -h * .36, w * 1.6, h * .07, '#121a2e', { lift: 1 });
       for (let k = 0; k < 4; k++) { K.ellipse(-w * .12, -h * .88 + k * h * .22, 4.5, 4.5, '#d9b45a', { lift: 1, texture: false }); K.ellipse(w * .12, -h * .88 + k * h * .22, 4.5, 4.5, '#d9b45a', { lift: 1, texture: false }); }
-      K.poly([[-w * .42, -h * .82], [-w * .22, -h * .82], [-w * .25, -h * .7], [-w * .4, -h * .7]], '#d9b45a', { lift: 1 }); },
+      K.poly([[-w * .42, -h * .82], [-w * .22, -h * .82], [-w * .25, -h * .7], [-w * .4, -h * .7]], '#d9b45a', { lift: 1 });
+      K.poly([[w * .3, -h * .84], [w * .5, -h * .84], [w * .5, -h * .74], [w * .4, -h * .68], [w * .3, -h * .74]], '#c8ccd0', { lift: 2 });
+      K.rect(-w * .1, -h * .37, w * .2, h * .09, '#d9b45a', { lift: 2 }); },
     dress: (ch, w, h) => { const c = ch.coat || '#6b3a4a';
       K.blob([[-w * .55, -h], [w * .55, -h], [w * .7, -h * .45], [w * 1.05, h * .3], [-w * 1.05, h * .3], [-w * .7, -h * .45]], c, { lift: 6 });
-      K.blob([[-w * .25, -h * 1.0], [w * .25, -h * 1.0], [0, -h * .8]], ch.collar || '#efe8da', { lift: 2 }); },
+      K.blob([[-w * .25, -h * 1.0], [w * .25, -h * 1.0], [0, -h * .8]], ch.collar || '#efe8da', { lift: 2 });
+      K.rect(-w * .7, -h * .5, w * 1.4, h * .06, K.shade(c, -.3), { lift: 2 });
+      for (let k = -2; k <= 2; k++) K.line([[k * w * .22, -h * .42], [k * w * .36, h * .26]], K.shade(c, -.28), 2, { alpha: .45 });
+      for (let k = 0; k < 3; k++) K.ellipse(0, -h * .78 + k * h * .1, 3.5, 3.5, K.shade(c, .35), { lift: 1, texture: false }); },
   };
 
   K.hands = [[0, 0], [0, 0]];   // device-space hand positions of the last drawn character
@@ -297,13 +309,17 @@
       for (const side of [-1, 1]) { const a = Math.sin(p + (side > 0 ? 0 : Math.PI)) * .45; const kx = Math.sin(a) * leg * .5, ky = -leg * .5 * Math.cos(a);
         K.limb(side * w * .25, -leg, side * w * .25 + kx, -leg + leg * .5, w * .42, trouser, { lift: 3 });
         K.limb(side * w * .25 + kx, -leg * .5, side * w * .25 + kx * 1.4 + Math.max(0, -a) * 30, 0 - Math.max(0, a) * 12, w * .38, trouser, { lift: 3 });
-        K.ellipse(side * w * .25 + kx * 1.4 + 14, -6 - Math.max(0, a) * 12, w * .36, w * .16, shoe, { lift: 2 }); } }
+        K.ellipse(side * w * .25 + kx * 1.4 + 14, -6 - Math.max(0, a) * 12, w * .36, w * .16, shoe, { lift: 2 });
+        ctx.save(); ctx.globalAlpha = .3; K.ellipse(side * w * .25 + kx * 1.4 + 24, -10 - Math.max(0, a) * 12, w * .1, w * .04, '#ffffff', { shadow: 0, texture: false }); ctx.restore(); } }
     else if (pose.legs === 'kneel') { K.limb(-w * .25, -leg * .55, -w * .25, -leg * .05, w * .42, trouser, { lift: 3 }); K.limb(-w * .25, -leg * .05, -w * .9, 0, w * .38, trouser, { lift: 3 });
       K.limb(w * .25, -leg * .55, w * .75, -leg * .5, w * .42, trouser, { lift: 3 }); K.limb(w * .75, -leg * .5, w * .75, 0, w * .38, trouser, { lift: 3 }); K.ellipse(w * .85, -6, w * .36, w * .16, shoe, { lift: 2 }); }
     else if (pose.legs === 'sit') { K.limb(-w * .3, -leg * .55, w * .55, -leg * .55, w * .44, trouser, { lift: 3 }); K.limb(w * .55, -leg * .55, w * .6, 0, w * .4, trouser, { lift: 3 });
       K.limb(w * .3 - w * .6, -leg * .55, w * .25, -leg * .55, w * .44, trouser, { lift: 3 }); K.limb(w * .25, -leg * .55, w * .3, 0, w * .4, trouser, { lift: 3 });
       K.ellipse(w * .75, -6, w * .36, w * .16, shoe, { lift: 2 }); K.ellipse(w * .45, -6, w * .36, w * .16, shoe, { lift: 2 }); }
-    else { for (const side of [-1, 1]) { K.limb(side * w * .25, -leg, side * w * .27, -10, w * .42, trouser, { lift: 3 }); K.ellipse(side * w * .27 + side * 8, -6, w * .38, w * .17, shoe, { lift: 2 }); } }
+    else { for (const side of [-1, 1]) { K.limb(side * w * .25, -leg, side * w * .27, -10, w * .42, trouser, { lift: 3 });
+      K.line([[side * w * .25, -leg * .9], [side * w * .27, -16]], K.shade(trouser, .25), 1.6, { alpha: .5 }); K.rect(side * w * .27 - w * .22, -24, w * .44, 8, K.shade(trouser, -.25), { lift: 1 });
+      K.ellipse(side * w * .27 + side * 8, -6, w * .38, w * .17, shoe, { lift: 2 }); K.rect(side * w * .27 - side * w * .3 - w * .07, -12, w * .14, 12, K.shade(shoe, -.3), { lift: 1 });
+      ctx.save(); ctx.globalAlpha = .3; K.ellipse(side * w * .27 + side * 20, -10, w * .1, w * .04, '#ffffff', { shadow: 0, texture: false }); ctx.restore(); } }
     const hipY = pose.legs === 'sit' || pose.legs === 'kneel' ? -leg * .55 : -leg;
     ctx.save(); ctx.translate(0, hipY); ctx.rotate(pose.lean); ctx.translate(0, breathe * .5);
     const skin = ch.skin, sleeve = ch.sleeve || ch.coat || '#4a5a6a';
@@ -318,6 +334,8 @@
       ctx.save(); ctx.translate(hx, hy); ctx.rotate(-(a0 + eb));
       K.blob([[-w * .16, -w * .05], [w * .16, -w * .05], [w * .18, w * .26], [0, w * .34], [-w * .18, w * .26]], skin, { lift: 3 });
       K.ellipse(side * -w * .17, w * .08, w * .07, w * .12, skin, { lift: 2, rot: side * .5 });
+      { const fl = K.shade(skin, -.3); K.line([[-w * .04, w * .16], [-w * .05, w * .29]], fl, 1.6, { alpha: .5 }); K.line([[w * .05, w * .16], [w * .06, w * .28]], fl, 1.6, { alpha: .5 }); }
+      K.rect(-w * .19, -w * .17, w * .38, w * .1, K.shade(sleeve, -.25), { lift: 2 });
       if (o.hold && o.hold[i]) { ctx.save(); ctx.rotate(a0 + eb + pose.lean); o.hold[i](w); ctx.restore(); }
       ctx.restore();
     };

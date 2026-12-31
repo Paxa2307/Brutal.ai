@@ -76,21 +76,84 @@
   };
   S.crowd = (t, list) => { for (const c of list) K.character(c.ch, c.x + (c.walk ? ((t * c.walk) % 2600) - 300 : 0), c.y, { time: t, expr: c.expr || 'neutral', turn: c.turn || 0, scale: c.s || 1, flip: c.flip, pose: c.walk ? { legs: 'walk', phase: t * 6 + c.x, sh: [Math.sin(t * 6 + c.x) * .3, -Math.sin(t * 6 + c.x) * .3], el: [.2, .2] } : c.pose }); };
 
+  // ---------- surface patterns (multiplied over paper; white = no change) ----------
+  const pats = {};
+  const pattern = (key, w, h, draw) => { if (!pats[key]) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); draw(g, w, h); pats[key] = ctx.createPattern(c, 'repeat'); } return pats[key]; };
+  const brickPat = () => pattern('brick', 96, 40, (g, w, h) => { const r = K.rng(77);
+    for (let row = 0; row < 2; row++) for (let i = -1; i < 3; i++) { const v = 214 + Math.floor(r() * 41); g.fillStyle = `rgb(${v},${v - 6},${v - 10})`; g.fillRect(i * 48 + row * 24 + 1, row * 20 + 1, 46, 18); }
+    g.fillStyle = '#a89a90'; for (let row = 0; row < 2; row++) { g.fillRect(0, row * 20, w, 2); for (let i = -1; i < 3; i++) g.fillRect(i * 48 + row * 24, row * 20, 2, 20); } });
+  const cobblePat = () => pattern('cobble', 120, 48, (g, w, h) => { const r = K.rng(31);
+    g.fillStyle = '#9a9088'; g.fillRect(0, 0, w, h);
+    for (let row = 0; row < 3; row++) for (let i = -1; i < 6; i++) { const v = 200 + Math.floor(r() * 50); g.fillStyle = `rgb(${v},${v - 4},${v - 8})`; g.beginPath(); g.ellipse(i * 24 + (row % 2) * 12 + 12, row * 16 + 8, 10.5, 6.5, 0, 0, 7); g.fill(); } });
+  const stonePat = () => pattern('stone', 200, 60, (g, w, h) => { g.fillStyle = '#d9d2c8'; g.fillRect(0, 29, w, 2); g.fillRect(0, 59, w, 1); g.fillRect(60, 0, 2, 30); g.fillRect(160, 30, 2, 30); });
+  S.overlay = (pat, x, y, w, h, a = .5, inset = 4) => { ctx.save(); ctx.beginPath(); ctx.rect(x + inset, y + inset, w - inset * 2, h - inset * 2); ctx.clip(); ctx.globalAlpha = a; ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = pat; ctx.fillRect(x, y, w, h); ctx.restore(); };
+  S.brick = (x, y, w, h, a = .5) => S.overlay(brickPat(), x, y, w, h, a);
+  S.stone = (x, y, w, h, a = .6) => S.overlay(stonePat(), x, y, w, h, a);
+
   // ---------- buildings & streets ----------
+  const SHADES = ['#e9dcc0', '#6a7a5a', '#c9b48a', '#8a4a3a', '#d8cfb8'];
   S.tenement = (x, w, h, col, seed, t, o = {}) => {
-    const r = K.rng(seed), top = S.GROUND - h, lit = o.lit ?? .4;
+    const r = K.rng(seed), top = S.GROUND - h, lit = o.lit ?? .4, night = lit > .3;
     K.rect(x, top, w, h, col, { lift: 7, key: 'ten' + seed + w });
-    K.rect(x - 8, top - 18, w + 16, 22, K.shade(col, -.25), { lift: 4, key: 'cor' + seed + w });
-    const cols = Math.floor(w / 70), rows = Math.floor((h - (o.shop ? 200 : 140)) / 92);
+    S.brick(x, top, w, h, .55);
+    // roof: chimneys and a water tower
+    ctx.fillStyle = K.shade(col, -.2); ctx.fillRect(x + w * .1, top - 70, 34, 50); ctx.fillRect(x + w * .1 + 44, top - 54, 26, 34);
+    if (r() < .6) { const tx = x + w * .55; ctx.strokeStyle = '#2a2220'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(tx + 10, top - 30); ctx.lineTo(tx + 24, top - 110); ctx.moveTo(tx + 110, top - 30); ctx.lineTo(tx + 96, top - 110); ctx.moveTo(tx + 14, top - 70); ctx.lineTo(tx + 106, top - 70); ctx.stroke();
+      K.rect(tx + 10, top - 210, 100, 104, '#6a4a34', { lift: 4, key: 'wt' + seed }); ctx.fillStyle = '#2a2220'; for (let k = 0; k < 4; k++) ctx.fillRect(tx + 10, top - 190 + k * 26, 100, 4);
+      K.poly([[tx + 2, top - 208], [tx + 118, top - 208], [tx + 60, top - 262]], '#4a3426', { lift: 3, key: 'wtr' + seed }); }
+    // cornice with dentils and brackets
+    K.rect(x - 14, top - 34, w + 28, 34, K.shade(col, -.32), { lift: 5, key: 'cor' + seed + w });
+    ctx.fillStyle = K.shade(col, -.45); for (let k = 0; k < w / 22; k++) ctx.fillRect(x + 4 + k * 22, top, 10, 12);
+    for (let k = 0; k <= 4; k++) { const bx = x - 6 + k * (w / 4); ctx.fillRect(bx - 6, top - 4, 12, 30); }
+    const cols = Math.floor((w - 20) / 72), rows = Math.floor((h - (o.shop ? 200 : 150)) / 92), x0 = x + (w - cols * 72) / 2 + 14;
     for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-      const wx = x + 22 + i * 70, wy = top + 40 + j * 92, on = r() < lit;
+      const wx = x0 + i * 72, wy = top + 52 + j * 92, on = r() < lit, rr = r(), shade = SHADES[Math.floor(r() * SHADES.length)], sh = r();
+      ctx.fillStyle = K.shade(col, -.35); ctx.fillRect(wx - 5, wy - 4, 48, 64);                       // reveal
       K.rect(wx, wy, 38, 56, on ? (o.win || '#f2c97a') : (o.off || '#3d3a48'), { lift: 2, key: `w${seed}_${i}_${j}`, shadow: .25 });
-      K.rect(wx - 4, wy - 8, 46, 8, K.shade(col, .18), { lift: 2, key: `l${seed}_${i}_${j}`, shadow: .2 });
-      if (on && r() < .5) K.rect(wx + 2, wy + 2, 16, 52, '#d8b89a', { lift: 1, key: `c${seed}_${i}_${j}`, shadow: 0 });
+      if (on) { ctx.fillStyle = 'rgba(255,240,200,.35)'; ctx.fillRect(wx + 3, wy + 3, 14, 22); }
+      else { ctx.fillStyle = 'rgba(200,215,230,.18)'; ctx.beginPath(); ctx.moveTo(wx + 4, wy + 50); ctx.lineTo(wx + 20, wy + 4); ctx.lineTo(wx + 28, wy + 4); ctx.lineTo(wx + 12, wy + 50); ctx.fill(); }
+      if (rr < .55) { ctx.fillStyle = shade; ctx.fillRect(wx + 1, wy + 1, 36, 8 + sh * 26); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(wx + 1, wy + 7 + sh * 26, 36, 3); }   // roller shade
+      else if (rr < .8) { ctx.fillStyle = on ? '#efe3c8' : '#cfc3a8'; ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 14, wy); ctx.quadraticCurveTo(wx + 6, wy + 30, wx + 10, wy + 56); ctx.lineTo(wx, wy + 56); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(wx + 38, wy); ctx.lineTo(wx + 24, wy); ctx.quadraticCurveTo(wx + 32, wy + 30, wx + 28, wy + 56); ctx.lineTo(wx + 38, wy + 56); ctx.fill(); }      // lace curtains
+      if (on && rr > .93) { ctx.fillStyle = 'rgba(40,24,16,.7)'; ctx.beginPath(); ctx.arc(wx + 22, wy + 30, 8, 0, 7); ctx.fill(); ctx.fillRect(wx + 12, wy + 38, 20, 18); }   // someone at the window
+      ctx.fillStyle = K.shade(col, -.55); ctx.fillRect(wx + 18, wy, 3, 56); ctx.fillRect(wx, wy + 27, 38, 3);    // sash bars
+      K.rect(wx - 7, wy - 12, 52, 10, K.shade(col, .22), { lift: 2, key: `l${seed}_${i}_${j}`, shadow: .2 });   // stone lintel
+      ctx.fillStyle = K.shade(col, .3); ctx.fillRect(wx - 6, wy + 56, 50, 6); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(wx - 6, wy + 62, 50, 3); // sill
+      if (sh > .85) { ctx.fillStyle = '#a8583a'; ctx.fillRect(wx + 6, wy + 44, 12, 12); ctx.fillStyle = '#4a7a3a'; ctx.beginPath(); ctx.arc(wx + 12, wy + 40, 9, 0, 7); ctx.fill(); }   // geranium
     }
-    if (o.escape !== false) { ctx.save(); ctx.strokeStyle = '#2a2220'; ctx.lineWidth = 4; for (let j = 0; j < rows; j++) { const fy = top + 100 + j * 92; ctx.strokeRect(x + w * .55, fy, w * .35, 6); K.line([[x + w * .55, fy], [x + w * .9, fy - 92 * .9]], '#2a2220', 3); } ctx.restore(); }
-    if (o.laundry !== false) { const ly = top + 160; K.curveLine([x + 10, ly], [x + w / 2, ly + 40], [x + w - 10, ly], '#3a302a', 2);
-      ['#c94b3a', '#e8dcc2', '#5b7a99', '#e3c35a'].forEach((c, k) => { const lx = x + 40 + k * (w - 80) / 4, sw = Math.sin(t * 2 + k + seed); ctx.save(); ctx.translate(lx, ly + 18 + k % 2 * 6); ctx.rotate(sw * .05); K.poly([[0, 0], [34, 0], [32, 42], [2, 42]], c, { lift: 3, key: `cl${seed}${k}` }); ctx.restore(); }); }
+    // iron fire escape: platforms, railings, ladders
+    if (o.escape !== false && rows > 1) {
+      const ex = x + w * .5, ew = w * .44; ctx.strokeStyle = '#231c1a'; ctx.fillStyle = '#231c1a';
+      for (let j = 0; j < rows; j++) { const py = top + 52 + j * 92 + 64;
+        ctx.fillRect(ex, py, ew, 6); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ex, py - 30); ctx.lineTo(ex + ew, py - 30); ctx.stroke();
+        ctx.lineWidth = 1.6; ctx.beginPath(); for (let k = 0; k <= ew; k += 9) { ctx.moveTo(ex + k, py - 30); ctx.lineTo(ex + k, py); } ctx.stroke();
+        if (j > 0) { const lx1 = ex + ew * .2, lx2 = ex + ew * .75; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(lx1, py - 92 + 6); ctx.lineTo(lx2, py); ctx.moveTo(lx1 + 10, py - 92 + 6); ctx.lineTo(lx2 + 10, py); ctx.stroke();
+          ctx.lineWidth = 1.6; ctx.beginPath(); for (let k = 1; k < 8; k++) { const f = k / 8; ctx.moveTo(lerp(lx1, lx2, f), lerp(py - 86, py, f)); ctx.lineTo(lerp(lx1, lx2, f) + 10, lerp(py - 86, py, f)); } ctx.stroke(); } }
+    }
+    if (o.laundry) S.laundry(x + 10, top + 170, x + w - 10, top + 180, t, seed, .7);
+  };
+  // a clothesline with recognisable laundry; hangs between (x1,y1) and (x2,y2)
+  const CLOTH = {
+    shirt: [[-30, 0], [30, 0], [50, 20], [40, 30], [26, 18], [26, 72], [-26, 72], [-26, 18], [-40, 30], [-50, 20]],
+    trousers: [[-24, 0], [24, 0], [27, 84], [8, 84], [0, 24], [-8, 84], [-27, 84]],
+    sheet: [[-46, 0], [46, 0], [46, 64], [30, 70], [10, 64], [-10, 70], [-30, 64], [-46, 70]],
+    dress: [[-18, 0], [18, 0], [22, 24], [40, 80], [-40, 80], [-22, 24]],
+    union: [[-22, 0], [22, 0], [36, 16], [26, 22], [22, 14], [24, 90], [6, 90], [0, 50], [-6, 90], [-24, 90], [-22, 14], [-26, 22], [-36, 16]],
+    sock: [[-6, 0], [6, 0], [6, 30], [18, 36], [16, 44], [-6, 40]],
+  };
+  const CLOTHC = ['#e8dcc2', '#c94b3a', '#5b7a99', '#efe8da', '#e3c35a', '#8a5a7a', '#d9d4c8', '#4a5a3a'];
+  S.laundry = (x1, y1, x2, y2, t, seed = 1, sc = 1, sag = 50) => {
+    const r = K.rng(seed * 31 + 5), cx = (x1 + x2) / 2, cy = Math.max(y1, y2) + sag;
+    K.curveLine([x1, y1], [cx, cy + sag * .1], [x2, y2], '#2a221e', 2.5);
+    const at = f => [(1 - f) * (1 - f) * x1 + 2 * f * (1 - f) * cx + f * f * x2, (1 - f) * (1 - f) * y1 + 2 * f * (1 - f) * (cy + sag * .1) + f * f * y2];
+    const kinds = Object.keys(CLOTH); let f = .07 + r() * .05, k = 0;
+    while (f < .93) { const kind = kinds[Math.floor(r() * kinds.length)], c = CLOTHC[Math.floor(r() * CLOTHC.length)], [px, py] = at(f);
+      ctx.save(); ctx.translate(px, py); ctx.rotate(Math.sin(t * 1.4 + k * 1.7 + seed) * .05); ctx.scale(sc, sc);
+      K.poly(CLOTH[kind], c, { lift: 3, key: `cl_${kind}_${c}`, shadow: .3 });
+      if (kind === 'shirt') { ctx.fillStyle = K.shade(c, -.25); ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(0, 12); ctx.lineTo(10, 0); ctx.fill(); for (let b = 0; b < 3; b++) ctx.fillRect(-1.5, 22 + b * 16, 3, 3); }
+      if (kind === 'trousers') { ctx.fillStyle = K.shade(c, -.25); ctx.fillRect(-24, 4, 48, 5); }
+      ctx.fillStyle = '#6a4a30'; ctx.fillRect(-20, -6, 5, 12); ctx.fillRect(15, -6, 5, 12);   // pegs
+      ctx.restore(); f += (kind === 'sheet' ? 100 : kind === 'sock' ? 30 : 75) * sc / Math.hypot(x2 - x1, y2 - y1) + .02; k++; }
   };
   S.skyline = (cam, p, col, o = {}) => S.layer(cam, p, () => {  // lower Manhattan, 1910s–50s, Woolworth tower in the middle
     const G0 = S.GROUND;
@@ -99,24 +162,70 @@
     if (o.lights) { const r = K.rng(4); ctx.fillStyle = '#f2c97a'; for (let i = 0; i < 90; i++) { const x = r() * 2400 - 300, y = G0 - 100 - r() * 250; ctx.globalAlpha = .55; ctx.fillRect(x, y, 6, 8); } ctx.globalAlpha = 1; }
   });
   S.lamp = (x, t, o = {}) => {
-    const G0 = S.GROUND; K.rect(x - 9, G0 - 540, 18, 540, '#2b2523', { lift: 5, key: 'lp' });
+    const G0 = S.GROUND, iron = '#2b2523';
+    K.poly([[x - 30, G0], [x + 30, G0], [x + 22, G0 - 60], [x - 22, G0 - 60]], iron, { lift: 5, key: 'lpb' });
+    K.rect(x - 16, G0 - 80, 32, 22, iron, { lift: 4, key: 'lpc1' });
+    K.rect(x - 9, G0 - 540, 18, 470, iron, { lift: 5, key: 'lp' });
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(x - 5, G0 - 530, 3, 450); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(x + 3, G0 - 530, 3, 450);
+    K.rect(x - 14, G0 - 320, 28, 16, iron, { lift: 3, key: 'lpc2' }); K.rect(x - 15, G0 - 548, 30, 14, iron, { lift: 3, key: 'lpc3' });
+    K.rect(x - 46, G0 - 500, 92, 8, iron, { lift: 3, key: 'lpx' });                         // ladder rest
     K.poly([[x - 40, G0 - 600], [x + 40, G0 - 600], [x + 30, G0 - 540], [x - 30, G0 - 540]], o.off ? '#8a8270' : '#f6d98c', { lift: 4, key: 'lpg' + !!o.off });
-    K.poly([[x - 50, G0 - 600], [x + 50, G0 - 600], [x, G0 - 640]], '#2b2523', { lift: 4, key: 'lpt' });
+    ctx.strokeStyle = iron; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, G0 - 600); ctx.lineTo(x, G0 - 540); ctx.moveTo(x - 20, G0 - 600); ctx.lineTo(x - 15, G0 - 540); ctx.moveTo(x + 20, G0 - 600); ctx.lineTo(x + 15, G0 - 540); ctx.stroke();
+    K.poly([[x - 52, G0 - 600], [x + 52, G0 - 600], [x, G0 - 644]], iron, { lift: 4, key: 'lpt' }); K.ellipse(x, G0 - 650, 8, 8, iron, { lift: 2 });
     if (!o.off) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; const fl = .85 + .15 * Math.sin(t * 9) * Math.sin(t * 3.3);
       const g = ctx.createRadialGradient(x, G0 - 570, 10, x, G0 - 420, 520); g.addColorStop(0, `rgba(255,220,140,${.9 * fl})`); g.addColorStop(1, 'rgba(255,220,140,0)'); ctx.fillStyle = g; ctx.fillRect(x - 600, G0 - 1100, 1200, 1300); ctx.restore(); }
   };
+  S.hydrant = (x) => { const G0 = S.GROUND; K.rect(x - 18, G0 - 80, 36, 80, '#a8322a', { lift: 4, key: 'hyd' }); K.ellipse(x, G0 - 82, 22, 12, '#a8322a', { lift: 3 }); K.ellipse(x, G0 - 92, 10, 10, '#8a2a22', { lift: 2 });
+    K.rect(x - 30, G0 - 56, 60, 14, '#8a2a22', { lift: 3, key: 'hyd2' }); K.rect(x - 24, G0 - 8, 48, 8, '#7a2420', { lift: 2, key: 'hyd3' }); };
+  S.barrel = (x) => { const G0 = S.GROUND; K.rect(x - 34, G0 - 96, 68, 96, '#6a6660', { lift: 5, key: 'brl' }); ctx.fillStyle = 'rgba(0,0,0,.3)'; for (const yy of [20, 50, 80]) ctx.fillRect(x - 34, G0 - 96 + yy, 68, 4);
+    K.ellipse(x - 6, G0 - 100, 24, 10, '#efe6d0', { lift: 2 }); K.ellipse(x + 14, G0 - 104, 14, 8, '#c9b48a', { lift: 2 }); };
+  S.posters = (x, y, seed = 1) => { const r = K.rng(seed); const P = [['VAUDEVILLE', 'TONIGHT', '#e8d9a8', '#a8241c'], ['OPERA DEI PUPI', 'ORLANDO', '#d9c49a', '#2a3a5a'], ['FESTA', 'S. GENNARO', '#efe3c8', '#3a5a2a']];
+    P.forEach(([a, b, bg, fg], i) => { ctx.save(); ctx.translate(x + i * 40, y + i * 24); ctx.rotate((r() - .5) * .12); K.rect(-60, -80, 120, 160, bg, { lift: 2, key: 'pst' + i, shadow: .2 });
+      S.text(a, 0, -40, { font: S.font(a.length > 10 ? 13 : 17), col: fg }); S.text(b, 0, 0, { font: S.font(20, 'type'), col: '#2a2018' }); ctx.fillStyle = fg; ctx.fillRect(-46, 26, 92, 4);
+      ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.moveTo(30, 80); ctx.lineTo(60, 50); ctx.lineTo(60, 80); ctx.fill(); ctx.restore(); }); };
   // the Ferrante bakery front; o.sign text, o.dark for a closed shop
   S.bakery = (x, t, o = {}) => {
-    const G0 = S.GROUND; K.rect(x, G0 - 440, 820, 440, o.wall || '#7a4e3c', { lift: 8, key: 'bk' + (o.wall || '') });
-    K.rect(x + 40, G0 - 340, 360, 250, o.dark ? '#2e2a30' : '#f3d9a0', { lift: 3, key: 'bkw' + !!o.dark });
-    if (!o.dark) { for (let k = 0; k < 6; k++) K.ellipse(x + 90 + k * 52, G0 - 130, 24, 13, '#c98a4b', { lift: 2 }); for (let k = 0; k < 4; k++) K.ellipse(x + 120 + k * 70, G0 - 175, 30, 18, '#b5763c', { lift: 2 }); }
-    K.rect(x + 460, G0 - 340, 130, 340, o.door || '#3f5a4a', { lift: 3, key: 'bkd' + (o.door || '') }); K.ellipse(x + 570, G0 - 170, 6, 6, '#d9b45a', { lift: 1 });
+    const G0 = S.GROUND, wall = o.wall || '#7a4e3c', wood = '#3a2a20';
+    K.rect(x, G0 - 440, 820, 440, wall, { lift: 8, key: 'bk' + (o.wall || '') }); S.brick(x, G0 - 440, 820, 440, .5);
+    K.rect(x - 6, G0 - 440, 26, 440, K.shade(wall, -.2), { lift: 3, key: 'bkp1' }); K.rect(x + 800, G0 - 440, 26, 440, K.shade(wall, -.2), { lift: 3, key: 'bkp2' });
+    K.rect(x - 10, G0 - 540, 840, 22, K.shade(wall, -.35), { lift: 4, key: 'bkcor' });
+    // shop window: frame, glass, mullions, gold lettering, kick plate
+    K.rect(x + 26, G0 - 356, 388, 286, wood, { lift: 4, key: 'bkwf' });
+    K.rect(x + 40, G0 - 340, 360, 250, o.dark ? '#2e2a30' : '#f3d9a0', { lift: 1, key: 'bkw' + !!o.dark, shadow: .1 });
+    if (!o.dark) { ctx.fillStyle = '#7a5a3a'; ctx.fillRect(x + 50, G0 - 150, 340, 8); ctx.fillRect(x + 50, G0 - 210, 340, 6);
+      for (let k = 0; k < 6; k++) K.ellipse(x + 90 + k * 52, G0 - 165, 24, 13, '#c98a4b', { lift: 2 }); for (let k = 0; k < 4; k++) K.ellipse(x + 120 + k * 70, G0 - 228, 30, 18, '#b5763c', { lift: 2 });
+      for (let k = 0; k < 3; k++) K.ellipse(x + 110 + k * 110, G0 - 118, 40, 16, '#d9a05a', { lift: 2 }); }
+    ctx.fillStyle = wood; ctx.fillRect(x + 216, G0 - 340, 8, 250); ctx.fillRect(x + 40, G0 - 290, 360, 6);
+    S.text('PANE · DOLCI', x + 220, G0 - 315, { font: S.font(26), col: o.dark ? '#8a7a5a' : '#b8862a' });
+    ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.moveTo(x + 60, G0 - 100); ctx.lineTo(x + 120, G0 - 280); ctx.lineTo(x + 140, G0 - 280); ctx.lineTo(x + 80, G0 - 100); ctx.fill();
+    K.rect(x + 26, G0 - 70, 388, 70, '#4a3426', { lift: 3, key: 'bkkp' }); ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 2; ctx.strokeRect(x + 40, G0 - 60, 170, 50); ctx.strokeRect(x + 230, G0 - 60, 170, 50);
+    // door: frame, glass, panels, brass knob, step, transom
+    const dc = o.door || '#3f5a4a';
+    K.rect(x + 450, G0 - 360, 150, 360, wood, { lift: 4, key: 'bkdf' }); K.rect(x + 460, G0 - 340, 130, 340, dc, { lift: 2, key: 'bkd' + (o.door || '') });
+    K.rect(x + 476, G0 - 324, 98, 140, o.dark ? '#2e2a30' : '#e9cf98', { lift: 1, key: 'bkdg' + !!o.dark, shadow: .1 }); ctx.fillStyle = dc; ctx.fillRect(x + 523, G0 - 324, 4, 140);
+    ctx.strokeStyle = K.shade(dc, -.35); ctx.lineWidth = 3; ctx.strokeRect(x + 478, G0 - 160, 94, 60); ctx.strokeRect(x + 478, G0 - 90, 94, 70);
+    K.ellipse(x + 572, G0 - 170, 7, 7, '#d9b45a', { lift: 1 }); K.rect(x + 440, G0 - 12, 170, 12, '#9a9088', { lift: 3, key: 'bkst' });
+    S.text('117', x + 525, G0 - 348, { font: S.font(16, 'type'), col: '#d9b45a' });
     for (let k = 0; k < 9; k++) K.poly([[x + 20 + k * 70, G0 - 410], [x + 90 + k * 70, G0 - 410], [x + 100 + k * 70, G0 - 350], [x + 30 + k * 70, G0 - 350]], k % 2 ? '#e9dfc9' : (o.awning || '#a8322a'), { lift: 4, key: 'aw' + k + (o.awning || '') });
-    K.rect(x + 60, G0 - 520, 540, 76, '#efe3c8', { lift: 5, key: 'sign' }); S.text(o.sign || 'PANETTERIA FERRANTE', x + 330, G0 - 481, { font: S.font(o.signSize || 44, 'type'), col: '#3b2e25' });
-    if (o.snow !== false) K.blob([[x + 30, G0 - 92], [x + 200, G0 - 104], [x + 410, G0 - 92], [x + 410, G0 - 84], [x + 30, G0 - 84]], '#f8f3e8', { lift: 2 });
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; for (let k = 0; k < 9; k++) { ctx.beginPath(); ctx.arc(x + 65 + k * 70, G0 - 350, 35, 0, Math.PI); ctx.fill(); }
+    ctx.strokeStyle = '#2b2523'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 40, G0 - 440); ctx.lineTo(x + 40, G0 - 520); ctx.moveTo(x + 620, G0 - 440); ctx.lineTo(x + 620, G0 - 520); ctx.stroke();
+    K.rect(x + 60, G0 - 520, 540, 76, '#efe3c8', { lift: 5, key: 'sign' }); ctx.strokeStyle = '#a8322a'; ctx.lineWidth = 3; ctx.strokeRect(x + 70, G0 - 512, 520, 60);
+    S.text(o.sign || 'PANETTERIA FERRANTE', x + 330, G0 - 481, { font: S.font(o.signSize || 44, 'type'), col: '#3b2e25' });
+    if (o.posters !== false) S.posters(x + 680, G0 - 280, 3);
+    if (o.snow !== false) { K.blob([[x + 30, G0 - 92], [x + 200, G0 - 104], [x + 410, G0 - 92], [x + 410, G0 - 84], [x + 30, G0 - 84]], '#f8f3e8', { lift: 2 });
+      K.blob([[x + 10, G0 - 404], [x + 300, G0 - 420], [x + 640, G0 - 404], [x + 640, G0 - 398], [x + 10, G0 - 398]], '#f8f3e8', { lift: 2 }); }
   };
-  // a ground plane: sidewalk + street
-  S.ground = (o = {}) => { K.rect(-900, S.GROUND, 3800, 400, o.walk || '#bdb0a2', { lift: 0, key: 'walk' + (o.walk || '') }); K.rect(-900, S.GROUND + 120, 3800, 400, o.street || '#cfc6bd', { lift: 6, key: 'street' + (o.street || '') }); };
+  // a ground plane: sidewalk slabs, granite curb, cobbled street, optional snow
+  S.ground = (o = {}) => { const G0 = S.GROUND, walk = o.walk || '#bdb0a2';
+    K.rect(-900, G0, 3800, 400, walk, { lift: 0, key: 'walk' + (o.walk || '') });
+    ctx.strokeStyle = 'rgba(60,40,30,.22)'; ctx.lineWidth = 2; ctx.beginPath(); for (let k = -900; k < 2900; k += 170) { ctx.moveTo(k, G0); ctx.lineTo(k - 14, G0 + 112); } ctx.moveTo(-900, G0 + 56); ctx.lineTo(2900, G0 + 56); ctx.stroke();
+    K.rect(-900, G0 + 108, 3800, 20, K.shade(walk, .14), { lift: 3, key: 'curb' + (o.walk || '') });
+    K.rect(-900, G0 + 126, 3800, 400, o.street || '#cfc6bd', { lift: 6, key: 'street' + (o.street || '') });
+    S.overlay(cobblePat(), -900, G0 + 126, 3800, 400, .45, 0);
+    if (o.snow) { K.blob([[-900, G0 + 4], [0, G0 - 8], [900, G0 + 2], [1800, G0 - 10], [2900, G0 + 2], [2900, G0 + 20], [-900, G0 + 20]], '#f4efe4', { lift: 2, key: 'snw1' });
+      K.blob([[-900, G0 + 108], [200, G0 + 98], [1300, G0 + 104], [2900, G0 + 98], [2900, G0 + 140], [-900, G0 + 140]], '#eee8dc', { lift: 3, key: 'snw2' });
+      ctx.strokeStyle = 'rgba(90,80,75,.35)'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-900, G0 + 200); ctx.lineTo(2900, G0 + 190); ctx.moveTo(-900, G0 + 270); ctx.lineTo(2900, G0 + 262); ctx.stroke(); }
+  };
   // Mulberry Street 1915, the full exterior (shot 1 of the demo, generalised)
   S.mulberry = (cam, t, o = {}) => {
     const night = o.night ?? true;
@@ -124,10 +233,11 @@
     S.layer(cam, .05, () => K.ellipse(1520, 160, 62, 62, night ? '#f6ecd2' : '#fff6dc', { lift: 4 }));
     S.skyline(cam, .15, night ? '#53607a' : '#9aa6b4');
     S.haze(.18, night ? '#9a8e98' : '#e8e0d0');
-    S.layer(cam, .45, () => { S.tenement(-220, 520, 760, '#7d5e52', 3, t, { lit: night ? .45 : .1 }); S.tenement(330, 440, 820, '#6d5a5e', 5, t, { lit: night ? .4 : .1 }); S.tenement(1290, 520, 780, '#86604a', 7, t, { lit: night ? .5 : .1 }); S.tenement(1840, 480, 700, '#6f5550', 9, t, { lit: night ? .4 : .1 }); });
+    S.layer(cam, .45, () => { S.tenement(-220, 520, 760, '#7d5e52', 3, t, { lit: night ? .45 : .1 }); S.tenement(330, 440, 820, '#6d5a5e', 5, t, { lit: night ? .4 : .1 }); S.tenement(1290, 520, 780, '#86604a', 7, t, { lit: night ? .5 : .1 }); S.tenement(1840, 480, 700, '#6f5550', 9, t, { lit: night ? .4 : .1 });
+      S.laundry(760, 330, 1300, 350, t, 2, 1.1, 70); });
     S.haze(.1, night ? '#9a8e98' : '#e8e0d0');
     if (o.snow !== false) S.snow(cam, t, .3, 70, 11, 3);
-    S.layer(cam, 1, () => { S.ground(); S.bakery(o.bakeryX ?? 40, t, o.bakery || {}); if (o.lamp !== false) S.lamp(o.lampX ?? 1330, t, { off: !night }); if (o.front) o.front(); });
+    S.layer(cam, 1, () => { S.ground({ snow: o.snow !== false }); S.bakery(o.bakeryX ?? 40, t, o.bakery || {}); if (o.lamp !== false) S.lamp(o.lampX ?? 1330, t, { off: !night }); if (o.props !== false) { S.hydrant((o.lampX ?? 1330) + 120); S.barrel((o.bakeryX ?? 40) + 880); } if (o.front) o.front(); });
     if (o.snow !== false) S.snow(cam, t, 1.35, 40, 23, 6);
   };
 

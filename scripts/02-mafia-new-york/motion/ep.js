@@ -116,14 +116,26 @@
       K.rect(80, -160, 140, 300, '#b8322a', { lift: 6, key: 'fun' }); K.rect(80, -160, 140, 50, '#1f1c1e', { lift: 2, key: 'funt' });
       for (let k = 0; k < 4; k++) { const ph = (t * .25 + k / 4) % 1; const c = C(); c.save(); c.globalAlpha = .5 * (1 - ph); K.ellipse(150 + ph * 300, -200 - ph * 300, 60 + ph * 120, 40 + ph * 80, '#d9d4cc', { shadow: 0 }); c.restore(); }
       // dock and gangway
-      K.rect(-600, 820, 3200, 400, '#8a7a62', { lift: 6, key: 'dock' }); K.poly([[700, 420], [760, 420], [1500, 830], [1420, 830]], '#6a5040', { lift: 6, key: 'gang' });
+      { const c = C(); c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i < 14; i++) { c.moveTo(-600 + i * 120, 400); c.lineTo(-600 + i * 118, 820); } for (const yy of [560, 680]) { c.moveTo(-600, yy); c.lineTo(1020, yy); } c.stroke();
+        c.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 14; i++) for (const yy of [555, 675]) { c.beginPath(); c.arc(-600 + i * 120 + 60, yy, 3, 0, 7); c.fill(); } }
+      K.rect(-600, 820, 3200, 400, '#8a7a62', { lift: 6, key: 'dock' });
+      { const c = C(); c.strokeStyle = 'rgba(40,28,18,.3)'; c.lineWidth = 3; c.beginPath(); for (let yy = 860; yy < 1300; yy += 46) { c.moveTo(-600, yy); c.lineTo(2600, yy); } c.stroke();
+        c.lineWidth = 2; c.beginPath(); for (let yy = 860, r = 0; yy < 1300; yy += 46, r++) for (let xx = -600 + (r % 3) * 90; xx < 2600; xx += 270) { c.moveTo(xx, yy); c.lineTo(xx, yy + 46); } c.stroke(); }
+      // bollard with rope, trunks and crates waiting on the dock
+      K.rect(1080, 840, 60, 70, '#2a2626', { lift: 5, key: 'boll' }); K.ellipse(1110, 840, 42, 14, '#2a2626', { lift: 4 }); K.curveLine([1110, 860], [1000, 760], [940, 700], '#c9b27a', 7);
+      K.rect(380, 900, 170, 110, '#6a4a2a', { lift: 6, key: 'trk1' }); { const c = C(); c.fillStyle = '#3a2a1a'; c.fillRect(380, 930, 170, 8); c.fillRect(420, 900, 8, 110); c.fillRect(500, 900, 8, 110); }
+      K.rect(560, 940, 120, 80, '#5a6a7a', { lift: 6, key: 'trk2' }); K.rect(200, 880, 150, 140, '#9a7a4a', { lift: 6, key: 'crate' }); { const c = C(); c.strokeStyle = '#6a4a2a'; c.lineWidth = 6; c.strokeRect(206, 886, 138, 128); c.beginPath(); c.moveTo(206, 886); c.lineTo(344, 1014); c.stroke(); }
+      S.text('NAPOLI', 275, 960, { font: S.font(24, 'type'), col: '#3a2a1a' });
+      K.poly([[700, 420], [760, 420], [1500, 830], [1420, 830]], '#6a5040', { lift: 6, key: 'gang' });
+      { const c = C(); c.strokeStyle = '#3a2a20'; c.lineWidth = 3; c.beginPath(); c.moveTo(740, 330); c.lineTo(1480, 740); c.stroke(); c.lineWidth = 2; c.beginPath(); for (let k = 0; k <= 8; k++) { const f = k / 8; c.moveTo(lerp(740, 1480, f), lerp(330, 740, f)); c.lineTo(lerp(730, 1460, f), lerp(420, 830, f)); } c.stroke(); }
       // crowd of immigrants on the dock
       for (let i = 0; i < 6; i++) K.character(S.person(300 + i), 1500 + i * 110, 900, { time: t, expr: ['tired', 'worried', 'neutral'][i % 3], scale: .7, turn: -.4 });
       // the parents walking down the gangway
-      const k = Math.min(1, (o.walk ?? 0)); const px = lerp(800, 1300, k), py = lerp(450, 740, k);
+      const k = Math.min(1, (o.walk ?? 0)); const px = lerp(860, 1300, k);
+      const ramp = x => 420 + (Math.min(1460, Math.max(730, x)) - 730) * (410 / 730) + 6;
       const pose = { legs: 'walk', phase: t * 5, sh: [.2, .15], el: [.2, .2] };
-      K.character(CAST.motherY, px - 110, py + 10, { time: t, expr: o.momExpr || 'worried', turn: .35, scale: .95, pose: { ...pose, sh: [.9, .2], el: [-.9, .2] }, hold: [() => { K.blob([[-40, -10], [40, -10], [50, 80], [-50, 80]], '#efe6d0', { lift: 4 }); S.text('FARINA', 0, 40, { font: S.font(16, 'type'), col: '#6a5a4a' }); }, null] });
-      K.character(CAST.fatherY, px + 40, py, { time: t, expr: o.dadExpr || 'cold', turn: .35, scale: 1, pose, hold: [null, () => { K.rect(-50, 20, 100, 70, '#7a4a2a', { lift: 4, key: 'suit' }); K.rect(-14, 6, 28, 18, '#3a2a1a', { lift: 2, key: 'suith' }); }] });
+      K.character(CAST.motherY, px - 110, ramp(px - 110), { time: t, expr: o.momExpr || 'worried', turn: .35, scale: .95, pose: { ...pose, sh: [.9, .2], el: [-.9, .2] }, hold: [() => { K.blob([[-40, -10], [40, -10], [50, 80], [-50, 80]], '#efe6d0', { lift: 4 }); S.text('FARINA', 0, 40, { font: S.font(16, 'type'), col: '#6a5a4a' }); }, null] });
+      K.character(CAST.fatherY, px + 40, ramp(px + 40), { time: t, expr: o.dadExpr || 'cold', turn: .35, scale: 1, pose, hold: [null, () => { K.rect(-50, 20, 100, 70, '#7a4a2a', { lift: 4, key: 'suit' }); K.rect(-14, 6, 28, 18, '#3a2a1a', { lift: 2, key: 'suith' }); }] });
     });
   };
   const ctx2 = C;
@@ -131,18 +143,33 @@
   E.uptown = (cam, t, o = {}) => {
     S.sky('#c8d8e6', '#f4ead6');
     S.layer(cam, .3, () => { for (let i = 0; i < 6; i++) { const x = -300 + i * 420, h = 600 + (i * 137 % 260); K.rect(x, G0 - h, 360, h, ['#e8e0cc', '#d9d0bc', '#ece6d8'][i % 3], { lift: 7, key: 'up' + i });
-      for (let j = 0; j < Math.floor(h / 90) - 1; j++) for (let c = 0; c < 4; c++) K.rect(x + 30 + c * 82, G0 - h + 40 + j * 90, 40, 56, '#8a9aaa', { lift: 1, shadow: .15, key: `uw${i}_${j}_${c}` });
-      K.rect(x - 10, G0 - h - 20, 380, 26, '#bfb5a0', { lift: 3, key: 'upc' + i }); } });
+      S.stone(x, G0 - h, 360, h, .7); const cc = C();
+      for (let j = 0; j < Math.floor(h / 90) - 1; j++) for (let c = 0; c < 4; c++) { const wx = x + 30 + c * 82, wy = G0 - h + 40 + j * 90;
+        cc.fillStyle = '#cfc5b0'; cc.fillRect(wx - 6, wy - 6, 52, 68); K.rect(wx, wy, 40, 56, '#8a9aaa', { lift: 1, shadow: .15, key: `uw${i}_${j}_${c}` });
+        cc.fillStyle = 'rgba(255,255,255,.35)'; cc.fillRect(wx + 3, wy + 3, 10, 24); cc.fillStyle = '#6a7a88'; cc.fillRect(wx + 19, wy, 2, 56); cc.fillRect(wx, wy + 26, 40, 2);
+        cc.fillStyle = '#bfb5a0'; cc.beginPath(); cc.moveTo(wx - 8, wy - 6); cc.lineTo(wx + 20, wy - 18); cc.lineTo(wx + 48, wy - 6); cc.fill(); cc.fillRect(wx - 6, wy + 56, 52, 6); }
+      K.rect(x - 10, G0 - h - 20, 380, 26, '#bfb5a0', { lift: 3, key: 'upc' + i }); cc.fillStyle = '#a89e88'; for (let k = 0; k < 17; k++) cc.fillRect(x - 4 + k * 22, G0 - h + 6, 10, 10);
+      K.rect(x + 130, G0 - 130, 100, 130, '#3a3026', { lift: 3, key: 'upd' + i }); K.poly([[x + 110, G0 - 130], [x + 250, G0 - 130], [x + 180, G0 - 170]], '#cfc5b0', { lift: 3, key: 'upp' + i });
+      for (const cx of [x + 104, x + 240]) K.rect(cx, G0 - 130, 16, 130, '#ddd4c0', { lift: 3, key: 'upcol' + i + cx }); } });
     S.layer(cam, 1, () => {
       S.ground({ walk: '#d9d0c0', street: '#a8a090' });
       for (let i = 0; i < 4; i++) { const ch = S.person(400 + i, { female: i === 2, age: 40, extra: i === 2 ? { coat: '#7a3a5a' } : { hat: 'tophat', outfit: 'suit', coat: '#1d1b22', moustache: 1 } });
         K.character(ch, ((200 + i * 480 + t * 70 * (i % 2 ? 1 : -.8)) % 2400 + 2400) % 2400 - 200, G0 + 20, { time: t, expr: i === 1 ? 'smug' : 'neutral', turn: i % 2 ? .5 : -.5, scale: .95, pose: { legs: 'walk', phase: t * 5 + i, sh: [.15, .15], el: [.2, .2] } }); }
       // automobile
       const ax = lerp(-700, 2300, ((t * .12) % 1)); const c = C(); c.save(); c.translate(ax, G0 + 150);
-      K.rect(-260, -170, 380, 120, '#1d1d24', { lift: 8, key: 'car1' }); K.rect(-40, -280, 220, 130, '#1d1d24', { lift: 6, key: 'car2' }); K.rect(-20, -260, 170, 90, '#a8b8c8', { lift: 1, key: 'car3' });
-      K.rect(120, -150, 120, 80, '#26262e', { lift: 5, key: 'car4' }); K.ellipse(240, -120, 18, 18, '#f6d98c', { lift: 2 });
-      for (const wx of [-170, 160]) { c.save(); c.translate(wx, -40); c.rotate(t * 8); K.ellipse(0, 0, 58, 58, '#1a1614', { lift: 4 }); K.ellipse(0, 0, 30, 30, '#c9b27a', { lift: 1 }); for (let k = 0; k < 6; k++) { c.rotate(Math.PI / 3); c.fillStyle = '#3a3028'; c.fillRect(-3, 0, 6, 28); } c.restore(); }
-      const drv = S.person(450, { extra: { hat: 'tophat', outfit: 'suit', coat: '#1d1b22', moustache: 1 } }); c.save(); c.translate(60, -150); K.head(drv, K.EXPR.smug, { turn: .4, time: t }); c.restore();
+      const body = '#1d1d24';
+      K.rect(-300, -300, 290, 230, body, { lift: 8, key: 'lim1' }); K.rect(-310, -312, 310, 20, '#26262e', { lift: 4, key: 'lim1r' });
+      K.rect(-280, -280, 110, 90, '#a8b8c8', { lift: 1, key: 'lim1w' }); K.rect(-150, -280, 120, 90, '#a8b8c8', { lift: 1, key: 'lim1w2' });
+      c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(-272, -274, 20, 60); c.fillRect(-142, -274, 20, 60); c.fillStyle = '#c9a25a'; c.fillRect(-60, -180, 22, 6);
+      const drv = S.person(450, { extra: { hat: 'bowler', outfit: 'suit', coat: '#2a2a34', moustache: 1 } });
+      K.rect(20, -200, 70, 110, '#2a2a34', { lift: 3, key: 'drvb' }); c.save(); c.translate(56, -236); c.scale(.5, .5); K.head(drv, K.EXPR.neutral, { turn: .5, time: t }); c.restore();
+      K.line([[96, -250], [118, -150]], '#2a2a2a', 6); c.save(); c.globalAlpha = .35; K.rect(98, -250, 16, 100, '#c8d8e6', { shadow: 0, texture: false }); c.restore();
+      K.rect(-10, -150, 150, 80, body, { lift: 7, key: 'lim2' });
+      K.poly([[140, -150], [330, -140], [330, -72], [140, -72]], '#26262e', { lift: 6, key: 'lim3' }); for (let k = 0; k < 6; k++) { c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(170 + k * 24, -132, 8, 50); }
+      K.rect(320, -150, 18, 82, '#c9a25a', { lift: 3, key: 'limrad' }); K.ellipse(338, -124, 20, 20, '#c9a25a', { lift: 3 }); K.ellipse(340, -124, 14, 14, '#f6e0a0', { lift: 1 });
+      K.rect(-300, -72, 640, 14, '#2a2a30', { lift: 4, key: 'limrb' });
+      for (const fx of [-170, 200]) K.blob([[fx - 85, -40], [fx - 60, -108], [fx + 60, -108], [fx + 85, -40], [fx + 60, -70], [fx - 60, -70]], body, { lift: 6 });
+      for (const wx of [-170, 200]) { c.save(); c.translate(wx, -40); c.rotate(t * 8); K.ellipse(0, 0, 58, 58, '#1a1614', { lift: 4 }); K.ellipse(0, 0, 30, 30, '#c9b27a', { lift: 1 }); for (let k = 0; k < 6; k++) { c.rotate(Math.PI / 3); c.fillStyle = '#3a3028'; c.fillRect(-3, 0, 6, 28); } c.restore(); }
       c.restore();
     });
   };
