@@ -562,3 +562,68 @@
   E.flash = (x, y, k, sc = 1) => { if (k <= 0) return; const c = C(); c.save(); c.translate(x, y); c.scale(sc * k, sc * k); c.globalAlpha = Math.min(1, k * 1.5); const pts = []; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r = i % 2 ? 26 : 70; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
     K.poly(pts, '#ffe08a', { lift: 0, shadow: 0 }); K.ellipse(0, 0, 22, 22, '#fffbe8', { shadow: 0 }); c.restore(); S.glow(x, y, 400 * k, 'rgba(255,220,140,A)', .8 * k); };
 })();
+
+// ================= chapter V sets =================
+(function () {
+  const W = 1920, H = 1080, { seg, ease, lerp } = K, C = () => K.ctx();
+  // paper flame; h: height, k: 0..1 strength
+  E.flame = (x, y, h, t, k = 1, seed = 0) => { if (k <= 0) return; const c = C(); c.save(); c.translate(x, y); c.globalAlpha = Math.min(1, k * 2);
+    [['#e8642a', 1], ['#f2a03a', .72], ['#ffe08a', .42]].forEach(([col, s], j) => { const hh = h * s * k * (1 + .12 * Math.sin(t * 11 + seed + j)), ww = h * .34 * s;
+      K.poly([[-ww, 0], [-ww * .8, -hh * .4], [-ww * .2 + Math.sin(t * 9 + seed) * ww * .3, -hh], [ww * .5, -hh * .55], [ww, 0]], col, { shadow: 0, smooth: true, lift: 0, texture: false }); });
+    c.restore(); };
+  // the little saint card; burn: 0..1 burned away from the top
+  E.saintCard = (x, y, sc, rot, t, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc); const b = o.burn || 0;
+    c.save(); c.beginPath(); c.rect(-90, -130 + b * 260, 180, 260); c.clip();
+    K.rect(-90, -130, 180, 260, '#efe3c0', { lift: 5, key: 'sc' }); K.rect(-74, -114, 148, 196, '#d9c9a0', { lift: 0, shadow: 0, key: 'scp' });
+    K.ellipse(0, -60, 50, 12, '#e8c860', { shadow: 0, texture: false }); K.ellipse(0, -40, 26, 30, '#e0b890', { lift: 1 }); K.ellipse(0, -52, 27, 14, '#5a3a22', { lift: 0, shadow: 0 });
+    K.poly([[-36, -12], [36, -12], [52, 78], [-52, 78]], '#6a4a30', { lift: 1, key: 'scr' }); K.rect(-6, 0, 12, 60, '#efe3c0', { lift: 0, shadow: 0, key: 'scl' });
+    S.text('S. ANTONIO', 0, 104, { font: S.font(18, 'type'), col: '#5a4a30' });
+    if (o.blood) { c.save(); c.globalAlpha = Math.min(1, o.blood * 1.5); K.blob([[-14, 20], [10, 12], [22, 34], [4, 50], [-18, 40]], '#8a1010', { shadow: 0 }); c.restore(); }
+    c.restore();
+    if (b > 0 && b < 1) { const ey = -130 + b * 260; c.fillStyle = '#2a1a10'; c.fillRect(-90, ey - 4, 180, 8); for (let i = 0; i < 5; i++) E.flame(-70 + i * 35, ey, 70 + 30 * Math.sin(t * 5 + i), t, 1, i * 2); }
+    c.restore(); };
+  // the back room in Brooklyn: long table, candles, the three objects; o.men: draw seated men behind
+  E.ritual = (cam, t, o = {}) => { S.fill('#120c0a');
+    S.layer(cam, .7, () => { S.wallpaper(['#3a2622', '#33211d'], 90, -900, 4200); K.rect(-900, 640, 4200, 500, '#24170f', { lift: 4, key: 'rwain' });
+      K.rect(860, 120, 200, 260, '#7a5a2a', { lift: 6, key: 'rmad' }); K.rect(880, 140, 160, 220, '#c9a25a', { lift: 1, key: 'rmad2' }); K.ellipse(960, 200, 26, 30, '#d2a882', { lift: 1 }); K.poly([[920, 230], [1000, 230], [1020, 350], [900, 350]], '#2f4a7a', { lift: 1, key: 'rmad3' }); K.ellipse(960, 166, 40, 12, '#e8c860', { lift: 0, texture: false });
+      E.flame(960, 410, 30, t, .8, 3); K.rect(950, 410, 20, 40, '#d9c9a0', { lift: 2, key: 'vot' }); });
+    S.layer(cam, 1, () => {
+      if (o.men) o.men();
+      K.rect(-300, 700, 2520, 70, '#efe8d6', { lift: 10, key: 'rtab' }); K.poly([[-300, 770], [2220, 770], [2260, 1160], [-340, 1160]], '#e4dcc6', { lift: 6, key: 'rtab2' });
+      const c = C(); c.strokeStyle = 'rgba(120,100,80,.25)'; c.lineWidth = 3; for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(-200 + i * 210, 772); c.lineTo(-210 + i * 214, 1160); c.stroke(); }
+      for (const cx of [200, 1720]) { K.rect(cx - 14, 560, 28, 140, '#efe8d6', { lift: 4, key: 'cnd' + cx }); K.rect(cx - 40, 690, 80, 16, '#c9a25a', { lift: 3, key: 'cndb' + cx }); E.flame(cx, 560, 60, t, 1, cx); }
+      if (o.objects !== false) { // gun, knife, saint card
+        c.save(); c.translate(620, 735); c.rotate(-.06); K.poly([[-120, -20], [70, -20], [70, 6], [-40, 6], [-60, 50], [-100, 50], [-90, 6], [-120, 6]], '#1e1e22', { lift: 5, key: 'rgun' }); K.ellipse(-20, 2, 22, 14, '#1e1e22', { lift: 3 }); K.rect(-118, -26, 10, 8, '#1e1e22', { lift: 1, key: 'rgs' }); c.restore();
+        c.save(); c.translate(1300, 735); c.rotate(.05); K.poly([[-20, -10], [170, -2], [190, 4], [-20, 14]], '#b8bcc4', { lift: 4, key: 'rkn' }); K.line([[0, 2], [170, 2]], '#e4e8ee', 3); K.rect(-120, -12, 100, 28, '#4a2e1c', { lift: 4, key: 'rkh' }); c.restore();
+        if (o.card !== false) E.saintCard(960, 735, .42, -.02, t, { blood: o.blood || 0 }); }
+      if (o.front) o.front(); });
+    S.glow(960, 640, 1100, 'rgba(255,170,90,A)', .7); S.grade({ vig: 'rgba(0,0,0,.7)' }); };
+  // the made-man pyramid
+  E.pyramid = (cam, t, u, o = {}) => { S.fill('#2a221c'); S.layer(cam, 1, () => { K.rect(160, 60, 1600, 960, '#e9dcc0', { lift: 10, key: 'pyb' });
+    const rows = [['THE BOSS', 1], ['UNDERBOSS · CONSIGLIERE', 2], ['CAPOREGIMES', 4], ['SOLDIERS', 8]];
+    rows.forEach(([name, n], j) => { const k = seg(u, j * .35, j * .35 + .5); if (k <= 0) return; const y = 180 + j * 200, w = 260 + j * 300; const c = C(); c.save(); c.globalAlpha = k; c.translate(0, (1 - k) * -40);
+      K.rect(960 - w / 2, y, w, 130, j === 3 ? '#cfc2a2' : '#ddd0b0', { lift: 6, key: 'pyr' + j }); S.text(name, 960, y + 30, { font: S.font(28, 'type'), col: '#3a2a1a' });
+      for (let i = 0; i < n; i++) { const px = 960 - w / 2 + (i + .5) * w / n; if (j === 3 && i === 5 && o.you) continue; c.save(); c.translate(px, y + 92); K.ellipse(0, -8, 16, 18, '#4a3a2a', { lift: 1 }); K.poly([[-24, 30], [24, 30], [18, 6], [-18, 6]], '#4a3a2a', { lift: 1, key: 'pyp' }); c.restore(); }
+      c.restore(); });
+    if (o.you) { const k = o.you; const tx = 960 - 1160 / 2 + 5.5 * 1160 / 8, ty = 780 + 92; const x = lerp(1600, tx, ease(k)), y = lerp(1000, ty, ease(k)); const c = C(); c.save(); c.translate(x, y); c.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); K.ellipse(0, -8, 16, 18, '#a8241c', { lift: 4 }); K.poly([[-24, 30], [24, 30], [18, 6], [-18, 6]], '#a8241c', { lift: 4, key: 'pyy' }); c.restore(); if (k >= 1) S.text('YOU', tx, ty + 64, { font: S.font(26), col: '#a8241c' }); }
+    if (o.shield) { const k = o.shield; const c = C(); c.save(); c.globalAlpha = k; const tx = 960 - 1160 / 2 + 5.5 * 1160 / 8, ty = 860; c.strokeStyle = '#a8241c'; c.lineWidth = 6; c.setLineDash([16, 10]); c.beginPath(); c.ellipse(tx, ty, 70 + 10 * Math.sin(t * 3), 70 + 10 * Math.sin(t * 3), 0, 0, 7); c.stroke(); c.restore(); } }); };
+  // a candlestick telephone, ringing
+  E.phone = (x, y, sc, t, ring) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc); const sh = ring ? Math.sin(t * 60) * 4 * ring : 0; c.translate(sh, 0);
+    K.ellipse(0, 0, 90, 26, '#1a1a1a', { lift: 5 }); K.rect(-14, -300, 28, 300, '#1a1a1a', { lift: 4, key: 'phs' }); K.ellipse(0, -310, 50, 30, '#1a1a1a', { lift: 4 }); K.ellipse(0, -318, 34, 16, '#3a3a3a', { lift: 1 });
+    K.rect(60, -240, 40, 110, '#1a1a1a', { lift: 4, key: 'phr' }); K.ellipse(80, -240, 32, 22, '#1a1a1a', { lift: 4 }); K.curveLine([80, -130], [200, 40], [60, 20], '#1a1a1a', 6);
+    if (ring) for (let i = 0; i < 3; i++) { const r = 90 + i * 50 + (t * 120) % 50; c.save(); c.globalAlpha = ring * .6 * (1 - i / 3); c.strokeStyle = '#a8241c'; c.lineWidth = 6; c.beginPath(); c.arc(0, -300, r, -2.4, -.7); c.stroke(); c.restore(); }
+    c.restore(); };
+  // the feast until dawn: same back room, food on the table, a window going from night to dawn
+  E.feast = (cam, t, o = {}) => { S.fill('#120c0a'); const dawn = o.dawn || 0;
+    S.layer(cam, .7, () => { S.wallpaper(['#4a2e26', '#42281f'], 90, -900, 4200); K.rect(-900, 640, 4200, 500, '#2a1a12', { lift: 4, key: 'fwain' });
+      K.rect(1300, 120, 420, 440, '#4a3a2a', { lift: 6, key: 'fwin' }); const c = C(); const g = c.createLinearGradient(0, 140, 0, 540); g.addColorStop(0, `rgb(${lerp(20, 120, dawn)},${lerp(28, 110, dawn)},${lerp(56, 150, dawn)})`); g.addColorStop(1, `rgb(${lerp(40, 240, dawn)},${lerp(48, 170, dawn)},${lerp(80, 120, dawn)})`); c.fillStyle = g; c.fillRect(1320, 140, 380, 400);
+      c.fillStyle = '#1a1414'; for (let i = 0; i < 6; i++) c.fillRect(1330 + i * 62, 420 - (i * 37) % 90, 50, 130 + (i * 37) % 90); K.rect(1500, 140, 14, 400, '#4a3a2a', { lift: 2, key: 'fwm' }); K.rect(1320, 330, 380, 14, '#4a3a2a', { lift: 2, key: 'fwm2' }); });
+    S.layer(cam, 1, () => { if (o.people) o.people();
+      K.rect(-300, 760, 2520, 60, '#efe8d6', { lift: 10, key: 'ftab' }); K.poly([[-300, 820], [2220, 820], [2260, 1160], [-340, 1160]], '#e4dcc6', { lift: 6, key: 'ftab2' });
+      const r = K.rng(9); for (let i = 0; i < 9; i++) { const x = -200 + i * 270 + r() * 60; if (i % 3 === 0) { K.rect(x, 650, 36, 110, '#3a1a20', { lift: 4, key: 'fb' + i }); K.rect(x + 8, 610, 20, 44, '#3a1a20', { lift: 3, key: 'fbn' + i }); }
+        else if (i % 3 === 1) { K.ellipse(x, 780, 90, 22, '#f4eee0', { lift: 4 }); K.ellipse(x, 770, 60, 18, i % 2 ? '#c8642a' : '#e8c86a', { lift: 3 }); }
+        else { K.ellipse(x, 760, 70, 30, '#d9a85a', { lift: 4 }); K.curveLine([x - 50, 754], [x, 740], [x + 50, 754], '#a8783a', 4); } }
+      for (const gx of [420, 1180, 1660]) { K.poly([[gx - 18, 700], [gx + 18, 700], [gx + 8, 740], [gx - 8, 740]], 'rgba(220,230,240,.5)', { lift: 2, key: 'fgl' }); K.poly([[gx - 14, 712], [gx + 14, 712], [gx + 7, 738], [gx - 7, 738]], '#7a1a24', { lift: 0, shadow: 0, key: 'fwine' }); K.rect(gx - 3, 740, 6, 30, 'rgba(220,230,240,.6)', { lift: 1, key: 'fst' }); }
+      if (o.front) o.front(); });
+    S.glow(960, 600, 1100, 'rgba(255,170,90,A)', .6 * (1 - dawn * .5)); S.grade({ vig: 'rgba(0,0,0,.55)' }); };
+})();
