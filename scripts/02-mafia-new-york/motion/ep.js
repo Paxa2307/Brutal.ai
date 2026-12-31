@@ -713,6 +713,7 @@
   E.boardroom = (cam, t, u, o = {}) => { S.fill('#1a1614'); S.layer(cam, .7, () => { S.wallpaper(['#3a3430', '#35302c'], 110, -900, 4200); K.rect(-900, 640, 4200, 500, '#2a201a', { lift: 3, key: 'brw' }); });
     S.layer(cam, 1, () => { const seats = o.seats || []; const tl = 'NY · NY · NY · NY · NY · CHICAGO · BUFFALO'.split(' · ');
       if (o.head) K.character(o.head, 960, 700, { time: t, expr: 'smug', turn: 0, scale: .6, look: [0, .2] });
+      if (o.headFn) o.headFn();
       seats.forEach((ch, i) => { const sd = i % 2 ? 1 : -1, row = Math.floor(i / 2), x = 960 + sd * (260 + row * 120), y = 700 + row * 110, s = .8 + row * .15; const vote = o.vote ? seg(u, o.vote + i * .12, o.vote + i * .12 + .35) : 0;
         K.character(ch, x, y + 300 * s, { time: t, expr: 'cold', turn: -sd * .55, scale: s, look: [-sd, 0], pose: { sh: [.5, .5], el: [-1.2, -1.2] } }); });
       K.poly([[700, 600], [1220, 600], [1520, 1100], [400, 1100]], '#4a2e1c', { lift: 10, key: 'brt' }); K.poly([[720, 604], [1200, 604], [1490, 1090], [430, 1090]], '#5a3a24', { lift: 0, shadow: 0, key: 'brt2' });
@@ -835,4 +836,37 @@
     for (let s = 0; s < 8; s++) K.rect(-s * 70, -s * 60, 300, 60, '#6a4630', { lift: 4, key: 'stc' + s });
     if (kid) kid();
     K.line([[200, -20], [-300, -470]], '#4a2e1c', 18); for (let s = 0; s < 8; s++) K.rect(170 - s * 70, -60 - s * 60, 12, 120, '#4a2e1c', { lift: 3, key: 'stb' + s }); c.restore(); };
+})();
+
+// ================= chapter X sets =================
+(function () {
+  const { seg, ease, lerp } = K, C = () => K.ctx(), G0 = 900;
+  // a framed snapshot with a label; draw(): content in a 520x380 box
+  E.snap = (x, y, k, rot, label, draw) => { if (k <= 0) return; const c = C(); c.save(); c.globalAlpha = Math.min(1, k * 2); c.translate(x, y + (1 - ease(k)) * 80); c.rotate(rot);
+    K.rect(-290, -230, 580, 500, '#f4ecd8', { lift: 12, key: 'snapf' }); c.save(); c.beginPath(); c.rect(-260, -200, 520, 380); c.clip(); c.translate(-260, -200); draw(); c.restore(); S.text(label, 0, 222, { font: S.font(30, 'type'), col: '#2a2018' }); c.restore(); };
+  // a bouquet of flowers with a card
+  E.bouquet = (x, y, sc, card) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc); for (let i = 0; i < 7; i++) K.line([[0, 120], [-90 + i * 30, -40]], '#3a6a2a', 6);
+    const r = K.rng(31); for (let i = 0; i < 11; i++) { const fx = -110 + r() * 220, fy = -110 + r() * 100; const col = ['#c94b3a', '#e8a8b8', '#f2e0a0', '#efeadc'][i % 4]; for (let p = 0; p < 5; p++) K.ellipse(fx + Math.cos(p * 1.26) * 16, fy + Math.sin(p * 1.26) * 16, 14, 14, col, { lift: 3 }); K.ellipse(fx, fy, 9, 9, '#c9a25a', { lift: 2 }); }
+    K.poly([[-80, 40], [80, 40], [30, 160], [-30, 160]], '#efe6d0', { lift: 5, key: 'bqw' }); if (card) { c.save(); c.translate(110, 60); c.rotate(.2); K.rect(-70, -40, 140, 80, '#ffffff', { lift: 4, key: 'bqc' }); S.text(card, 0, 2, { font: S.font(20, 'type'), col: '#3a2a1a' }); c.restore(); } c.restore(); };
+  // a roulette wheel
+  E.roulette = (x, y, sc, t) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, 1 * sc * .45); K.ellipse(0, 0, 200, 200, '#4a2e1c', { lift: 8 }); c.rotate(t * 1.5); for (let i = 0; i < 18; i++) { c.save(); c.rotate(i / 18 * 6.283); c.fillStyle = i === 0 ? '#2e6a2a' : i % 2 ? '#a8241c' : '#1a1a1a'; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 170, 0, 6.283 / 18); c.closePath(); c.fill(); c.restore(); } K.ellipse(0, 0, 60, 60, '#c9a25a', { lift: 4 }); c.restore(); };
+  // a mortarboard cap
+  E.mortar = (x, y, sc, rot = 0) => { const c = C(); c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc); K.rect(-50, -10, 100, 40, '#151418', { lift: 3, key: 'mtb' }); K.poly([[-110, -14], [0, -54], [110, -14], [0, 26]], '#1d1c20', { lift: 5, key: 'mtt' }); K.line([[0, -14], [70, 20], [72, 60]], '#c9a25a', 4); c.restore(); };
+  // a family dinner table (front layer), with plates and bread
+  E.dinner = (y = 860) => { K.rect(360, y, 1200, 46, '#7a4a2a', { lift: 10, key: 'dnt' }); K.rect(380, y + 46, 1160, 300, '#efe6d0', { lift: 6, key: 'dntc' }); for (let q = 0; q < 12; q++) { const c = C(); c.fillStyle = 'rgba(201,75,58,.35)'; c.fillRect(390 + q * 96, y + 50, 40, 290); }
+    for (const px of [560, 960, 1360]) { K.ellipse(px, y + 6, 80, 18, '#f8f4ea', { lift: 3 }); K.ellipse(px, y + 2, 50, 10, '#c94b3a', { lift: 1 }); } K.ellipse(760, y - 6, 60, 26, '#c98a4b', { lift: 4 }); K.rect(1150, y - 90, 30, 90, '#3a5a3a', { lift: 4, key: 'dnb' }); };
+})();
+(function () {
+  const { seg, ease, lerp } = K, C = () => K.ctx();
+  // empty high-backed chair (boardroom head)
+  E.chair = (x, y, sc, glow) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc); if (glow) S.glow(0, -120, 300, 'rgba(255,220,140,A)', glow, 'screen'); K.poly([[-80, -40], [80, -40], [70, -300], [40, -330], [-40, -330], [-70, -300]], '#5a2a22', { lift: 6, key: 'hcb' }); K.poly([[-60, -60], [60, -60], [52, -290], [-52, -290]], '#8a3a2e', { lift: 1, key: 'hcb2' }); for (let i = 0; i < 6; i++) K.ellipse(-50 + i * 20, -296, 5, 5, '#c9a25a', { lift: 1 }); K.rect(-96, -50, 192, 44, '#4a2218', { lift: 6, key: 'hcs' }); K.rect(-90, -6, 16, 60, '#3a1a10', { lift: 4, key: 'hcl1' }); K.rect(74, -6, 16, 60, '#3a1a10', { lift: 4, key: 'hcl2' }); c.restore(); };
+  // the Senate committee room
+  E.senate = (cam, t, o = {}) => { S.fill('#2a2420'); S.layer(cam, .7, () => { K.rect(-600, -400, 3100, 1500, '#5a4a3a', { lift: 0, shadow: 0, key: 'snw' }); for (let i = 0; i < 10; i++) K.rect(-560 + i * 320, -200, 40, 900, '#4a3a2c', { lift: 3, key: 'snc' + i });
+      K.rect(460, 60, 1000, 110, '#efe6d0', { lift: 6, key: 'snb' }); S.text('SENATE CRIME COMMITTEE', 960, 118, { font: S.font(52, 'serif', 900), col: '#3a2a1a' });
+      for (let i = 0; i < 4; i++) K.character(CAST.senator.hair && { ...CAST.senator, hair: [K.HAIR.bald, K.HAIR.grey, K.HAIR.slick, K.HAIR.grey][i], hairCol: ['#c9c4bc', '#c9c4bc', '#3a2a1c', '#a8a29a'][i], moustache: i === 2 ? 1 : 0 }, 520 + i * 300, 660, { time: t, expr: i === 1 ? 'angry' : 'cold', turn: 0, scale: .7, look: [0, .3], talk: o.talk === i ? Math.abs(Math.sin(t * 9)) * .5 : 0 });
+      K.rect(300, 520, 1320, 60, '#4a2e1c', { lift: 8, key: 'snt' }); K.rect(320, 580, 1280, 200, '#3a2214', { lift: 6, key: 'snt2' }); for (let i = 0; i < 4; i++) { K.rect(514 + i * 300, 460, 12, 60, '#2a2a2a', { lift: 3, key: 'snm' }); K.ellipse(520 + i * 300, 452, 16, 22, '#3a3a3a', { lift: 3 }); } });
+    S.layer(cam, 1, () => { for (const [x, r] of [[180, .25], [1740, -.25]]) { const c = C(); c.save(); c.translate(x, 860); K.line([[0, 0], [-70, 220]], '#2a2a2a', 8); K.line([[0, 0], [70, 220]], '#2a2a2a', 8); K.line([[0, 0], [0, 220]], '#2a2a2a', 8); c.rotate(r); K.rect(-90, -110, 180, 120, '#2a2a2e', { lift: 6, key: 'tvcam' }); K.ellipse(r > 0 ? 100 : -100, -50, 34, 34, '#111', { lift: 4 }); K.ellipse(r > 0 ? 100 : -100, -50, 18, 18, '#3a4a6a', { lift: 1 }); S.text('TV', 0, -46, { font: S.font(26, 'type'), col: '#efe6d0' }); c.restore(); }
+      if (o.front) o.front(); }); S.glow(960, 300, 900, 'rgba(255,240,210,A)', .5); };
+  // a crowd of the backs of heads, watching (silhouettes)
+  E.watchers = (n = 7, y = 1060, seed = 4) => { const r = K.rng(seed); for (let i = 0; i < n; i++) { const px = 120 + i * (1680 / (n - 1)) + r() * 50, s = .85 + r() * .35; const c = C(); c.save(); c.translate(px, y); c.scale(s, s); K.blob([[-150, 120], [-130, -60], [-60, -120], [60, -120], [130, -60], [150, 120]], '#14100e', { lift: 6 }); K.ellipse(0, -190, 70, 80, '#1a1512', { lift: 5 }); if (i % 3 !== 1) { K.ellipse(0, -240, 120, 22, '#100c0a', { lift: 4 }); K.ellipse(0, -270, 70, 46, '#100c0a', { lift: 4 }); } c.restore(); } };
 })();

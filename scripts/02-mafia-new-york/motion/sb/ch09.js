@@ -106,7 +106,7 @@
     // the board: Patsy, Dutch, the younger Russo
     { id: 'board', at: 'That year, Patsy', tr: 'wipe', draw(u, D, t) {
         const t0 = T('That year, Patsy'), tp = T('is found in the East River'), td = T('Dutch dies in Sing Sing'), tr = T('The younger Russo cousin');
-        const cards = Object.fromEntries(E.TEN.map(id => [id, { at: -9 }])); cards.mikey9.mark = 'x'; cards.mikey9.markAt = -9;
+        const cards = Object.fromEntries(E.TEN.map(id => [id, { at: -9 }])); cards.mikey9.mark = 'x'; cards.mikey9.markAt = -9; cards.nicky9.mark = 'x'; cards.nicky9.markAt = -9;
         cards.nicky9.fx = cards.joe9.fx = () => S.stamp('TRUCKS', 0, 50, 1, { size: 30 }); cards.benny9.fx = () => S.stamp('BOOKS', 0, 50, 1, { size: 30 }); cards.sal9.fx = () => S.stamp('POLICE', 0, 50, 1, { size: 30, col: '#1f2c4a' });
         cards.patsy9.mark = 'x'; cards.patsy9.markAt = tp; cards.patsy9.fx = () => S.stamp('RIVER', 0, 50, seg(t, tp + .3, tp + .7), { size: 30, col: '#1f3a5a' });
         cards.dutch9.mark = 'x'; cards.dutch9.markAt = td; cards.dutch9.fx = () => S.stamp('SING SING', 0, 50, seg(t, td + .3, td + .7), { size: 26, col: '#3a3a3a' });
