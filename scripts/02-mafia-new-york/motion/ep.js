@@ -1,0 +1,442 @@
+// Episode-specific sets for "Born Poor in 1920s New York"
+(function () {
+  const W = 1920, H = 1080, { seg, ease, lerp } = K;
+  const C = () => K.ctx();
+  const off = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const MAIN = () => document.getElementById('c').getContext('2d');
+  window.E = {};
+
+  // Senate hearing on a 1951 TV: grey table, microphones, the witness's hands only
+  E.hearingHands = (t, o = {}) => {
+    const ctx = C(); const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5a5a58'); g.addColorStop(1, '#262624'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    K.rect(-100, 0, 700, 560, '#6a6a66', { lift: 0, shadow: 0, key: 'hpan' }); K.rect(1300, 0, 800, 560, '#6a6a66', { lift: 0, shadow: 0, key: 'hpan2' });
+    K.rect(-200, 560, 2400, 700, '#9a9a92', { lift: 10, key: 'htab' });
+    K.rect(260, 640, 380, 260, '#e8e8e0', { lift: 3, key: 'hpaper', shadow: .2 }); for (let l = 0; l < 7; l++) { ctx.fillStyle = 'rgba(40,40,40,.35)'; ctx.fillRect(290, 680 + l * 30, 300 - l * 13 % 70, 8); }
+    for (const mx of [820, 1110]) { K.rect(mx - 8, 380, 16, 200, '#2e2e2e', { lift: 3, key: 'mst' + mx }); K.ellipse(mx, 360, 46, 62, '#3a3a3a', { lift: 5 }); K.ellipse(mx, 590, 70, 18, '#2a2a2a', { lift: 3 }); }
+    K.rect(1380, 640, 160, 60, '#d8d8d0', { lift: 3, key: 'hplate' }); S.text('WITNESS', 1460, 670, { font: S.font(24, 'type'), col: '#2a2a2a' });
+    const skin = '#d6cdc0', sleeve = '#1e1e22', cuff = '#f0f0ea';
+    const pen = o.pen ?? 1;
+    // left hand turns a pen, right hand drums
+    K.bigHand(760, 930, 1.35, .32 + .05 * Math.sin(t * 1.3), { skin, sleeve, cuff, pose: 'pinch', thumbSide: 'r', hold: pen ? () => { const ctx2 = C(); ctx2.save(); ctx2.translate(-20, -70); ctx2.rotate(t * 1.6); K.rect(-8, -110, 16, 220, '#1d1d1d', { lift: 3, key: 'pen' }); K.rect(-9, -116, 18, 30, '#c9b27a', { lift: 2, key: 'penc' }); ctx2.restore(); } : null });
+    K.bigHand(1180, 950, 1.35, -.3, { skin, sleeve, cuff, pose: 'flat', drum: o.drum ?? 1, time: t, flip: true, ring: 1 });
+  };
+  // a 1951 television cabinet; content() draws into a 640x480 offscreen canvas
+  const tvOff = off(640, 480);
+  E.tvFrame = (t, content) => { // render content once per frame into the tv canvas
+    const g = tvOff.getContext('2d'); S.use(g); g.setTransform(640 / W, 0, 0, 480 / H, 0, 0); content(t); g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 0; y < 480; y += 4) g.fillRect(0, y, 640, 2);
+    g.fillStyle = `rgba(255,255,255,${.015 + .015 * Math.sin(t * 40)})`; g.fillRect(0, 0, 640, 480);
+    S.use(MAIN()); return tvOff;
+  };
+  E.tv = (x, y, sc, img) => { // draw a cabinet with the current tv image; screen 400x300 at scale 1
+    const ctx = C(); ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+    K.rect(-300, -240, 600, 470, '#6a4a30', { lift: 10, key: 'tvc' }); K.rect(-280, -222, 600 - 40, 430, '#5a3e28', { lift: 0, shadow: .2, key: 'tvc2' });
+    ctx.save(); const r = 40; ctx.beginPath(); ctx.moveTo(-200 + r, -200); ctx.arcTo(200, -200, 200, 100, r); ctx.arcTo(200, 100, -200, 100, r); ctx.arcTo(-200, 100, -200, -200, r); ctx.arcTo(-200, -200, 200, -200, r); ctx.closePath();
+    ctx.fillStyle = '#111'; ctx.fill(); ctx.clip(); ctx.drawImage(img, -200, -200, 400, 300);
+    const gl = ctx.createRadialGradient(0, -50, 20, 0, -50, 260); gl.addColorStop(0, 'rgba(255,255,255,.12)'); gl.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = gl; ctx.fillRect(-200, -200, 400, 300); ctx.restore();
+    for (const kx of [-120, 0, 120]) K.ellipse(kx, 165, 22, 22, '#c9a25a', { lift: 3 });
+    K.rect(-240, 230, 30, 60, '#4a3020', { lift: 3, key: 'tvl1' }); K.rect(210, 230, 30, 60, '#4a3020', { lift: 3, key: 'tvl2' });
+    ctx.restore();
+  };
+  // a 1951 bar: shelves of bottles, counter, patrons seen from behind (hat + shoulders silhouettes)
+  E.bar = (t, img) => {
+    const ctx = C(); S.fill('#2a1e1a'); S.wallpaper(['#4a3028', '#523530'], 100);
+    for (const sy of [330, 520]) { K.rect(-100, sy, 2200, 20, '#3a2618', { lift: 4, key: 'bsh' + sy }); const r = K.rng(sy); for (let i = 0; i < 26; i++) { const bx = -60 + i * 80 + r() * 20, bh = 70 + r() * 60; K.rect(bx, sy - bh, 34, bh, ['#3a6a4a', '#7a4a2a', '#c9a25a', '#5a3a5a', '#2a4a3a'][i % 5], { lift: 3, key: `bt${sy}_${i}` }); } }
+    S.glow(960, 330, 750, 'rgba(190,210,255,A)', .45, 'screen');
+    E.tv(960, 330, 1, img);
+    K.rect(-100, 760, 2200, 70, '#5a3a24', { lift: 10, key: 'bctr' }); K.rect(-100, 820, 2200, 400, '#4a2e1c', { lift: 6, key: 'bctr2' });
+    const r = K.rng(9); for (let i = 0; i < 6; i++) { const px = 140 + i * 330 + r() * 60, s = .9 + r() * .3; ctx.save(); ctx.translate(px, 1000); ctx.scale(s, s);
+      K.blob([[-150, 120], [-130, -60], [-60, -120], [60, -120], [130, -60], [150, 120]], '#14100e', { lift: 6 }); K.ellipse(0, -190, 70, 80, '#1a1512', { lift: 5 });
+      if (i % 3 !== 1) { K.ellipse(0, -240, 120, 22, '#100c0a', { lift: 4 }); K.ellipse(0, -270, 70, 46, '#100c0a', { lift: 4 }); } ctx.restore(); }
+  };
+  // tv static that turns into snow; k: 0..1
+  E.static = (t, k, seed = 1) => { const ctx = C(); const r = K.rng(Math.floor(t * 60) + seed); ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#3a3a3a'; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 2500; i++) { const v = Math.floor(r() * 255); ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(r() * W, r() * H, 4 + r() * 6, 3); } ctx.restore(); };
+
+  // Nino at the corner with papers (cold open / chapter I). o.left: papers left; o.shout
+  E.newsboy = (t, o = {}) => {
+    const G0 = S.GROUND, sh = o.shout ? o.shout.find(([a, b]) => t >= a && t <= b) : null, k = sh ? (t - sh[0]) / (sh[1] - sh[0]) : 0;
+    K.rect(1180, G0 - 46, 120, 46, '#efe6d0', { lift: 4, key: 'stack' }); K.line([[1182, G0 - 30], [1298, G0 - 30]], '#b7ab92', 2);
+    S.text((o.left ?? 12) + ' left', 1240, G0 - 14, { font: S.font(30) });
+    const wave = Math.sin(t * 5) * .12;
+    K.character(CAST.nino9, o.x ?? 1000, G0 + 8, { time: t, expr: sh ? 'shout' : (o.expr || 'happy'), turn: .25, scale: 1.25, pose: { sh: [.15, 2.25 + wave], el: [.35, .45 - wave] }, hold: [null, K.newspaper(o.head || 'WAR!', o.sub || 'EUROPE', '900 16px "Playfair Display"', '900 21px "Playfair Display"')] });
+    if (sh) E.bubble(760, G0 - 560, o.cry || 'EXTRA!', k);
+    const bp = (t % 2.2) / 2.2; const ctx = C(); ctx.save(); ctx.globalAlpha = .5 * (1 - bp); K.ellipse((o.x ?? 1000) + 75 + bp * 70, G0 - 255 - bp * 50, 16 + bp * 26, 10 + bp * 16, '#f4f1ea', { shadow: 0 }); ctx.restore();
+  };
+  E.bubble = (x, y, txt, k, o = {}) => { if (k <= 0) return; const ctx = C(); ctx.save(); ctx.translate(x, y); const s = ease(Math.min(1, k * 3)) * (1 + .06 * Math.sin(k * 20)) * (o.scale || 1); ctx.scale(s, s); ctx.rotate(o.rot ?? -.06);
+    ctx.font = S.font(o.size || 64); const w = Math.max(240, ctx.measureText(txt).width + 70);
+    K.poly([[-w / 2, -60], [w / 2 + 10, -70], [w / 2 + 20, 50], [-10, 46], [-60, 100], [-40, 48], [-w / 2 - 10, 55]], '#fbf5e6', { lift: 6, key: 'bub' + w.toFixed(0) });
+    S.text(txt, 4, -6, { font: S.font(o.size || 64), col: o.col || '#a8241c' }); ctx.restore(); };
+})();
+
+// ================= chapter I sets =================
+(function () {
+  const W = 1920, H = 1080, { seg, ease, lerp } = K, C = () => K.ctx(), G0 = 900;
+  // tenement cut-away: a doll's-house section of 6 floors, families in every room, a queue at each floor's toilet
+  E.cutaway = (cam, t, o = {}) => {
+    S.sky('#2f3e5c', '#6c6a80');
+    S.layer(cam, .3, () => { S.tenement(-700, 600, 1500, '#5a4a4e', 31, t, { lit: .5, laundry: false }); S.tenement(1900, 700, 1500, '#5e4a44', 33, t, { lit: .5, laundry: false }); });
+    S.layer(cam, 1, () => {
+      const x0 = 160, fw = 1600, fh = 190, floors = 6;
+      K.rect(x0 - 30, G0 - floors * fh - 40, fw + 60, floors * fh + 60, '#6d4a3c', { lift: 10, key: 'cutw' });
+      const walls = ['#c9b28c', '#a8b8a0', '#c9a0a0', '#b0a8c0', '#d0c090', '#a0b8c0'];
+      for (let f = 0; f < floors; f++) {
+        const fy = G0 - (f + 1) * fh;
+        for (let r = 0; r < 4; r++) {
+          const rx = x0 + r * 330 + 10, seed = f * 10 + r;
+          K.rect(rx, fy + 10, 320, fh - 20, walls[(f + r) % 6], { lift: 2, shadow: .2, key: `rm${f}_${r}` });
+          K.rect(rx + 120, fy + 30, 70, 80, '#2f3e5c', { lift: 1, shadow: .2, key: `rw${f}_${r}` });
+          const n = 2 + (seed % 3);
+          for (let p = 0; p < n; p++) { const ch = S.person(seed * 5 + p, { age: p === n - 1 && seed % 2 ? 8 : undefined }); K.character(ch, rx + 50 + p * 95, fy + fh - 12, { time: t + p, expr: ['tired', 'neutral', 'worried', 'happy'][(seed + p) % 4], scale: .36, turn: (p % 2 ? -.3 : .3) }); }
+          if (r === 1) { K.rect(rx + 230, fy + 120, 70, 50, '#7a573e', { lift: 2, key: `tb${f}` }); }
+        }
+        // the hallway toilet with a queue
+        const hx = x0 + 4 * 330 + 10; K.rect(hx, fy + 10, 250, fh - 20, '#8a7a62', { lift: 2, shadow: .2, key: `hl${f}` });
+        K.rect(hx + 170, fy + 30, 66, fh - 40, '#5a3e2e', { lift: 3, key: `wc${f}` }); S.text('WC', hx + 203, fy + 60, { font: S.font(20, 'type'), col: '#efe3c8' });
+        for (let q = 0; q < 3; q++) K.character(S.person(900 + f * 7 + q), hx + 30 + q * 50, fy + fh - 12, { time: t + q, expr: q === 0 ? 'worried' : 'tired', scale: .32, turn: .6 });
+        K.rect(x0 - 30, fy - 8, fw + 60, 18, '#4a3428', { lift: 4, key: `fl${f}` });
+      }
+      S.ground({ walk: '#8a8078', street: '#9a9088' });
+    });
+  };
+  // Ellis Island: ship hull, gangway, the parents coming down with one suitcase and a sack of flour
+  E.ellis = (cam, t, o = {}) => {
+    S.sky('#a9b8c4', '#e8dcc4');
+    S.layer(cam, .1, () => { // the Statue of Liberty far away, green paper
+      const x = 1550, y = 640; K.rect(x - 40, y - 40, 80, 200, '#7fa596', { lift: 3, key: 'lib1' }); K.poly([[x - 30, y - 40], [x + 30, y - 40], [x + 20, y - 160], [x - 20, y - 160]], '#8fb5a6', { lift: 3, key: 'lib2' });
+      K.ellipse(x, y - 180, 18, 22, '#8fb5a6', { lift: 2 }); K.rect(x + 14, y - 260, 10, 90, '#8fb5a6', { lift: 2, key: 'lib3' }); K.poly([[x + 8, y - 270], [x + 30, y - 270], [x + 19, y - 300]], '#e8c860', { lift: 2, key: 'lib4' });
+      K.rect(x - 120, y + 150, 240, 60, '#9a9a8a', { lift: 3, key: 'lib5' });
+    });
+    S.layer(cam, .35, () => { for (let i = 0; i < 5; i++) { const yy = 760 + i * 40; ctx2().save(); ctx2().translate(((t * (20 + i * 8)) % 200) - 200, 0); K.rect(-300, yy, 2600, 30, i % 2 ? '#6e8ea4' : '#7e9eb2', { lift: 2, key: 'wv' + i, wob: 6 }); ctx2().restore(); } });
+    S.layer(cam, 1, () => {
+      // ship
+      K.poly([[-600, 360], [1050, 360], [1000, 820], [-600, 820]], '#1f1c1e', { lift: 10, key: 'hull' }); K.rect(-600, 360, 1650, 40, '#8a2a22', { lift: 2, key: 'hullr' });
+      for (let i = 0; i < 12; i++) K.ellipse(-520 + i * 120, 460, 16, 16, '#d9cfa8', { lift: 1 });
+      K.rect(-500, 140, 1200, 220, '#ece4d0', { lift: 8, key: 'sup' }); for (let i = 0; i < 9; i++) K.rect(-460 + i * 130, 200, 70, 60, '#3a4a5a', { lift: 1, key: 'sw' + i });
+      K.rect(80, -160, 140, 300, '#b8322a', { lift: 6, key: 'fun' }); K.rect(80, -160, 140, 50, '#1f1c1e', { lift: 2, key: 'funt' });
+      for (let k = 0; k < 4; k++) { const ph = (t * .25 + k / 4) % 1; const c = C(); c.save(); c.globalAlpha = .5 * (1 - ph); K.ellipse(150 + ph * 300, -200 - ph * 300, 60 + ph * 120, 40 + ph * 80, '#d9d4cc', { shadow: 0 }); c.restore(); }
+      // dock and gangway
+      K.rect(-600, 820, 3200, 400, '#8a7a62', { lift: 6, key: 'dock' }); K.poly([[700, 420], [760, 420], [1500, 830], [1420, 830]], '#6a5040', { lift: 6, key: 'gang' });
+      // crowd of immigrants on the dock
+      for (let i = 0; i < 6; i++) K.character(S.person(300 + i), 1500 + i * 110, 900, { time: t, expr: ['tired', 'worried', 'neutral'][i % 3], scale: .7, turn: -.4 });
+      // the parents walking down the gangway
+      const k = Math.min(1, (o.walk ?? 0)); const px = lerp(800, 1300, k), py = lerp(450, 740, k);
+      const pose = { legs: 'walk', phase: t * 5, sh: [.2, .15], el: [.2, .2] };
+      K.character(CAST.motherY, px - 110, py + 10, { time: t, expr: o.momExpr || 'worried', turn: .35, scale: .95, pose: { ...pose, sh: [.9, .2], el: [-.9, .2] }, hold: [() => { K.blob([[-40, -10], [40, -10], [50, 80], [-50, 80]], '#efe6d0', { lift: 4 }); S.text('FARINA', 0, 40, { font: S.font(16, 'type'), col: '#6a5a4a' }); }, null] });
+      K.character(CAST.fatherY, px + 40, py, { time: t, expr: o.dadExpr || 'cold', turn: .35, scale: 1, pose, hold: [null, () => { K.rect(-50, 20, 100, 70, '#7a4a2a', { lift: 4, key: 'suit' }); K.rect(-14, 6, 28, 18, '#3a2a1a', { lift: 2, key: 'suith' }); }] });
+    });
+  };
+  const ctx2 = C;
+  // uptown: Fifth Avenue, silk hats and an automobile
+  E.uptown = (cam, t, o = {}) => {
+    S.sky('#c8d8e6', '#f4ead6');
+    S.layer(cam, .3, () => { for (let i = 0; i < 6; i++) { const x = -300 + i * 420, h = 600 + (i * 137 % 260); K.rect(x, G0 - h, 360, h, ['#e8e0cc', '#d9d0bc', '#ece6d8'][i % 3], { lift: 7, key: 'up' + i });
+      for (let j = 0; j < Math.floor(h / 90) - 1; j++) for (let c = 0; c < 4; c++) K.rect(x + 30 + c * 82, G0 - h + 40 + j * 90, 40, 56, '#8a9aaa', { lift: 1, shadow: .15, key: `uw${i}_${j}_${c}` });
+      K.rect(x - 10, G0 - h - 20, 380, 26, '#bfb5a0', { lift: 3, key: 'upc' + i }); } });
+    S.layer(cam, 1, () => {
+      S.ground({ walk: '#d9d0c0', street: '#a8a090' });
+      for (let i = 0; i < 4; i++) { const ch = S.person(400 + i, { female: i === 2, age: 40, extra: i === 2 ? { coat: '#7a3a5a' } : { hat: 'tophat', outfit: 'suit', coat: '#1d1b22', moustache: 1 } });
+        K.character(ch, ((200 + i * 480 + t * 70 * (i % 2 ? 1 : -.8)) % 2400 + 2400) % 2400 - 200, G0 + 20, { time: t, expr: i === 1 ? 'smug' : 'neutral', turn: i % 2 ? .5 : -.5, scale: .95, pose: { legs: 'walk', phase: t * 5 + i, sh: [.15, .15], el: [.2, .2] } }); }
+      // automobile
+      const ax = lerp(-700, 2300, ((t * .12) % 1)); const c = C(); c.save(); c.translate(ax, G0 + 150);
+      K.rect(-260, -170, 380, 120, '#1d1d24', { lift: 8, key: 'car1' }); K.rect(-40, -280, 220, 130, '#1d1d24', { lift: 6, key: 'car2' }); K.rect(-20, -260, 170, 90, '#a8b8c8', { lift: 1, key: 'car3' });
+      K.rect(120, -150, 120, 80, '#26262e', { lift: 5, key: 'car4' }); K.ellipse(240, -120, 18, 18, '#f6d98c', { lift: 2 });
+      for (const wx of [-170, 160]) { c.save(); c.translate(wx, -40); c.rotate(t * 8); K.ellipse(0, 0, 58, 58, '#1a1614', { lift: 4 }); K.ellipse(0, 0, 30, 30, '#c9b27a', { lift: 1 }); for (let k = 0; k < 6; k++) { c.rotate(Math.PI / 3); c.fillStyle = '#3a3028'; c.fillRect(-3, 0, 6, 28); } c.restore(); }
+      const drv = S.person(450, { extra: { hat: 'tophat', outfit: 'suit', coat: '#1d1b22', moustache: 1 } }); c.save(); c.translate(60, -150); K.head(drv, K.EXPR.smug, { turn: .4, time: t }); c.restore();
+      c.restore();
+    });
+  };
+  // the corner by day; o.boys: draw the ten boys
+  E.corner = (cam, t, o = {}) => {
+    S.mulberry(cam, t, { night: false, snow: o.snow ?? false, lamp: true, front: () => {
+      // street sign at the corner
+      K.rect(1590, G0 - 470, 14, 470, '#2b2523', { lift: 4, key: 'sgp' }); K.rect(1470, G0 - 480, 260, 46, '#1f3a2a', { lift: 4, key: 'sg1' }); S.text('MULBERRY ST', 1600, G0 - 456, { font: S.font(24, 'type'), col: '#efe3c8' });
+      K.rect(1540, G0 - 430, 200, 40, '#1f3a2a', { lift: 4, key: 'sg2' }); S.text('GRAND ST', 1640, G0 - 409, { font: S.font(22, 'type'), col: '#efe3c8' });
+      if (o.front) o.front();
+    } });
+  };
+  // the ten boys standing on the corner; e: expression override per id; o.dx shift
+  E.TEN = ['nino9', 'sal9', 'benny9', 'nicky9', 'joe9', 'patsy9', 'dutch9', 'mikey9', 'russoA', 'russoB'];
+  E.boys = (t, o = {}) => { const order = o.order || E.TEN; order.forEach((id, i) => { const x = (o.x0 ?? 140) + i * (o.gap ?? 168), ch = CAST[id];
+    K.character(ch, x, G0 + 20, { time: t, expr: (o.expr && o.expr[id]) || (id === 'dutch9' ? 'cold' : 'happy'), turn: (o.turn && o.turn[id]) ?? (i < 5 ? .25 : -.25), scale: o.scale || 1.1, pose: o.pose && o.pose[id], hold: o.hold && o.hold[id] }); }); };
+
+  // paper economics: ½¢ in, 1¢ out
+  E.coin = (x, y, r, label, spin = 0) => { const c = C(); c.save(); c.translate(x, y); c.scale(Math.cos(spin) || .05, 1); K.ellipse(0, 0, r, r, '#c97a3a', { lift: 6 }); K.ellipse(0, 0, r * .78, r * .78, '#d98a4a', { lift: 0, shadow: 0 }); if (Math.cos(spin) > .2) S.text(label, 0, 4, { font: S.font(r * .7), col: '#5a2e14' }); c.restore(); };
+  E.econ = (cam, t, u, o = {}) => {
+    S.fill('#d9c9a6');
+    S.layer(cam, 1, () => {
+      K.rect(200, 300, 520, 440, '#efe3c8', { lift: 10, key: 'ec1' }); K.rect(1200, 300, 520, 440, '#efe3c8', { lift: 10, key: 'ec2' });
+      S.text('BUY', 460, 360, { font: S.font(60) }); S.text('SELL', 1460, 360, { font: S.font(60) });
+      for (let i = 0; i < 5; i++) K.rect(340 + i * 8, 520 - i * 18, 240, 60, '#f4ecd8', { lift: 3, key: 'stk' + i });
+      E.coin(460, 650, 60, '½¢', u * 3); E.coin(1460, 650, 60, '1¢', u * 3 + 1);
+      const k = seg(u, .6, 1.6); K.line([[760, 520], [lerp(760, 1160, k), 520]], '#a8241c', 10);
+      if (k > .95) K.poly([[1150, 490], [1190, 520], [1150, 550]], '#a8241c', { lift: 2, key: 'arr' });
+      S.text('+ ½¢', 960, 460, { font: S.font(54), col: '#a8241c', alpha: seg(u, 1.4, 2) });
+      const lk = o.lost || 0; if (lk > 0) { const c = C(); c.save(); c.globalAlpha = lk; c.fillStyle = 'rgba(40,30,20,.55)'; c.fillRect(0, 0, W, H); c.restore();
+        // unsold papers turn grey and coins fall away
+        for (let i = 0; i < 4; i++) { const fy = 500 + i * 70 + Math.pow(Math.max(0, u - o.lostT - i * .2), 2) * 400; c.save(); c.globalAlpha = lk; E.coin(700 + i * 170, fy, 40, '1¢', u * 6 + i); c.restore(); }
+        S.stamp('UNSOLD = LOST', 960, 300, seg(u, o.lostT + .3, o.lostT + .9), { size: 80 }); }
+    });
+  };
+  // kinetic headlines flying out of the boy's shout
+  E.headline = (txt, k, x, y, rot) => { if (k <= 0) return; const c = C(); c.save(); c.translate(lerp(960, x, ease(Math.min(1, k * 1.5))), lerp(620, y, ease(Math.min(1, k * 1.5)))); c.rotate(rot * Math.min(1, k * 2)); const s = lerp(.2, 1, ease(Math.min(1, k * 2))); c.scale(s, s);
+    c.font = S.font(70); const w = c.measureText(txt).width + 90; K.rect(-w / 2, -60, w, 120, '#f4ecd8', { lift: 12, key: 'hl' + txt }); S.text(txt, 0, 4, { font: S.font(70), col: '#1b1410' }); c.fillStyle = '#a8241c'; c.fillRect(-w / 2 + 30, 42, w - 60, 6); c.restore(); };
+
+  // corkboard with the ten newsboys; cards: {id, at (s), mark}
+  E.BOARD = { nino9: 'NINO', sal9: 'SAL', benny9: 'BENNY', nicky9: 'NICKY', joe9: 'JOE', patsy9: 'PATSY', dutch9: 'DUTCH', mikey9: 'MIKEY', russoA: 'RUSSO', russoB: 'RUSSO' };
+  E.cardPos = i => [330 + (i % 5) * 315, 300 + Math.floor(i / 5) * 430];
+  E.board = (cam, t, o = {}) => {
+    S.fill('#3a2a20');
+    S.layer(cam, 1, () => {
+      K.rect(80, 40, 1760, 1000, '#b07a4a', { lift: 12, key: 'cork' }); const r = K.rng(77); const c = C(); c.fillStyle = 'rgba(90,50,20,.35)'; for (let i = 0; i < 900; i++) { c.beginPath(); c.arc(90 + r() * 1740, 50 + r() * 980, 1 + r() * 2.5, 0, 7); c.fill(); }
+      K.rect(60, 20, 1800, 30, '#6a4a2a', { lift: 6, key: 'bf1' }); K.rect(60, 1030, 1800, 30, '#6a4a2a', { lift: 6, key: 'bf2' });
+      E.TEN.forEach((id, i) => { const cd = (o.cards || {})[id]; if (!cd) return; const k = seg(t, cd.at, cd.at + .45); if (k <= 0) return; const [x, y] = E.cardPos(i);
+        c.save(); c.translate(x, y - (1 - k) * 160); c.rotate(((i * 37) % 9 - 4) * .012); c.globalAlpha = Math.min(1, k * 3);
+        K.rect(-120, -170, 240, 320, '#f4ecd8', { lift: 8 + (1 - k) * 20, key: 'card' + id }); K.rect(-100, -150, 200, 210, cd.bg || '#d9ccb0', { lift: 0, shadow: 0, key: 'cardp' + id });
+        c.save(); c.beginPath(); c.rect(-100, -150, 200, 210); c.clip(); c.translate(0, -20); c.scale(1.25, 1.25); K.head(CAST[id], typeof cd.expr === 'function' ? cd.expr(t) : K.EXPR[cd.expr || (id === 'dutch9' ? 'cold' : 'neutral')], { turn: cd.turn ? cd.turn(t) : 0, time: t, talk: cd.talk ? cd.talk(t) : 0 }); c.restore();
+        S.text(E.BOARD[id] + (id === 'nino9' ? ' (YOU)' : ''), 0, 105, { font: S.font(30, 'type'), col: '#2a2018' });
+        K.ellipse(0, -160, 12, 12, '#b8322a', { lift: 3 });
+        if (cd.fx) cd.fx(t);
+        if (cd.mark) E.mark(cd.mark, seg(t, cd.markAt ?? 0, (cd.markAt ?? 0) + .4));
+        c.restore(); });
+      if (o.extra) o.extra();
+    });
+  };
+  E.mark = (kind, k) => { if (k <= 0) return; const c = C(); c.save(); c.globalAlpha = Math.min(1, k * 2);
+    if (kind === 'x') { const l = 150 * ease(k); K.line([[-l, -l * 1.1], [l, l * 1.1]], '#b8221a', 16); if (k > .5) K.line([[l, -l * 1.1], [-l, l * 1.1]], '#b8221a', 16); }
+    else S.stamp(kind, 0, 0, k, { size: 34, rot: -.2 }); c.restore(); };
+
+  // bakery door from the inside: an envelope slides under it
+  E.door = (cam, t, k) => {
+    S.fill('#1a1418');
+    S.layer(cam, 1, () => {
+      K.rect(400, -300, 1100, 1180, '#4a3a2c', { lift: 8, key: 'dr' }); for (let i = 0; i < 5; i++) K.rect(420 + i * 215, -280, 200, 1140, i % 2 ? '#523f30' : '#4a3a2c', { lift: 1, shadow: .1, key: 'drp' + i });
+      K.ellipse(1400, 300, 26, 26, '#c9a25a', { lift: 4 });
+      const c = C(); const g = c.createLinearGradient(0, 880, 0, 900); g.addColorStop(0, 'rgba(255,220,150,.9)'); g.addColorStop(1, 'rgba(255,220,150,0)'); c.fillStyle = g; c.fillRect(400, 880, 1100, 30);
+      // two shoe shadows in the light gap
+      c.fillStyle = 'rgba(20,10,5,.85)'; c.fillRect(780, 880, 90, 8); c.fillRect(920, 880, 90, 8);
+      K.rect(-200, 900, 2400, 400, '#2e2622', { lift: 4, key: 'dfl' });
+      const ex = lerp(950, 1000, k), ey = lerp(880, 1000, ease(k)); c.save(); c.translate(ex, ey); c.rotate(lerp(0, .25, k)); c.scale(lerp(.9, 1.4, k), lerp(.25, 1.1, ease(k)));
+      K.rect(-160, -90, 320, 180, '#e9dcc0', { lift: 5, key: 'env' }); K.poly([[-160, -90], [0, 10], [160, -90]], '#d9ccb0', { lift: 1, key: 'envf' }); c.restore();
+      S.glow(950, 890, 500, 'rgba(255,210,140,A)', .5, 'screen');
+    });
+  };
+  // the Black Hand letter
+  E.letter = (cam, t, u, o = {}) => {
+    S.fill('#231a16');
+    S.layer(cam, 1, () => {
+      const c = C(); c.save(); c.translate(960, 540); c.rotate(-.03);
+      K.rect(-460, -400, 920, 800, '#ece2c8', { lift: 14, key: 'let' });
+      ctx2().save(); ctx2().globalAlpha = .92; K.bigHand(-150, -40, 1.25, -.1, { skin: '#151210', pose: 'flat' }); ctx2().restore();
+      c.save(); c.translate(230, -20); c.rotate(.55); K.poly([[-26, -40], [26, -40], [22, 200], [0, 270], [-10, 200]], '#9aa0a8', { lift: 3, key: 'knife' }); K.line([[-4, -30], [-4, 210]], '#c9ced6', 4);
+      K.rect(-60, -60, 120, 26, '#3a2a1a', { lift: 3, key: 'kg' }); K.rect(-22, -190, 44, 136, '#5a3a22', { lift: 3, key: 'kh' }); c.restore();
+      S.text('$ 10', 230, 230, { font: S.font(86), col: '#1b1410', rot: -.05 }); S.text('PAGATE  O  BRUCIA', 0, 330, { font: S.font(40, 'type'), col: '#3a2a20' });
+      S.stamp('LA MANO NERA', 0, -310, seg(u, o.stampT ?? 99, (o.stampT ?? 99) + .6), { size: 64 });
+      c.restore();
+      const fk = o.fire || 0; if (fk > 0) { for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, rr = 520 + 60 * Math.sin(t * 7 + i * 2), fx = 960 + Math.cos(a) * rr * 1.05, fy = 540 + Math.sin(a) * rr * .85, fh = (60 + 50 * Math.sin(t * 9 + i * 1.3)) * fk;
+        c.save(); c.translate(fx, fy); c.rotate(a + Math.PI / 2); K.poly([[-30, 0], [30, 0], [4, -fh], [0, -fh - 24], [-8, -fh * .8]], i % 2 ? '#f2a03a' : '#e8642a', { shadow: 0, smooth: true }); c.restore(); }
+        S.glow(960, 540, 900, 'rgba(255,120,40,A)', .6 * fk); }
+    });
+  };
+  // the stoop of number 117 with the loose brick
+  E.stoop = (cam, t, o = {}) => {
+    S.sky(o.night ? '#2f3e5c' : '#b9c3c9', o.night ? '#7a7086' : '#e6dcc8');
+    S.layer(cam, .35, () => S.tenement(-400, 900, 800, '#6d5a5e', 41, t, { lit: .3 }));
+    S.layer(cam, 1, () => {
+      K.rect(300, -900, 1400, 1800, '#8a5a44', { lift: 10, key: 'st' }); for (let j = 0; j < 30; j++) for (let i = 0; i < 12; i++) K.rect(310 + i * 116 + (j % 2) * 58, -880 + j * 58, 110, 52, (i * 7 + j * 3) % 5 ? '#93604a' : '#7e503c', { lift: 0, shadow: 0, key: `sb${i}_${j}` });
+      K.rect(780, -40, 420, 700, '#3a2a20', { lift: 6, key: 'sd' }); K.rect(800, -20, 380, 660, '#4a3428', { lift: 2, key: 'sd2' }); K.rect(760, -140, 460, 90, '#efe3c8', { lift: 4, key: 'trans' }); S.text('117', 990, -95, { font: S.font(60) });
+      for (let s = 0; s < 3; s++) K.rect(640 - s * 50, 660 + s * 80, 700 + s * 100, 80, '#9a9088', { lift: 6, key: 'step' + s });
+      // the loose brick on the stoop side, sticking out a little
+      const bx = 520, by = 600; K.rect(bx, by, 150, 62, '#a0644c', { lift: 8, key: 'loose' });
+      const nk = o.letters || 0; if (nk > 0) { const c = C(); c.save(); c.strokeStyle = '#3a2018'; c.lineWidth = 5; c.lineCap = 'round';
+        const strokes = [[[bx + 30, by + 48], [bx + 30, by + 14]], [[bx + 30, by + 14], [bx + 62, by + 48]], [[bx + 62, by + 48], [bx + 62, by + 14]], [[bx + 122, by + 18], [bx + 96, by + 18], [bx + 96, by + 31], [bx + 122, by + 31], [bx + 122, by + 46], [bx + 94, by + 46]]];
+        const tot = strokes.length * nk; strokes.forEach((st, i) => { const f = Math.min(1, Math.max(0, tot - i)); if (f <= 0) return; c.beginPath(); c.moveTo(st[0][0], st[0][1]); const n = st.length - 1, m = f * n; for (let j = 1; j <= Math.ceil(m); j++) { const q = Math.min(1, m - (j - 1)); c.lineTo(lerp(st[j - 1][0], st[j][0], q), lerp(st[j - 1][1], st[j][1], q)); } c.stroke(); }); c.restore(); }
+      if (o.front) o.front();
+    });
+  };
+  // tin medal of Saint Anthony pinned inside a jacket (macro)
+  E.medal = (cam, t, u, o = {}) => {
+    S.fill('#2a2622');
+    S.layer(cam, 1, () => {
+      K.rect(-200, -200, 2400, 1500, '#3e4e5e', { lift: 0, key: 'jk' }); const c = C(); c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 2; for (let i = 0; i < 60; i++) { c.beginPath(); c.moveTo(-200 + i * 40, -200); c.lineTo(-200 + i * 40 + 600, 1300); c.stroke(); }
+      K.rect(1100, -200, 1000, 1500, '#8a6a5a', { lift: 8, key: 'lining' });
+      const k = o.pin ?? 1, mx = lerp(1500, 1300, k), my = lerp(700, 520, ease(k));
+      K.line([[mx - 60, my - 130], [mx + 60, my - 130]], '#b8b8b0', 5); K.ellipse(mx, my - 130, 10, 10, '#b8b8b0', { lift: 2 });
+      c.save(); c.translate(mx, my); c.rotate(.08 * Math.sin(t * 1.5));
+      K.ellipse(0, 0, 110, 140, '#a8a8a0', { lift: 10 }); K.ellipse(0, 0, 92, 120, '#c4c4bc', { lift: 0, shadow: 0 });
+      K.ellipse(0, -40, 26, 30, '#a8a8a0', { lift: 2 }); K.poly([[-40, -10], [40, -10], [55, 80], [-55, 80]], '#a8a8a0', { lift: 2, key: 'mfig' }); K.ellipse(0, -48, 44, 10, '#d8d8d0', { lift: 1, texture: false });
+      S.text('S. ANTONIO', 0, 104, { font: S.font(20, 'type'), col: '#5a5a54' });
+      c.globalCompositeOperation = 'screen'; const sh = (t * .4) % 1; const g = c.createLinearGradient(-120 + sh * 400, -140, 40 + sh * 400, 140); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, 110, 140, 0, 0, 7); c.fill();
+      c.restore();
+      if (o.hand !== false) K.bigHand(mx + 170 + (1 - k) * 200, my + 80, 1.3, -.9, { skin: CAST.mother.skin, pose: 'pinch', sleeve: '#3b3a4a' });
+    });
+  };
+})();
+
+// ================= chapter II sets =================
+(function () {
+  const W = 1920, H = 1080, { seg, ease, lerp } = K, C = () => K.ctx(), G0 = 900;
+  // rank stamp: old rank struck out, new one slammed on
+  E.rank = (u, oldR, newR, x = 1320, y = 830) => {
+    if (oldR) { S.stamp(oldR, x, y, 1, { size: 56 }); const k = seg(u, 1.6, 2.1); if (k > 0) K.line([[x - 200, y + 5], [lerp(x - 200, x + 200, k), y - 15]], '#1b1410', 10); }
+    S.stamp(newR, x + 20, y + 110, seg(u, 2.3, 2.9), { size: 60, rot: -.12 });
+  };
+  E.chapterCard = (u, t, o) => { S.paper(u, { k: seg(u, .2, 1.6), ...o }); E.rank(u, o.oldRank, o.rank); };
+  // tenement hallway with doors; ribbons: list of [doorIndex, time]
+  E.hallway = (cam, t, o = {}) => {
+    S.fill('#1e1816');
+    S.layer(cam, 1, () => {
+      S.wallpaper(['#6a5a44', '#62533e'], 90); K.rect(-900, 820, 5200, 400, '#4a3a2c', { lift: 6, key: 'hfl' });
+      for (let i = 0; i < 10; i++) { const dx = 100 + i * 420; K.rect(dx, 260, 220, 560, '#4a3020', { lift: 8, key: 'hd' + i }); K.rect(dx + 20, 280, 180, 520, '#5a3a28', { lift: 1, shadow: .15, key: 'hd2' + i }); K.ellipse(dx + 180, 560, 10, 10, '#c9a25a', { lift: 2 });
+        K.rect(dx + 60, 200, 100, 40, '#d9ccb0', { lift: 3, key: 'np' + i }); S.text(i === o.ours ? 'FERRANTE' : String(10 + i), dx + 110, 220, { font: S.font(i === o.ours ? 16 : 22, 'type'), col: '#2a2018' });
+        const rb = (o.ribbons || []).find(r => r[0] === i); if (rb) { const k = seg(t, rb[1], rb[1] + .5); if (k > 0) { const c = C(); c.save(); c.translate(dx + 110, 330); c.scale(k, k); K.blob([[-60, -20], [0, 10], [60, -20], [40, 20], [70, 150], [20, 60], [0, 40], [-20, 60], [-70, 150], [-40, 20]], '#141012', { lift: 5 }); c.restore(); } } }
+      for (let i = 0; i < 6; i++) { K.rect(330 + i * 700, 120, 30, 60, '#5a4a38', { lift: 2, key: 'gl' + i }); S.glow(345 + i * 700, 170, 260, 'rgba(255,200,120,A)', .55); }
+    });
+  };
+  // the father in bed with a candle; o.candle: 0 out .. 1 lit
+  E.deathbed = (cam, t, o = {}) => {
+    S.fill('#14100e');
+    S.layer(cam, .7, () => { S.wallpaper(['#3e3428', '#3a3024'], 80); K.rect(1300, 160, 300, 360, '#1e2638', { lift: 3, key: 'dbw' }); });
+    S.layer(cam, 1, () => {
+      S.floor(900, '#3a2a20');
+      K.rect(300, 640, 1100, 200, '#5a4030', { lift: 8, key: 'bedf' }); K.rect(320, 560, 1060, 120, '#d9cdb2', { lift: 6, key: 'sheet' }); K.rect(260, 420, 60, 480, '#4a3020', { lift: 6, key: 'hb' });
+      K.ellipse(430, 560, 120, 60, '#efe8da', { lift: 4 });
+      const c = C(); c.save(); c.translate(440, 500); c.rotate(-1.45); K.head({ ...CAST.father, skin: '#d9b496' }, o.expr || K.EXPR.tired, { turn: .1, talk: o.talk || 0, blink: o.eyesClosed ? 1 : 0, time: t }); c.restore();
+      K.blob([[520, 520], [1380, 520], [1390, 690], [500, 700]], '#8a6a5a', { lift: 6 }); // blanket
+      if (o.boy !== false) K.character(CAST.nino12, 1500, 960, { time: t, expr: o.boyExpr || 'sad', turn: -.6, scale: 1.2, look: [-1, .3], pose: { legs: 'sit', sh: [.9, .3], el: [-1.2, .3] } });
+      // candle on a chair
+      K.rect(160, 700, 120, 20, '#4a3020', { lift: 4, key: 'chs' }); K.rect(200, 610, 40, 90, '#efe6d0', { lift: 3, key: 'cnd' });
+      const lit = o.candle ?? 1; if (lit > 0) { const fl = 1 + .15 * Math.sin(t * 13) * Math.sin(t * 5.7); c.save(); c.globalAlpha = lit; K.poly([[208, 610], [232, 610], [226, 580 - 10 * fl], [220, 560 - 14 * fl], [212, 585]], '#f6c64a', { shadow: 0, smooth: true }); c.restore();
+        S.glow(220, 580, 900 * fl, 'rgba(255,190,100,A)', .8 * lit); } else { for (let k = 0; k < 3; k++) { const ph = ((t * .4) + k / 3) % 1; c.save(); c.globalAlpha = .3 * (1 - ph); K.curveLine([220, 600 - ph * 160], [240 + Math.sin(t + k) * 20, 560 - ph * 160], [222, 520 - ph * 160], '#9a9a9a', 8); c.restore(); } }
+    });
+    if ((o.candle ?? 1) < 1) { const c = C(); c.fillStyle = `rgba(0,0,0,${.6 * (1 - (o.candle ?? 1))})`; c.fillRect(0, 0, W, H); }
+  };
+  // two hands: the father's turns the boy's over
+  E.handTurn = (cam, t, k, r = 1) => {
+    S.fill('#1a1412'); S.layer(cam, 1, () => { K.rect(-300, 500, 2600, 800, '#d9cdb2', { lift: 6, key: 'hsheet' });
+      const c = C(); c.save(); c.translate(760, 560); c.rotate(1.75); c.scale(1, Math.abs(Math.cos(Math.PI * k)) + .03);
+      K.bigHand(0, 0, .95, 0, { skin: k > .5 ? K.shade(CAST.nino12.skin, .08) : CAST.nino12.skin, pose: k > .5 ? 'palm' : 'flat', sleeve: CAST.nino12.coat }); c.restore();
+      K.bigHand(lerp(1500, 1060, ease(r)), lerp(1200, 760, ease(r)), 1.5, -1.0 + .25 * k, { skin: '#d9b496', pose: 'cup', sleeve: '#efe8da' });
+      S.glow(300, 300, 1300, 'rgba(255,190,100,A)', .6); });
+  };
+  // social club exterior with lace curtains
+  E.clubFront = (cam, t, o = {}) => {
+    S.sky('#4a4a66', '#c98a6a');
+    S.layer(cam, .35, () => { S.tenement(-300, 800, 820, '#6d5a5e', 51, t, { lit: .3 }); S.tenement(1500, 800, 760, '#7d5e52', 53, t, { lit: .3 }); });
+    S.layer(cam, 1, () => { S.ground();
+      K.rect(400, G0 - 520, 1100, 520, '#3e3a3a', { lift: 8, key: 'cf' }); K.rect(470, G0 - 400, 500, 300, '#f2c97a', { lift: 3, key: 'cfw' });
+      const c = C(); c.save(); c.globalAlpha = .85; for (let i = 0; i < 3; i++) K.poly([[470 + i * 170, G0 - 400], [640 + i * 170, G0 - 400], [620 + i * 170, G0 - 100], [490 + i * 170, G0 - 100]], '#f4eee0', { lift: 2, key: 'lc' + i }); c.restore();
+      c.save(); c.globalAlpha = .3; for (let i = 0; i < 14; i++) for (let j = 0; j < 8; j++) K.ellipse(490 + i * 34, G0 - 380 + j * 36, 7, 7, '#a89a80', { shadow: 0, texture: false }); c.restore();
+      K.rect(1080, G0 - 400, 160, 400, '#2a2020', { lift: 4, key: 'cfd' }); K.rect(500, G0 - 500, 700, 70, '#1f3a2a', { lift: 5, key: 'cfs' }); S.text('SOCIAL CLUB', 850, G0 - 465, { font: S.font(44, 'type'), col: '#e8d9a8' });
+      if (o.front) o.front();
+    });
+  };
+  // the back room of the club (the demo shot, generalised)
+  E.club = (cam, t, o = {}) => {
+    S.fill('#3a2a26');
+    S.layer(cam, .7, () => {
+      S.wallpaper(); K.rect(-500, 620, 3200, 600, '#4a3028', { lift: 6, key: 'wain' });
+      K.rect(1150, 120, 560, 520, '#2f3e5c', { lift: 3, key: 'win' });
+      const r = K.rng(5); for (let i = 0; i < 40; i++) { const y = (r() * 520 + t * 60) % 520; C().fillStyle = '#f8f3e8'; C().beginPath(); C().arc(1160 + r() * 540, 120 + y, 3, 0, 7); C().fill(); }
+      for (const sx of [1140, 1500]) { K.poly([[sx, 100], [sx + 220, 100], [sx + 200 + (sx > 1300 ? 0 : -40), 660], [sx + 20 + (sx > 1300 ? 40 : 0), 660]], '#f4eee0', { lift: 5, key: 'lace' + sx });
+        C().save(); C().globalAlpha = .35; for (let i = 0; i < 6; i++) for (let j = 0; j < 14; j++) K.ellipse(sx + 40 + i * 30, 140 + j * 36, 8, 8, '#c9bfa8', { shadow: 0, texture: false }); C().restore(); }
+      K.rect(1130, 90, 600, 26, '#5a3e2e', { lift: 5, key: 'rod' });
+      K.rect(380, 150, 200, 260, '#c9a25a', { lift: 6, key: 'frame' }); K.rect(400, 170, 160, 220, '#e9d9b0', { lift: 1, key: 'pic' });
+      K.ellipse(480, 230, 26, 30, '#d2a882', { lift: 1 }); K.poly([[440, 260], [520, 260], [540, 380], [420, 380]], '#6b4a7a', { lift: 1, key: 'saint' }); K.ellipse(480, 196, 40, 12, '#e8c860', { lift: 1, texture: false });
+    });
+    S.layer(cam, 1, () => {
+      if (o.behind) o.behind();
+      K.character(CAST[o.boss || 'carmine'], o.bx ?? 1000, 1020, { time: t, expr: o.expr || 'cold', turn: o.turn ?? -.3, scale: 1.35, talk: o.talk || 0, look: o.look || [-.6, .15], pose: o.pose || { sh: [.35, .6], el: [-1.3, -.9] } });
+      K.blob([[480, 760], [1560, 760], [1640, 1200], [400, 1200]], '#efe7d6', { lift: 10 });
+      for (let k = 1; k < 7; k++) K.line([[520 + k * 140, 830], [470 + k * 150, 1200]], '#d9cdb2', 3, { alpha: .6 });
+      K.ellipse(1250, 770, 70, 16, '#e6dccb', { lift: 3 }); K.blob([[1210, 700], [1290, 700], [1280, 770], [1220, 770]], '#f8f4ea', { lift: 4 }); K.curveLine([1290, 715], [1325, 730], [1285, 755], '#f8f4ea', 8);
+      for (let k = 0; k < 3; k++) { const ph = (t * .6 + k / 3) % 1; C().save(); C().globalAlpha = .22 * (1 - ph); K.curveLine([1240 + k * 12, 690 - ph * 120], [1260 + Math.sin(t * 2 + k) * 24, 650 - ph * 120], [1245 + k * 10, 610 - ph * 120], '#ffffff', 16); C().restore(); }
+      if (o.table) o.table();
+    });
+    if (o.front) S.layer(cam, 1.2, o.front);
+    C().save(); C().globalCompositeOperation = 'soft-light'; const g = C().createRadialGradient(1000, 500, 50, 1000, 500, 900); g.addColorStop(0, 'rgba(255,210,140,.8)'); g.addColorStop(1, 'rgba(30,10,0,.6)'); C().fillStyle = g; C().fillRect(0, 0, W, H); C().restore();
+  };
+  E.bill = (x, y, rot, sc = 1) => { const c = C(); c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc); K.rect(-90, -40, 180, 80, '#a9c49a', { lift: 4, key: 'bill' }); K.rect(-78, -30, 156, 60, '#8fae82', { lift: 0, shadow: 0, key: 'bill2' }); K.ellipse(0, 0, 22, 26, '#c9dcc0', { lift: 0 });
+    S.text('1', -60, -14, { font: S.font(26), col: '#2e4a2a' }); S.text('1', 60, 14, { font: S.font(26), col: '#2e4a2a' }); c.restore(); };
+  E.envelope = (x, y, rot, sc = 1, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc); K.rect(-150, -85, 300, 170, o.col || '#e9dcc0', { lift: 6, key: 'envl' + (o.col || '') }); K.poly([[-150, -85], [0, 15], [150, -85]], K.shade(o.col || '#e9dcc0', -.08), { lift: 1, key: 'envlf' + (o.col || '') });
+    if (o.seal !== false) K.ellipse(0, 15, 22, 22, '#9a2a22', { lift: 2 }); if (o.mark) S.text(o.mark, 0, 50, { font: S.font(30, 'type'), col: '#3a2a20' }); c.restore(); };
+  // 1918 police car
+  E.policeCar = (x, y, t, sc = 1, flip = false) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc * (flip ? -1 : 1), sc);
+    K.rect(-260, -170, 420, 120, '#1f2c4a', { lift: 8, key: 'pc1' }); K.rect(-60, -290, 240, 130, '#1f2c4a', { lift: 6, key: 'pc2' }); K.rect(-40, -270, 190, 90, '#a8b8c8', { lift: 1, key: 'pc3' });
+    K.rect(-220, -130, 200, 40, '#e8e0cc', { lift: 2, key: 'pc4' }); S.text('POLICE', -120, -110, { font: S.font(26), col: '#1f2c4a' }); K.ellipse(170, -120, 18, 18, '#f6d98c', { lift: 2 });
+    for (const wx of [-170, 110]) { c.save(); c.translate(wx, -40); c.rotate(t * 8); K.ellipse(0, 0, 58, 58, '#1a1614', { lift: 4 }); K.ellipse(0, 0, 28, 28, '#8a8a8a', { lift: 1 }); c.restore(); } c.restore(); };
+})();
+
+// ================= chapter III sets =================
+(function () {
+  const W = 1920, H = 1080, { seg, ease, lerp } = K, C = () => K.ctx(), G0 = 900;
+  // big paper clock; h, m in hours/minutes (float)
+  E.clock = (cam, t, h, m, o = {}) => {
+    S.fill(o.bg || '#2a2026'); S.layer(cam, 1, () => {
+      K.ellipse(960, 540, 400, 400, '#5a3e2e', { lift: 14 }); K.ellipse(960, 540, 360, 360, '#f2ead6', { lift: 2 });
+      for (let i = 1; i <= 12; i++) { const a = i / 12 * Math.PI * 2; S.text(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][i - 1], 960 + Math.sin(a) * 300, 540 - Math.cos(a) * 300, { font: S.font(46) }); }
+      const c = C(); const hand = (a, l, w, col) => { c.save(); c.translate(960, 540); c.rotate(a); K.poly([[-w, 30], [w, 30], [w * .4, -l], [0, -l - 20], [-w * .4, -l]], col, { lift: 6, smooth: true }); c.restore(); };
+      hand((h % 12 + m / 60) / 12 * Math.PI * 2, 190, 16, '#1b1410'); hand(m / 60 * Math.PI * 2, 290, 11, '#1b1410'); K.ellipse(960, 540, 22, 22, '#a8241c', { lift: 4 });
+      if (o.ring) { const k = o.ring; for (let i = 0; i < 3; i++) { const r = 420 + ((k * 3 + i / 3) % 1) * 300; c.save(); c.globalAlpha = 1 - ((k * 3 + i / 3) % 1); c.strokeStyle = '#e8c860'; c.lineWidth = 8; c.beginPath(); c.arc(960, 540, r, 0, 7); c.stroke(); c.restore(); } }
+    });
+  };
+  // bottles on a shelf; tags: 0..1 per bottle for the ILLEGAL label
+  E.shelf = (cam, t, tags = [0, 0, 0]) => {
+    S.fill('#2a1e1a'); S.layer(cam, 1, () => { S.wallpaper(['#4a3028', '#523530'], 100); K.rect(200, 780, 1520, 40, '#3a2618', { lift: 8, key: 'shf' });
+      const B = [['BEER', '#8a5a1a', 200, 90], ['WINE', '#5a1a2a', 280, 70], ['WHISKEY', '#a8641a', 240, 100]];
+      B.forEach(([n, col, h, w], i) => { const x = 560 + i * 400; K.rect(x - w / 2, 780 - h, w, h, col, { lift: 6, key: 'bo' + i }); K.rect(x - 18, 780 - h - 90, 36, 100, col, { lift: 5, key: 'bn' + i }); K.rect(x - w / 2 + 8, 780 - h * .65, w - 16, h * .35, '#efe3c8', { lift: 1, key: 'bl' + i }); S.text(n, x, 780 - h * .48, { font: S.font(20, 'type') });
+        const k = tags[i] || 0; if (k > 0) { const c = C(); c.save(); c.translate(x, 780 - h * .3); c.rotate(-.2); c.scale(lerp(2, 1, ease(Math.min(1, k * 2))), lerp(2, 1, ease(Math.min(1, k * 2)))); c.globalAlpha = Math.min(1, k * 3); K.rect(-90, -26, 180, 52, '#a8241c', { lift: 5, key: 'ill' }); S.text('ILLEGAL', 0, 2, { font: S.font(30), col: '#f4ecd8' }); c.restore(); } });
+      S.glow(960, 300, 900, 'rgba(255,200,130,A)', .5); });
+  };
+  // copper still prop
+  E.still = (x, y, sc, t) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc);
+    K.ellipse(0, -90, 90, 100, '#c87a3a', { lift: 6 }); K.ellipse(0, -90, 70, 80, '#d98a4a', { lift: 0, shadow: 0 }); K.rect(-20, -230, 40, 60, '#b86a2a', { lift: 4, key: 'stn' });
+    K.curveLine([0, -230], [140, -280], [160, -120], '#b86a2a', 14); for (let i = 0; i < 4; i++) K.ellipse(170, -120 + i * 30, 30, 10, '#a85a1a', { lift: 2, texture: false });
+    K.rect(140, 0, 60, 70, '#6a8aa0', { lift: 3, key: 'jug' }); const d = (t * 2) % 1; K.ellipse(170, -10 + d * 30, 5, 7, '#d9b46a', { lift: 0, shadow: 0 });
+    for (let k = 0; k < 2; k++) { const ph = (t * .5 + k / 2) % 1; c.save(); c.globalAlpha = .3 * (1 - ph); K.curveLine([0, -240 - ph * 120], [30 + Math.sin(t + k) * 20, -280 - ph * 120], [5, -320 - ph * 120], '#ffffff', 14); c.restore(); }
+    c.restore(); };
+  // speakeasy: dim jazz bar; furn: 0..1 converts it into a furniture store
+  E.speakeasy = (cam, t, o = {}) => {
+    const f = o.furn || 0;
+    S.fill('#1a1214');
+    S.layer(cam, .7, () => { S.wallpaper(['#3a2430', '#42283a'], 100);
+      for (const sy of [330, 520]) { K.rect(-100, sy, 2200, 20, '#3a2618', { lift: 4, key: 'ssh' + sy }); const r = K.rng(sy + 1); for (let i = 0; i < 26; i++) { const bx = -60 + i * 80 + r() * 20, bh = 70 + r() * 60;
+        const c = C(); c.save(); c.translate(bx + 17, sy); c.scale(1, Math.max(.02, 1 - f * 1.2)); K.rect(-17, -bh, 34, bh, ['#3a6a4a', '#7a4a2a', '#c9a25a', '#5a3a5a'][i % 4], { lift: 3, key: `sbt${sy}_${i}` }); c.restore();
+        if (f > .7) { c.save(); c.globalAlpha = (f - .7) / .3; K.rect(bx, sy - 60, 50, 60, ['#8a6a4a', '#6a5a7a', '#9a8a6a'][i % 3], { lift: 3, key: `lampb${sy}_${i}` }); K.poly([[bx - 10, sy - 60], [bx + 60, sy - 60], [bx + 45, sy - 100], [bx + 5, sy - 100]], '#e8d9a8', { lift: 2, key: `lamps${sy}_${i}` }); c.restore(); } } }
+      if (f > .6) { const c = C(); c.save(); c.globalAlpha = Math.min(1, (f - .6) / .3); K.rect(560, 80, 800, 90, '#efe3c8', { lift: 6, key: 'fsign' }); S.text('FINE FURNITURE', 960, 125, { font: S.font(56) }); c.restore(); }
+    });
+    S.layer(cam, 1, () => {
+      // bar counter turns into a sofa
+      const c = C(); c.save(); c.globalAlpha = 1 - f; K.rect(-100, 700, 1100, 70, '#5a3a24', { lift: 10, key: 'sbar' }); K.rect(-100, 760, 1100, 400, '#4a2e1c', { lift: 6, key: 'sbar2' }); c.restore();
+      if (f > .3) { c.save(); c.globalAlpha = Math.min(1, (f - .3) / .4); K.rect(100, 720, 700, 160, '#7a3a3a', { lift: 8, key: 'sofa' }); K.rect(80, 640, 740, 110, '#8a4a4a', { lift: 6, key: 'sofab' }); K.rect(60, 700, 70, 200, '#6a2a2a', { lift: 6, key: 'sofa1' }); K.rect(790, 700, 70, 200, '#6a2a2a', { lift: 6, key: 'sofa2' });
+        K.rect(1200, 640, 300, 30, '#7a573e', { lift: 6, key: 'ftab' }); K.rect(1220, 670, 26, 220, '#6a4a34', { lift: 3, key: 'ft1' }); K.rect(1454, 670, 26, 220, '#6a4a34', { lift: 3, key: 'ft2' }); c.restore(); }
+      // patrons with glasses (they scatter as the raid comes)
+      if (f < .5) for (let i = 0; i < 5; i++) { const ch = S.person(700 + i, { female: i === 1 || i === 3, extra: i === 1 ? { coat: '#8a2a4a' } : i === 3 ? { coat: '#2a6a6a' } : {} }); const lift = o.toast ? Math.max(0, Math.sin((t - i * .2) * 3)) : 0;
+        c.save(); c.globalAlpha = 1 - f * 2; K.character(ch, 1050 + i * 170 + f * (i % 2 ? 800 : -900), 1060, { time: t, expr: o.panic ? 'scared' : 'happy', turn: i % 2 ? -.3 : .3, scale: 1.0, talk: o.panic ? .6 : 0, pose: { sh: [.1, 1.8 + lift * .5], el: [.2, -1.2 - lift * .3] }, hold: [null, () => { K.rect(-14, -70, 28, 50, '#e8d9a8', { lift: 2, key: 'glass' }); K.rect(-10, -56, 20, 30, '#c9902a', { lift: 0, shadow: 0, key: 'drink' }); }] }); c.restore(); }
+      if (o.front) o.front();
+    });
+    S.glow(700, 250, 1000, 'rgba(255,170,110,A)', .55);
+  };
+  // door with a sliding peephole slot
+  E.slotDoor = (cam, t, o = {}) => {
+    S.sky('#2a2a40', '#4a3a4a'); S.layer(cam, 1, () => { K.rect(-200, -200, 2400, 1500, '#5a4a44', { lift: 0, key: 'sdw' }); for (let j = 0; j < 24; j++) for (let i = 0; i < 18; i++) K.rect(-200 + i * 130 + (j % 2) * 65, -200 + j * 66, 124, 60, (i * 7 + j * 3) % 5 ? '#6a4a3e' : '#5e4236', { lift: 0, shadow: .1, key: `sdb${i}_${j}` });
+      K.rect(620, 100, 680, 1000, '#2a1e18', { lift: 10, key: 'sdd' }); K.rect(650, 130, 620, 960, '#3a2a20', { lift: 2, key: 'sdd2' });
+      const open = o.open || 0; K.rect(840, 360, 240, 70, '#0a0806', { lift: 1, key: 'slot' });
+      if (open > 0) { const c = C(); c.save(); c.beginPath(); c.rect(840, 360, 240, 70); c.clip(); c.fillStyle = '#e2b48c'; c.fillRect(840, 360, 240, 70); for (const sd of [-1, 1]) { K.ellipse(960 + sd * 45, 395, 22, 16, '#fbf6ea', { shadow: 0 }); K.ellipse(960 + sd * 45 + Math.sin(t) * 6, 397, 10, 10, '#2a1a10', { shadow: 0 }); }
+        K.line([[915, 372], [1000, 380]], '#2a1d14', 6); c.restore(); }
+      c2: { const c = C(); c.save(); c.translate(960 + (1 - open) * 0, 0); K.rect(840 + open * 230, 360, 240, 70, '#3a2a20', { lift: 3, key: 'slotc' }); c.restore(); }
+      S.glow(960, 200, 600, 'rgba(255,200,120,A)', .4);
+      if (o.front) o.front(); });
+  };
+  // the stairs outside the speakeasy on Grand Street
+  E.stairs = (cam, t, o = {}) => {
+    E.corner(cam, t, { front: () => { for (let s = 0; s < 4; s++) K.rect(780 - s * 40, G0 - 200 + s * 50, 440 + s * 80, 50, '#9a9088', { lift: 6, key: 'gst' + s }); K.rect(800, G0 - 620, 400, 420, '#3a2a20', { lift: 6, key: 'gsd' });
+      K.rect(780, G0 - 700, 440, 70, '#efe3c8', { lift: 4, key: 'gss' }); S.text('GRAND ST. — No. 22', 1000, G0 - 665, { font: S.font(30, 'type') }); if (o.front) o.front(); } });
+  };
+  // pocket watch macro
+  E.watch = (cam, t, sec) => { S.fill('#2a2020'); S.layer(cam, 1, () => { K.bigHand(1060, 760, 1.6, -.4, { skin: CAST.carmine.skin, pose: 'cup', sleeve: '#7d7f84', cuff: '#f2eee4', ring: 1 });
+    K.ellipse(960, 520, 230, 230, '#c9a25a', { lift: 14 }); K.ellipse(960, 520, 200, 200, '#f4ecd8', { lift: 1 }); K.rect(935, 250, 50, 60, '#c9a25a', { lift: 4, key: 'crown' });
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; K.line([[960 + Math.sin(a) * 170, 520 - Math.cos(a) * 170], [960 + Math.sin(a) * 190, 520 - Math.cos(a) * 190]], '#2a2018', 5); }
+    const c = C(); c.save(); c.translate(960, 520); c.rotate(sec / 60 * Math.PI * 2); K.poly([[-4, 20], [4, 20], [2, -175], [-2, -175]], '#a8241c', { lift: 3, smooth: true }); c.restore();
+    S.text(Math.floor(sec) + ' s', 960, 650, { font: S.font(46), col: '#a8241c' }); }); };
+})();

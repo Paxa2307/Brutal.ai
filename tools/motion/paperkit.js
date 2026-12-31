@@ -196,6 +196,12 @@
       if (Math.abs(curve) > R * .05) K.curveLine([mx - mw * .35, my + R * .14 + Math.max(0, curve) * .4], [mx, my + R * .17 + Math.max(0, curve) * .4], [mx + mw * .35, my + R * .14 + Math.max(0, curve) * .4], lipCol, 2.5, .35);
     }
     if (ch.moustache) K.blob([[mx - mw * 1.25, my - R * .02], [mx - mw * .3, my - R * .18], [mx, my - R * .12], [mx + mw * .3, my - R * .18], [mx + mw * 1.25, my - R * .02], [mx + mw * .4, my - R * .06], [mx - mw * .4, my - R * .06]], ch.moustacheCol || ch.hairCol || '#2a1d14', { lift: 2 });
+    if (ch.freckles) { ctx.save(); ctx.fillStyle = K.shade(skin, -.3); ctx.globalAlpha = .6; const fr = K.rng(7);
+      for (let i = 0; i < 14; i++) { const sd = i % 2 ? 1 : -1; ctx.beginPath(); ctx.arc(fx + sd * R * (.3 + fr() * .35), R * (.12 + fr() * .25), 1.8 + fr() * 1.4, 0, 7); ctx.fill(); } ctx.restore(); }
+    if (ch.mask) { K.blob([[-R * .78 + fx * .3, R * .12], [R * .78 + fx * .3, R * .12], [R * .62 * jaw + fx * .2, R * .9], [-R * .62 * jaw + fx * .2, R * .9]], '#f2efe6', { lift: 3 });
+      ctx.save(); ctx.strokeStyle = 'rgba(120,110,100,.35)'; ctx.lineWidth = 2; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(-R * .6 + fx * .3, R * (.3 + k * .18)); ctx.lineTo(R * .6 + fx * .3, R * (.3 + k * .18)); ctx.stroke(); } ctx.restore(); }
+    if (ch.glasses) { ctx.save(); ctx.strokeStyle = '#2a2220'; ctx.lineWidth = 3.5; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(fx + sd * ex * (1 - Math.abs(turn) * .15), ey, er * 1.45, 0, 7); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(fx - ex + er * 1.45, ey); ctx.lineTo(fx + ex - er * 1.45, ey); ctx.stroke(); ctx.restore(); }
     // scar
     if (ch.scar) K.line([[fx + R * .5, -R * .45], [fx + R * .62, -R * .05], [fx + R * .52, R * .4]], K.shade(skin, -.35), 3.5, { alpha: .8 });
     // front hair / hat
@@ -239,6 +245,9 @@
       K.rect(-R * .94, -R * .86, R * 1.9, R * .2, ch.bandCol || '#1c1c1f', { lift: 1, shadow: .15 }); },
     bowler: (ch) => { const R = ch.headR || 58, c = ch.hatCol || '#1d1b1b';
       K.ellipse(0, -R * .64, R * 1.35, R * .2, c, { lift: 6 }); K.ellipse(0, -R * 1.02, R * .92, R * .62, c, { lift: 5 }); },
+    tophat: (ch) => { const R = ch.headR || 58, c = ch.hatCol || '#151418';
+      K.ellipse(0, -R * .64, R * 1.3, R * .2, c, { lift: 6 }); K.rect(-R * .78, -R * 1.9, R * 1.56, R * 1.28, c, { lift: 5, key: 'th' + R });
+      K.rect(-R * .8, -R * .86, R * 1.6, R * .2, '#3a3a40', { lift: 1, shadow: .1, key: 'thb' + R }); },
     police: (ch) => { const R = ch.headR || 58, c = ch.hatCol || '#1f2c4a';
       K.blob([[-R * 1.15, -R * .62], [-R * 1.25, -R * 1.25], [R * 1.25, -R * 1.25], [R * 1.15, -R * .62]], c, { lift: 5 });
       K.rect(-R * 1.05, -R * .72, R * 2.1, R * .16, '#111827', { lift: 2 });
@@ -325,6 +334,30 @@
     ctx.restore();
     arm(-1, true);                       // near arm in front
     ctx.restore(); ctx.restore();
+  };
+
+  // ---------- big hands for macro shots ----------
+  // pose: 'flat' (palm down), 'palm' (palm up), 'fist', 'point', 'pinch' (holding a pen/coin), 'cup'
+  K.bigHand = (x, y, sc, rot, o = {}) => {
+    const skin = o.skin || '#e2b48c', line = K.shade(skin, -.4), pose = o.pose || 'flat', curl = o.curl || 0;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc * (o.flip ? -1 : 1), sc);
+    if (o.sleeve) { K.rect(-70, 120, 140, 260, o.sleeve, { lift: 6, key: 'slv' + o.sleeve }); if (o.cuff) K.rect(-74, 112, 148, 34, o.cuff, { lift: 3, key: 'cuf' + o.cuff }); }
+    K.blob([[-62, -30], [60, -34], [70, 40], [50, 120], [-50, 120], [-72, 40]], skin, { lift: 6 });   // palm
+    const fingers = [[-48, -28, 72], [-16, -38, 84], [16, -36, 80], [46, -26, 64]];
+    fingers.forEach(([fx, fy, L], i) => {
+      let k = pose === 'fist' ? 1 : pose === 'point' ? (i === 0 ? 0 : 1) : pose === 'pinch' ? (i < 2 ? .55 : .9) : pose === 'cup' ? .45 : 0;
+      k = Math.min(1, k + curl * (1 - k)) ; const drum = o.drum ? Math.max(0, Math.sin((o.time || 0) * 14 - i * 1.1)) * .5 : 0; k = Math.min(1, k + drum);
+      const L2 = L * (1 - .62 * k);
+      K.limb(fx, fy, fx + (pose === 'cup' ? -i * 2 : 0), fy - L2, 30, skin, { lift: 4 });
+      if (k < .6) K.curveLine([fx - 8, fy - L2 + 14], [fx, fy - L2 + 10], [fx + 8, fy - L2 + 14], line, 2, .5);   // knuckle crease
+      else K.curveLine([fx - 12, fy - L2 + 2], [fx, fy - L2 - 6], [fx + 12, fy - L2 + 2], line, 2.5, .6);
+    });
+    const tk = pose === 'fist' ? .8 : pose === 'pinch' ? .5 : 0;
+    K.limb(o.thumbSide === 'r' ? 58 : -60, 50, o.thumbSide === 'r' ? 100 - 40 * tk : -104 + 40 * tk, -10 + 10 * tk, 34, skin, { lift: 5 });
+    if (o.ring) K.rect(-30, -44, 30, 12, '#d9b45a', { lift: 2, key: 'ring' });
+    if (o.flour) { ctx.save(); ctx.globalAlpha = .55; K.blob([[-70, 30], [70, 20], [60, 380], [-60, 380]], '#f8f4ea', { shadow: 0 }); ctx.restore(); }
+    if (o.hold) o.hold();
+    ctx.restore();
   };
 
   // ---------- props ----------

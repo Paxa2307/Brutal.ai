@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap');html,body{margin:0;background:#000}canvas{display:block}</style>
+<script>
+// episode.html#<episode_dir>/<section>: plays one narrated section from its storyboard
+const HASH = decodeURIComponent(location.hash.slice(1)), EP = HASH.slice(0, HASH.lastIndexOf('/')), SEC = HASH.slice(HASH.lastIndexOf('/') + 1);
+for (const f of ['paperkit.js', 'sets.js', `../../${EP}/motion/cast.js`, `../../${EP}/motion/ep.js`, `../../${EP}/motion/align/${SEC}.js`, `../../${EP}/motion/sb/${SEC}.js`]) document.write(`<script src="${f}"><\/script>`);
+</script></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'); S.use(ctx);
+
+// resolve shot start times from narration phrases; each shot ends where the next begins
+const SHOTS = SB.map(s => ({ ...s, t0: s.t0 ?? (s.at ? Math.max(0, S.T(s.at) - (s.lead ?? .15)) : 0) }));
+SHOTS.sort((a, b) => a.t0 - b.t0); SHOTS.forEach((s, i) => s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : AL.dur);
+window.DURATION = AL.dur; window.SHOTLIST = SHOTS.map(s => [s.id || s.at, +s.t0.toFixed(2), +(s.t1 - s.t0).toFixed(2)]);
+function drawShot(i, t) { const s = SHOTS[i]; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; s.draw(t - s.t0, s.t1 - s.t0, t, s); }
+window.render = function (t) {
+  let i = SHOTS.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SHOTS.length - 1;
+  const s = SHOTS[i], n = SHOTS[i + 1], p = SHOTS[i - 1];
+  drawShot(i, t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); S.grade(s.grade || {});
+  // transitions are owned by the incoming shot (tr: 'wipe' | 'dip' | 'flash')
+  const TR = (sh, d) => { if (!sh) return; const tr = sh.tr; if (tr === 'wipe') S.wipe(.5 + d / 1.0); else if (tr === 'dip' || tr === 'flash') { const a = 1 - Math.min(1, Math.abs(d) / .35); if (a > 0) { ctx.fillStyle = tr === 'dip' ? `rgba(0,0,0,${a})` : `rgba(255,250,240,${a})`; ctx.fillRect(0, 0, 1920, 1080); } } };
+  if (n && t > n.t0 - .6) TR(n, t - n.t0); if (t < s.t0 + .6) TR(s, t - s.t0);
+  // section head/tail fade
+  const f = Math.min(1, t / .5, (AL.dur - t) / .5); if (f < 1 && SB.fadeIn !== false) { ctx.fillStyle = `rgba(0,0,0,${1 - Math.max(0, f)})`; ctx.fillRect(0, 0, 1920, 1080); }
+};
+window.ready = document.fonts.ready.then(() => Promise.all(['900 54px "Playfair Display"', '34px "Special Elite"'].map(f => document.fonts.load(f))));
+</script></body></html>

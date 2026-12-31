@@ -14,3 +14,22 @@ window.CAST = {
   joe:     { name: 'Joe Lombardo', age: 30, skin: SKIN.pale, headR: 55, bodyW: 64, bodyH: 176, legH: 126, hair: HR.slick, hairCol: '#2c2520', hat: 'fedora', hatCol: '#5b4a3a', outfit: 'suit', coat: '#4a3d33', tie: '#262626', trousers: '#3d332b', long: 1.12, jaw: .92, scar: 1, iris: '#2e2620', eyeSize: .9, blinkOff: 1.4 },
 };
 CAST.nino12 = { ...CAST.nino9, name: 'Nino, 12', age: 12, headR: 58, scale: .8, bodyW: 62, bodyH: 160, legH: 110, armL: 74, coat: '#5a4a3c', scarf: '#b8322a', blush: .2, eyeSize: 1.1 };
+// the ten boys of the corner, 1915 (Nino is the tenth)
+Object.assign(CAST, {
+  sal9:    { name: 'Sal', age: 9, skin: '#f0c9a4', headR: 60, scale: .74, bodyW: 60, bodyH: 150, legH: 102, armL: 70, hair: K.HAIR.messy, hairCol: '#3a281c', hat: 'newsboy', hatCol: '#5b6a7a', outfit: 'coat', coat: '#6a5a44', trousers: '#3a332b', iris: '#3c5a74', eyeSize: 1.15, blush: .3, blinkOff: 1.7 },
+  benny9:  { name: 'Benny', age: 9, skin: '#f3d3b5', headR: 58, scale: .7, bodyW: 56, bodyH: 146, legH: 98, armL: 68, hair: K.HAIR.slick, hairCol: '#2c2018', hat: 'newsboy', hatCol: '#2f2f36', outfit: 'coat', coat: '#4a4a5a', trousers: '#2a2a30', iris: '#2e2620', glasses: 1, eyeSize: 1.0, blinkOff: 2.4 },
+  nicky9:  { name: 'Nicky', age: 9, skin: '#f3d3b5', headR: 59, scale: .73, bodyW: 60, bodyH: 150, legH: 102, armL: 70, hair: K.HAIR.messy, hairCol: '#2c2520', hat: 'newsboy', hatCol: '#5b4a3a', outfit: 'coat', coat: '#4a3d33', scarf: '#3a6a4a', trousers: '#3d332b', long: 1.1, iris: '#2e2620', blinkOff: .4 },
+  joe9:    { name: 'Joe', age: 9, skin: '#f3d3b5', headR: 59, scale: .73, bodyW: 60, bodyH: 150, legH: 102, armL: 70, hair: K.HAIR.messy, hairCol: '#2c2520', hat: 'newsboy', hatCol: '#5b4a3a', outfit: 'coat', coat: '#4a3d33', scarf: '#6a3a6a', trousers: '#3d332b', long: 1.1, iris: '#2e2620', blinkOff: 2.9 },
+  patsy9:  { name: 'Patsy', age: 9, skin: '#eebc9c', headR: 62, scale: .7, bodyW: 66, bodyH: 140, legH: 96, armL: 68, hair: K.HAIR.wavy, hairCol: '#5a3a22', outfit: 'coat', coat: '#7a5a3a', trousers: '#3a332b', iris: '#4a2f1c', blush: .6, jaw: 1.15, blinkOff: 1.1 },
+  dutch9:  { name: 'Dutch', age: 10, skin: '#f3d3b5', headR: 56, scale: .8, bodyW: 62, bodyH: 160, legH: 112, armL: 74, hair: K.HAIR.slick, hairCol: '#c9a45a', browCol: '#8a6a3a', hat: 'newsboy', hatCol: '#3a3a40', outfit: 'coat', coat: '#3a3a4a', trousers: '#2a2a30', iris: '#3c5a74', eyeSize: .85, jaw: 1.1, blinkOff: 3.3 },
+  mikey9:  { name: 'Mikey', age: 9, skin: '#f6dcc4', headR: 59, scale: .72, bodyW: 58, bodyH: 148, legH: 102, armL: 70, hair: K.HAIR.messy, hairCol: '#b5562a', browCol: '#9a4a24', outfit: 'coat', coat: '#4a6a4a', scarf: '#d9c36a', trousers: '#3a332b', iris: '#3f6a4a', freckles: 1, eyeSize: 1.1, blinkOff: 2.0 },
+  russoA:  { name: 'Russo', age: 6, skin: '#e2b48c', headR: 62, scale: .58, bodyW: 56, bodyH: 130, legH: 86, armL: 60, hair: K.HAIR.messy, hairCol: '#2b1d15', hat: 'newsboy', hatCol: '#6a5a4a', outfit: 'coat', coat: '#6a4a4a', trousers: '#3a332b', iris: '#4a2f1c', eyeSize: 1.2, blush: .4, blinkOff: .8 },
+  russoB:  { name: 'Russo', age: 5, skin: '#e2b48c', headR: 62, scale: .52, bodyW: 56, bodyH: 126, legH: 82, armL: 58, hair: K.HAIR.messy, hairCol: '#2b1d15', outfit: 'coat', coat: '#5a5a6a', trousers: '#3a332b', iris: '#4a2f1c', eyeSize: 1.25, blush: .5, blinkOff: 1.9 },
+  rosa4:   { name: 'Rosa', age: 4, skin: '#e2b48c', headR: 60, scale: .5, bodyW: 54, bodyH: 120, legH: 70, armL: 54, hair: K.HAIR.wavy, hairCol: '#2b1d15', outfit: 'dress', coat: '#a8423a', collar: '#efe8da', sleeve: '#a8423a', trousers: '#2a2830', iris: '#4a2f1c', eyeSize: 1.25, blush: .6, blinkOff: 2.2 },
+});
+CAST.fatherY = { ...CAST.father, name: 'Father 1904', age: 30, stubble: 0, outfit: 'coat', coat: '#4a4038', sleeve: '#4a4038', hat: 'newsboy', hatCol: '#3a3028' };
+CAST.motherY = { ...CAST.mother, name: 'Mother 1904', age: 26, coat: '#5a4a5a', sleeve: '#5a4a5a' };
+CAST.sal12 = { ...CAST.sal9, name: 'Sal, 12', age: 12, headR: 58, scale: .8, bodyW: 62, bodyH: 160, legH: 110, armL: 74, coat: '#5a4a3a' };
+CAST.rosa7 = { ...CAST.rosa4, name: 'Rosa, 7', age: 7, scale: .6, bodyH: 135, legH: 84, armL: 60 };
+CAST.nino14 = { ...CAST.nino12, name: 'Nino, 14', age: 14, headR: 57, scale: .86, bodyW: 63, bodyH: 168, legH: 118, armL: 78, coat: '#4a4038', scarf: null, hatCol: '#3d3630', blush: .1 };
+CAST.sal14 = { ...CAST.sal12, name: 'Sal, 14', age: 14, headR: 57, scale: .86, bodyW: 63, bodyH: 168, legH: 118, armL: 78, coat: '#5a4a3a' };
