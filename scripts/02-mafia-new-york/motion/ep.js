@@ -790,3 +790,49 @@
     const k = seg(u, at, at + .5); if (k > 0) { K.line([[460, 570], [lerp(460, 1460, k), 540]], '#a8241c', 16); }
     const h = seg(u, at + .5, at + 2.2); if (h > 0) { c.save(); c.font = 'italic 700 120px "Playfair Display", Georgia, serif'; c.fillStyle = '#a8241c'; c.textAlign = 'center'; c.translate(980, 360); c.rotate(-.06); const txt = hand.slice(0, Math.ceil(h * hand.length)); c.fillText(txt, 0, 0); c.restore(); } };
 })();
+
+// ================= chapter IX sets =================
+(function () {
+  const { seg, ease, lerp } = K, C = () => K.ctx(), G0 = 900;
+  E.navyCap = (sc = 1) => { const c = C(); c.save(); c.scale(sc, sc); K.poly([[-70, -30], [70, -30], [52, 4], [-52, 4]], '#f4f2ec', { lift: 4, key: 'nct' }); K.rect(-52, 2, 104, 22, '#151418', { lift: 3, key: 'ncr' }); K.poly([[-46, 24], [46, 24], [34, 46], [-34, 46]], '#151418', { lift: 3, key: 'ncv' }); K.rect(-48, 18, 96, 5, '#c9a25a', { lift: 1, key: 'ncg' }); K.ellipse(0, 12, 12, 12, '#c9a25a', { lift: 2 }); c.restore(); };
+  // a 1936 courtroom
+  E.court = (cam, t, o = {}) => { S.fill('#1e1612');
+    S.layer(cam, .7, () => { K.rect(-700, -400, 3300, 1500, '#5a3a24', { lift: 0, shadow: 0, key: 'ctw' }); for (let i = 0; i < 12; i++) K.rect(-640 + i * 300, -300, 240, 820, '#6a4630', { lift: 3, key: 'ctp' + i });
+      K.rect(760, -200, 400, 340, '#e9dcc0', { lift: 4, key: 'ctseal' }); K.ellipse(960, -30, 130, 130, '#c9a25a', { lift: 3 }); K.ellipse(960, -30, 100, 100, '#e9dcc0', { lift: 1 }); S.text('IN GOD', 960, -50, { font: S.font(26, 'type'), col: '#5a4022' }); S.text('WE TRUST', 960, -12, { font: S.font(26, 'type'), col: '#5a4022' });
+      K.rect(1400, -100, 10, 620, '#c9a25a', { lift: 3, key: 'flp' }); for (let s = 0; s < 7; s++) K.rect(1410, -80 + s * 34, 220, 34, s % 2 ? '#efeadc' : '#a8241c', { lift: 2, key: 'fls' + s }); K.rect(1410, -80, 100, 136, '#1f3a6a', { lift: 2, key: 'flc' });
+      if (o.judge) K.character(CAST.judge, 960, 560, { time: t, expr: 'cold', turn: 0, scale: .9, look: [0, .2], pose: o.gavel != null ? { sh: [.3, .3 + 1.6 * o.gavel], el: [-.6, -1.0 - .6 * o.gavel] } : undefined });
+      K.rect(620, 360, 680, 300, '#4a2e1c', { lift: 10, key: 'bench' }); K.rect(600, 340, 720, 40, '#3a2214', { lift: 8, key: 'bencht' });
+      if (o.gavel != null) { const c = C(); c.save(); c.translate(1080, 330 - 60 * o.gavel); c.rotate(-.5 + o.gavel * .5); K.rect(-6, 0, 12, 70, '#5a3a20', { lift: 4, key: 'gvh' }); K.rect(-36, -24, 72, 30, '#4a2e1c', { lift: 4, key: 'gvt' }); c.restore(); } });
+    S.layer(cam, 1, () => { if (o.behind) o.behind(); K.rect(-400, 860, 2800, 400, '#3a2a1e', { lift: 3, key: 'ctf' }); K.rect(-200, 760, 900, 50, '#5a3a24', { lift: 8, key: 'ctt1' }); K.rect(-180, 810, 860, 260, '#4a2e1c', { lift: 6, key: 'ctt1b' }); K.rect(1220, 760, 900, 50, '#5a3a24', { lift: 8, key: 'ctt2' }); K.rect(1240, 810, 860, 260, '#4a2e1c', { lift: 6, key: 'ctt2b' });
+      for (let i = 0; i < 3; i++) K.rect(-100 + i * 140, 742, 100, 20, '#efe6d0', { lift: 2, key: 'ctpap' + i }); if (o.front) o.front(); });
+    S.glow(960, 200, 900, 'rgba(255,220,160,A)', .45); S.grade({ vig: 'rgba(0,0,0,.5)' }); };
+  // the Normandie: a long liner at a Hudson pier. roll 0..1 (lays on its side), fire 0..1
+  E.liner = (x, y, sc, t, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc); const roll = ease(o.roll || 0); c.transform(1, 0, -.6 * roll, 1 - .58 * roll, 0, roll * 40); c.rotate(.04 * roll);
+    K.poly([[-760, 0], [760, 0], [820, -160], [-700, -160]], '#121418', { lift: 8, key: 'lnh' }); K.poly([[-740, 0], [760, 0], [740, 40], [-700, 40]], '#8a2a22', { lift: 2, key: 'lnr' });
+    K.rect(-560, -230, 1080, 72, '#efeadc', { lift: 6, key: 'ln1' }); K.rect(-460, -290, 860, 62, '#e6e0d0', { lift: 6, key: 'ln2' }); K.rect(-300, -340, 520, 52, '#ddd6c4', { lift: 5, key: 'ln3' });
+    for (let i = 0; i < 26; i++) K.ellipse(-520 + i * 40, -194, 7, 7, '#2a2e3a', { lift: 0, shadow: 0 });
+    for (let f = 0; f < 3; f++) { const fx = -220 + f * 200; K.poly([[fx - 46, -330], [fx + 46, -330], [fx + 40, -520], [fx - 40, -520]], '#c9402a', { lift: 6, key: 'lnf' }); K.rect(fx - 42, -540, 84, 40, '#121418', { lift: 4, key: 'lnft' }); }
+    S.text('NORMANDIE', 560, -110, { font: S.font(34, 'serif', 900), col: '#efeadc' });
+    const fire = o.fire || 0; if (fire > 0) { for (let k = 0; k < 9; k++) { const fx = -460 + k * 110, fh = (70 + 50 * Math.sin(t * 8 + k * 1.7) * Math.sin(t * 5.3 + k)) * fire; K.poly([[fx - 40, -290], [fx + 40, -290], [fx + 8, -290 - fh], [fx, -310 - fh], [fx - 12, -290 - fh * .8]], k % 2 ? '#f2a03a' : '#e8642a', { lift: 0, shadow: 0, smooth: true }); }
+      for (let k = 0; k < 7; k++) { const ph = (t * .25 + k / 7) % 1; c.save(); c.globalAlpha = .55 * fire * (1 - ph); c.filter = 'blur(14px)'; c.fillStyle = '#2a2a2e'; c.beginPath(); c.arc(-300 + k * 90 + ph * 200, -380 - ph * 520, 60 + ph * 140, 0, 7); c.fill(); c.restore(); } }
+    c.restore(); if (fire > 0) S.glow(x, y - 300 * sc, 900 * sc, 'rgba(255,140,60,A)', .7 * fire, 'screen'); };
+  // the waterfront: pier shed, a freighter, a crane, crates, longshoremen
+  E.docks = (cam, t, o = {}) => { const night = o.night; S.sky(night ? '#18203a' : '#9ab0c0', night ? '#3a4058' : '#e0dccc'); S.skyline(cam, .15, night ? '#2e3650' : '#8a96a6');
+    S.layer(cam, .35, () => { E.ship && E.ship(1500, 720, 1.6, t, { col: night ? '#1a1e28' : '#3a3e48' }); });
+    S.layer(cam, .6, () => { const c = C(); c.fillStyle = night ? '#141a2c' : '#4a6070'; c.fillRect(-1200, 700, 4400, 500);
+      K.rect(-400, 300, 1200, 420, night ? '#3a3430' : '#7a6a58', { lift: 6, key: 'dkshed' }); K.poly([[-430, 310], [830, 310], [760, 220], [-360, 220]], night ? '#2a2420' : '#5a4a3a', { lift: 6, key: 'dkroof' }); K.rect(-20, 250, 440, 70, '#efe6d0', { lift: 4, key: 'dksign' }); S.text('PIER 88', 200, 288, { font: S.font(44), col: '#3a2a1a' });
+      for (let d = 0; d < 3; d++) K.rect(-300 + d * 380, 470, 220, 250, night ? '#1a1612' : '#3a2e24', { lift: 2, key: 'dkdoor' + d });
+      // crane
+      K.rect(1000, 120, 40, 600, '#6a2a22', { lift: 5, key: 'crn' }); c.save(); c.translate(1020, 140); c.rotate(-.35 + Math.sin(t * .3) * .05); K.rect(0, -16, 560, 32, '#7a3228', { lift: 5, key: 'crnb' }); K.line([[540, 0], [540, 300]], '#2a2a2a', 4); K.rect(500, 300, 80, 60, '#8a6a3a', { lift: 4, key: 'crnc' }); c.restore(); });
+    S.layer(cam, 1, () => { K.rect(-800, 780, 3600, 400, night ? '#2a241e' : '#6a5a48', { lift: 4, key: 'dkpier' }); const c = C(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 3; for (let i = 0; i < 40; i++) { c.beginPath(); c.moveTo(-800 + i * 100, 780); c.lineTo(-820 + i * 100, 1180); c.stroke(); }
+      for (const [bx, by, n] of [[160, 780, 3], [1500, 780, 2]]) for (let k = 0; k < n; k++) K.rect(bx + k * 110, by - 100 - (k === 1 ? 90 : 0), 100, 90, '#9a7a4a', { lift: 6, key: 'dkcr' + bx + k });
+      if (o.front) o.front(); });
+    if (night) { S.glow(960, 400, 1100, 'rgba(255,210,140,A)', .25); S.grade({ vig: 'rgba(0,0,10,.55)' }); } };
+  // a paper eye on a stick
+  E.eye = (x, y, k, t) => { if (k <= 0) return; const c = C(); c.save(); c.translate(x, y); c.scale(k, k); K.ellipse(0, 0, 46, 28, '#f4efe2', { lift: 6 }); const lx = Math.sin(t * .9 + x) * 14; K.ellipse(lx, 0, 18, 18, '#2a3a4a', { lift: 1 }); K.ellipse(lx, 0, 8, 8, '#0a0a0a', { lift: 0, shadow: 0 }); c.restore(); };
+  // stairs with banister inside the Brooklyn house
+  E.staircase = (x, y, sc = 1, kid) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc);
+    for (let s = 0; s < 8; s++) K.rect(-s * 70, -s * 60, 300, 60, '#6a4630', { lift: 4, key: 'stc' + s });
+    if (kid) kid();
+    K.line([[200, -20], [-300, -470]], '#4a2e1c', 18); for (let s = 0; s < 8; s++) K.rect(170 - s * 70, -60 - s * 60, 12, 120, '#4a2e1c', { lift: 3, key: 'stb' + s }); c.restore(); };
+})();
