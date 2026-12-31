@@ -1,0 +1,11 @@
+MAIN TITLE (62 chars):
+So You Were Born Poor in 1920s New York (and Joined the Mafia)
+
+Alternatives (for an A/B test in YouTube Studio "Test & compare"):
+So You Were Born Poor in New York and Joined the Mafia
+So You Were Born on Mulberry Street (Newsboy to Mafia Boss)
+
+THUMBNAIL: see thumbnail-prompts.md
+A (main): meme duel, newsboy in the snow vs mob boss, no text
+B: rank lineup, headline "FROM NEWSBOY TO BOSS"
+C: the ending, boss watering a fig tree, two men at the gate, no text
