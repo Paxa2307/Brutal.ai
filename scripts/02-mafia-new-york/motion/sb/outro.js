@@ -83,7 +83,7 @@
     { id: 'born', at: '…and that was the life', tr: 'dip', draw(u, D, t) {
         const cam = S.mv(u, D, { x: 40, y: 40, z: 2.1 }, { x: 0, y: -60, z: 1.0 });
         S.mulberry(cam, t, { front: () => E.newsboy(t, { shout: [] }) });
-        const k = seg(u, 1.2, 2.2); if (k > 0) { const c = C(); c.save(); c.fillStyle = `rgba(14,10,8,${.55 * k})`; c.fillRect(0, 0, 1920, 1080); c.globalAlpha = k; c.translate(960, 520); const s = lerp(1.1, 1, ease(k)); c.scale(s, s);
+        const k = seg(u, 1.2, 2.2); if (k > 0) { const c = C(); c.save(); c.fillStyle = `rgba(14,10,8,${.55 * k})`; c.fillRect(0, 0, 1920, 1080); c.globalAlpha = k; c.translate(960, 250); const s = lerp(1.1, 1, ease(k)); c.scale(s, s);
           S.text('BORN INTO', 0, 0, { font: S.font(150), col: '#efe6d0' }); c.fillStyle = '#c0281c'; c.fillRect(-300, 80, 600, 10); c.restore(); }
       } },
     // which chapter would you have walked away at?
