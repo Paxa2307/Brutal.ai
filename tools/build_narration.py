@@ -3,7 +3,7 @@ import json, re, sys
 
 src, tags_file, out = sys.argv[1], sys.argv[2], sys.argv[3]
 text = open(src).read().split('\n---\n', 1)[1]
-NUM = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten']
+NUM = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve']
 sections = []
 for block in re.split(r'\n(?=## )', text):
     lines = block.strip().splitlines()
@@ -14,7 +14,7 @@ for block in re.split(r'\n(?=## )', text):
     spoken = '\n'.join(re.sub(r'[*_]', '', l) for l in body)
     m = re.match(r'CHAPTER ([IVX]+) — (.+)', head)
     if m:
-        n = ['I','II','III','IV','V','VI','VII','VIII','IX','X'].index(m.group(1))
+        n = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'].index(m.group(1))
         sid = f'ch{n+1:02d}'
         spoken = f'Chapter {NUM[n]}. [pause] {m.group(2).title()}. [long pause]\n' + spoken
     else:
