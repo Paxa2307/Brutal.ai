@@ -25,7 +25,7 @@
    - **License:** Standard YouTube License. Галочки «Allow embedding» и «Publish to subscriptions feed» оставьте.
    - **Allow automatic chapters:** выключите, у нас свои главы.
 7. **Subtitles:** Add → Upload file → With timing → `subtitles.en.srt`.
-8. **End screen:** шаблон «1 video + subscribe» на последние 20 секунд (там, где карточки «Viking / Roman / Pirate»). Видео в конечной заставке: эпизод 01 (Япония).
+8. **End screen:** шаблон «1 video + subscribe», длительность 7 секунд (с 28:17 до конца, когда на экране карточки Viking / Roman / Pirate). Карточки занимают центр кадра, поэтому элементы ставьте в нижние углы. Видео в заставке: эпизод 01 (Япония).
 9. **Visibility:** «Schedule». Удобные окна для США: пятница, суббота или воскресенье, 14:00–16:00 по нью-йоркскому времени (по Москве 22:00–00:00).
 10. После публикации закрепите комментарий из `pinned-comment.txt`.
 
