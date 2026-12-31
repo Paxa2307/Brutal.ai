@@ -12,7 +12,7 @@ const cv = document.getElementById('c'), ctx = cv.getContext('2d'); S.use(ctx);
 // resolve shot start times from narration phrases; each shot ends where the next begins
 const SHOTS = SB.map(s => ({ ...s, t0: s.t0 ?? (s.at ? Math.max(0, S.T(s.at) - (s.lead ?? .15)) : 0) }));
 SHOTS.sort((a, b) => a.t0 - b.t0); SHOTS.forEach((s, i) => s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : AL.dur);
-window.DURATION = AL.dur; window.SHOTLIST = SHOTS.map(s => [s.id || s.at, +s.t0.toFixed(2), +(s.t1 - s.t0).toFixed(2)]);
+window.DURATION = AL.dur; window.SHOTLIST = SHOTS.map(s => [s.id || s.at, +s.t0.toFixed(2), +(s.t1 - s.t0).toFixed(2), s.tr || ""]);
 function drawShot(i, t) { const s = SHOTS[i]; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; s.draw(t - s.t0, s.t1 - s.t0, t, s); }
 window.render = function (t) {
   let i = SHOTS.findIndex(s => t >= s.t0 && t < s.t1); if (i < 0) i = SHOTS.length - 1;
