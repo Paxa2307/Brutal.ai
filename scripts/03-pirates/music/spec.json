@@ -537,5 +537,71 @@
     1.6
    ]
   ]
+ },
+ "ch09": {
+  "seed": 19,
+  "hits": [
+   0.2
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "A quartermaster speaks for the crew",
+    "tension"
+   ],
+   [
+    "The captain of the Defiance is voted out",
+    "shanty"
+   ],
+   [
+    "Your father spent thirty years",
+    "sorrow"
+   ],
+   [
+    "You've been one for ten minutes",
+    "tavern"
+   ],
+   [
+    "You take a bigger ship",
+    "anthem"
+   ],
+   [
+    "Quamino is your quartermaster now",
+    "tavern"
+   ],
+   [
+    "In 1720, you have the year",
+    "shanty"
+   ],
+   [
+    "You burn the ones that fight",
+    "battle"
+   ],
+   [
+    "Your name starts to appear",
+    "tavern"
+   ],
+   [
+    "Somewhere on the Thames",
+    "sorrow"
+   ],
+   [
+    "One night, far off the African coast",
+    "sea"
+   ],
+   [
+    "Quamino doesn't laugh.",
+    "sorrow"
+   ]
+  ],
+  "silences": [
+   [
+    "You don't have an answer",
+    1.5
+   ]
+  ]
  }
 }
