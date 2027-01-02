@@ -21,8 +21,8 @@
     // 1708: the ship comes back without him
     { id: 'return', at: 'In 1708', tr: 'wipe', draw(u, D, t) {
         const R = rel('In 1708'), cam = S.mv(u, D, { x: -200, y: -60, z: 1.0 }, { x: -60, y: -20, z: 1.1 });
-        E.thames(cam, t, { tide: .9, stairsX: 240, ships: false, barge: () => E.ship(lerp(1900, 1250, ease(seg(u, 0, D))), 700, .7, t, { masts: 3, furl: seg(u, 1, 4), flag: 'union', flagAt: 'stern', flagW: 120, col: '#4a3424' }),
-          front: () => { K.character(CAST.mother, 60, 300, { time: t, scale: .9, expr: u > R('without him') ? 'sad' : 'worried', turn: .4, look: [1, .2] }); K.character(CAST.tom12, 170, 300, { time: t, scale: .9, expr: u > R('without him') ? 'sad' : 'neutral', turn: .4, look: [1, .2] }); } });
+        E.thames(cam, t, { tide: .6, stairsX: 240, ships: false, barge: () => E.ship(lerp(1900, 1250, ease(seg(u, 0, D))), 700, .7, t, { masts: 3, furl: seg(u, 1, 4), flag: 'union', flagAt: 'stern', flagW: 120, col: '#4a3424' }),
+          front: () => { K.character(CAST.mother, 520, 1050, { time: t, scale: 1.05, expr: u > R('without him') ? 'sad' : 'worried', turn: .4, look: [1, .2] }); K.character(CAST.tom12, 690, 1050, { time: t, scale: 1.05, expr: u > R('without him') ? 'sad' : 'neutral', turn: .4, look: [1, .2] }); } });
         S.label('FROM JAMAICA  ·  1708', 70, 106, seg(u, .3, 1.2));
         S.label('WITHOUT HIM', 1850, 980, seg(u, R('without him'), R('without him') + .6), { align: 'right', size: 40 });
       } },

@@ -136,7 +136,7 @@
     for (const side of [-1, 1]) {
       const sq = 1 - Math.abs(turn) * .35 * (side * turn < 0 ? 1.4 : .6);  // perspective squash
       const cx = fx + side * ex * (1 - Math.abs(turn) * .15) + turn * er * .4 * (side === Math.sign(turn) ? -.2 : .2), cy = ey;
-      const lid = Math.min(1, (e.lid || 0) + blink * (1 - (e.lid || 0))), low = e.low || 0;
+      const bl = Math.max(blink, side === 1 ? (s.wink || 0) : 0), lid = Math.min(1, (e.lid || 0) + bl * (1 - (e.lid || 0))), low = e.low || 0;
       // sclera
       ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy, er * sq, er * 1.08, 0, 0, Math.PI * 2);
       ctx.save(); ctx.shadowColor = 'rgba(35,22,10,.25)'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 2; ctx.fillStyle = '#fbf6ea'; ctx.fill(); ctx.restore();
@@ -146,7 +146,7 @@
       ctx.fillStyle = '#16100c'; ctx.beginPath(); ctx.arc(px, py, pr * .62, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(px - er * .2, py - er * .22, er * .16, 0, Math.PI * 2); ctx.fill();
       // upper lid (skin paper sliding down) and lower lid
-      const slant = -(e.brow || 0) * er * .45 * (1 - blink), ly = cy - er * 1.2 + er * 2.2 * lid, li = ly + slant * (lid > .05 || slant > 0 ? 1 : 0), lo = ly - slant * .6;
+      const slant = -(e.brow || 0) * er * .45 * (1 - bl), ly = cy - er * 1.2 + er * 2.2 * lid, li = ly + slant * (lid > .05 || slant > 0 ? 1 : 0), lo = ly - slant * .6;
       const xi = cx - side * er * 1.3, xo = cx + side * er * 1.3;
       ctx.fillStyle = K.shade(skin, -.08); ctx.beginPath(); ctx.moveTo(xi, cy - er * 1.4); ctx.lineTo(xo, cy - er * 1.4); ctx.lineTo(xo, lo); ctx.lineTo(xi, li); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = line; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xi, li); ctx.lineTo(xo, lo); ctx.stroke();
@@ -350,7 +350,7 @@
     K.rect(-w * .16, -h * 1.12, w * .32, h * .16, K.shade(skin, -.12), { lift: 2 });
     const HS = ch.headScale ?? 1.3;
     ctx.save(); ctx.translate(0, -h * 1.1 - (ch.headR || 58) * .95 * HS); ctx.rotate(o.headTilt || 0); ctx.scale(HS, HS);
-    K.head(ch, e, { turn: o.turn || 0, blink, talk: o.talk || 0, look: o.look, time: t });
+    K.head(ch, e, { turn: o.turn || 0, blink, wink: o.wink || 0, talk: o.talk || 0, look: o.look, time: t });
     ctx.restore();
     arm(-1, true);                       // near arm in front
     ctx.restore(); ctx.restore();

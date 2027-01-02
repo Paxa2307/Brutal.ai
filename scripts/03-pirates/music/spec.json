@@ -1,0 +1,9 @@
+{
+ "cold_open": {"seed": 3, "moods": [[0, "dark"], ["Tonight, you are nine", "sea"]], "hits": [0.2]},
+ "ch01": {"seed": 5, "hits": [0.2], "silences": [["You looked.", 1.0]],
+  "moods": [[0, "dark"], ["Congratulations", "shanty"], ["None of it is for you", "sea"], ["Then the tide comes back", "tension"], ["Your best friend is Ned", "warm"],
+            ["Your father is a sailor", "sea"], ["And there, on a tall post", "dark"], ["You looked.", "tension"], ["That winter", "warm"]]},
+ "ch02": {"seed": 7, "hits": [0.2, "Pike has him flogged"], "bells": ["Four days later"],
+  "moods": [[0, "dark"], ["A scavenger takes", "sea"], ["In 1708", "sorrow"], ["A month later", "shanty"], ["You also learn who's in charge", "tension"],
+            ["Pike has him flogged", "dark"], ["Four days later", "sorrow"]]}
+}

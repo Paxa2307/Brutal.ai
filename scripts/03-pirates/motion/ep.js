@@ -480,3 +480,62 @@
     if (o.total) { const [txt, at] = o.total, k = seg(u, at, at + .8); if (k > 0) { c.save(); c.fillStyle = '#2a1a10'; c.fillRect(640, 260 + lines.length * 92 - 40, 700 * k, 4); c.restore(); E.inkWrite(txt, 960, 260 + lines.length * 92 + 60, k, 90, '#7a1c14'); } }
   }); };
 })();
+
+// ================= chapter III: crown, parchment, Kingston, pie, tear, gun deck, loot =================
+(function () {
+  const { seg, ease, lerp } = K, C = () => K.ctx(), clamp = E.clamp;
+  E.crown = (x, y, s = 1, col = '#c9a44a') => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s);
+    K.rect(-110, -10, 220, 50, '#7a1f1f', { lift: 4, key: 'crcap' }); K.poly([[-120, 40], [-130, -70], [-70, -20], [0, -100], [70, -20], [130, -70], [120, 40]], col, { lift: 7, key: 'crown' + col });
+    for (const [gx, gy, gc] of [[-130, -74, '#b8322a'], [0, -104, '#2a5a9a'], [130, -74, '#b8322a']]) K.ellipse(gx, gy, 14, 14, gc, { lift: 3 });
+    K.rect(-124, 20, 248, 26, K.shade(col, -.15), { lift: 3, key: 'crband' + col }); for (let i = -2; i <= 2; i++) K.ellipse(i * 48, 33, 8, 8, i % 2 ? '#2a7a4a' : '#b8322a', { lift: 2 }); c.restore(); };
+  E.seal = (x, y, s = 1, k = 1) => { if (k <= 0) return; const c = C(); c.save(); c.translate(x, y); const sc = s * (1 + (1 - ease(k)) * .8); c.scale(sc, sc); c.globalAlpha *= clamp(k * 2);
+    K.poly([[-14, 40], [-40, 150], [-10, 130], [0, 160], [14, 40]], '#8a1c1c', { lift: 3, key: 'sealrib' }); K.poly([[6, 40], [40, 150], [12, 128], [20, 40]], '#a82424', { lift: 3, key: 'sealrib2' });
+    const pts = []; for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, r = 70 + (i % 3 ? 0 : 7); pts.push([Math.cos(a) * r, Math.sin(a) * r]); } K.poly(pts, '#9a2020', { lift: 6, key: 'sealwax' });
+    K.ellipse(0, 0, 50, 50, '#b02a26', { lift: 2 }); c.save(); c.scale(.32, .32); E.crown(0, 10, 1, '#7a1414'); c.restore(); c.restore(); };
+  // a parchment that unrolls downward; lines = [[txt, k, o]]
+  E.parchment = (x, y, w, h, k, o = {}) => { const c = C(), hh = h * ease(clamp(k)); c.save(); c.translate(x, y);
+    K.poly([[-w / 2, 0], [w / 2, 0], [w / 2 + 6, hh], [-w / 2 - 6, hh]], '#eee0bc', { smooth: true, lift: 10 }); c.save(); c.beginPath(); c.rect(-w / 2 - 10, 0, w + 20, hh); c.clip();
+    if (o.title) S.text(o.title, 0, 90, { font: S.font(o.titleSize || 54), col: '#3a2010' }); (o.lines || []).forEach(([txt, lk, lo = {}], i) => { if (lk > 0) E.inkWrite(txt, lo.x ?? 0, lo.y ?? 180 + i * 70, lk, lo.size || 40, lo.col || '#2a1a10', lo.kind || 'script'); });
+    if (o.inside) o.inside(); c.restore();
+    for (const yy of [0, hh]) { K.rect(-w / 2 - 30, yy - 22, w + 60, 44, '#d8c8a0', { lift: 6, key: 'roll' + w }); K.ellipse(-w / 2 - 30, yy, 14, 22, '#c0ae88', { lift: 2 }); K.ellipse(w / 2 + 30, yy, 14, 22, '#c0ae88', { lift: 2 }); }
+    c.restore(); };
+  E.palm = (x, y, s, t, seed = 0) => { const c = C(), sw = Math.sin(t * 1.1 + seed) * .04; c.save(); c.translate(x, y); c.scale(s, s);
+    const tr = []; for (let i = 0; i <= 10; i++) { const k = i / 10; tr.push([Math.sin(k * 2.2 + seed) * 40 * k + 60 * k * k - 18 + 18 * k * .3, -k * 520]); }
+    for (let i = 0; i < 10; i++) K.poly([[tr[i][0] - 20 + i, tr[i][1]], [tr[i + 1][0] - 19 + i, tr[i + 1][1] - 4], [tr[i + 1][0] + 19 - i, tr[i + 1][1]], [tr[i][0] + 20 - i, tr[i][1] + 4]], i % 2 ? '#7a5a3a' : '#6a4a30', { lift: 3, key: 'palmtr' + i });
+    const top = tr[10]; c.translate(top[0], top[1]); c.rotate(sw);
+    for (let f = 0; f < 7; f++) { const a = -Math.PI / 2 + (f - 3) * .48 + (f > 3 ? .2 : 0), L = 230 + (f % 2) * 40, pts = [[0, 0]];
+      for (let j = 1; j <= 8; j++) { const kk = j / 8, ax = Math.cos(a) * L * kk, ay = Math.sin(a) * L * kk + kk * kk * 120; pts.push([ax - Math.sin(a) * 26 * Math.sin(kk * Math.PI), ay + Math.cos(a) * 26 * Math.sin(kk * Math.PI)]); }
+      for (let j = 7; j >= 1; j--) { const kk = j / 8, ax = Math.cos(a) * L * kk, ay = Math.sin(a) * L * kk + kk * kk * 120; pts.push([ax + Math.sin(a) * 18 * Math.sin(kk * Math.PI), ay - Math.cos(a) * 18 * Math.sin(kk * Math.PI)]); }
+      K.poly(pts, f % 2 ? '#3a7a3a' : '#4a8a40', { smooth: true, lift: 5 }); }
+    for (const [cx2, cy2] of [[-14, 14], [12, 18], [0, 26]]) K.ellipse(cx2, cy2, 15, 15, '#5a4026', { lift: 3 }); c.restore(); };
+  // Kingston harbour: turquoise bay, blue hills, pastel warehouses, stone quay, palms
+  E.kingston = (cam, t, o = {}) => { E.sky(cam, t, 'carib', { seed: 21 });
+    S.layer(cam, .15, () => { K.poly([[-600, 560], [-200, 380], [200, 450], [600, 330], [1000, 420], [1400, 350], [1900, 440], [2500, 400], [2500, 620], [-600, 620]], '#6a8aa8', { lift: 0, shadow: 0, key: 'bluem' }); });
+    E.seaBack(cam, t, 'carib', 600, {}); if (o.far) S.layer(cam, .5, o.far);
+    S.layer(cam, .8, () => { for (let i = 0; i < 7; i++) { const x = -350 + i * 260, hgt = 200 + (i * 37) % 80, col = ['#e8c8a0', '#c8d8c0', '#e8b8a0', '#d8d0b0', '#b8c8d8', '#e8d0a0', '#d0b8a8'][i];
+        K.rect(x, 840 - hgt, 230, hgt, col, { lift: 6, key: 'kw' + i }); K.poly([[x - 14, 840 - hgt], [x + 115, 840 - hgt - 70], [x + 244, 840 - hgt]], '#8a4a30', { lift: 5, key: 'kr' + i });
+        for (let j = 0; j < 2; j++) K.rect(x + 40 + j * 110, 840 - hgt + 50, 44, 60, '#4a5a6a', { lift: 2, key: 'kwin' + i + j }); K.rect(x + 90, 770, 50, 70, '#5a3a26', { lift: 2, key: 'kdoor' + i }); }
+      if (o.ship) o.ship(); });
+    S.layer(cam, 1, () => { K.rect(-600, 840, 3200, 500, '#a89a80', { lift: 8, key: 'kquay' }); S.stone(-600, 840, 3200, 400, .35); E.palm(-120, 900, 1.0, t, 1); E.palm(1980, 900, .9, t, 3);
+      if (o.front) o.front(); });
+  };
+  E.pie = (x, y, r, k, slices) => { const c = C(); let a0 = -Math.PI / 2; K.ellipse(x, y + 12, r + 8, r + 8, 'rgba(0,0,0,.2)', { lift: 0, shadow: 0, texture: false });
+    slices.forEach(([fr, col, lab, lk = 1, pop = 0], i) => { const a1 = a0 + fr * Math.PI * 2 * clamp(k), mid = (a0 + a1) / 2, ox = Math.cos(mid) * pop, oy = Math.sin(mid) * pop, pts = [[x + ox, y + oy]];
+      for (let j = 0; j <= 24; j++) { const a = a0 + (a1 - a0) * j / 24; pts.push([x + ox + Math.cos(a) * r, y + oy + Math.sin(a) * r]); } if (a1 > a0 + .01) K.poly(pts, col, { smooth: true, lift: 6 });
+      if (lab && lk > 0) S.label(lab, x + ox + Math.cos(mid) * r * 1.35, y + oy + Math.sin(mid) * r * 1.25, lk, { size: 28, align: 'center' }); a0 = a1; }); };
+  // the sky tearing: a jagged bright crack across the frame, k 0..1 opening then closing
+  E.tear = (k, seed = 3) => { if (k <= 0) return; const c = C(), r = K.rng(seed), pts = []; for (let x = -40; x <= 1960; x += 80) pts.push([x, 420 + (r() - .5) * 160 + Math.sin(x * .004) * 80]);
+    const w = Math.sin(clamp(k) * Math.PI) * 70; c.save(); c.fillStyle = '#fffaf0'; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y - w / 2) : c.moveTo(x, y - w / 2)); for (let i = pts.length - 1; i >= 0; i--) c.lineTo(pts[i][0], pts[i][1] + w / 2); c.closePath();
+    c.shadowColor = 'rgba(255,240,200,.9)'; c.shadowBlur = 60; c.fill(); c.restore(); };
+  // the gun deck: low beams, a row of cannons, square ports of light, a lantern
+  E.gunDeck = (cam, t, o = {}) => { S.fill('#1c140e');
+    S.layer(cam, .7, () => { K.rect(-500, 80, 2900, 900, '#3a2a1e', { lift: 0, shadow: 0, key: 'gdwall' }); for (let i = 0; i < 6; i++) { const px = -200 + i * 420; K.rect(px, 420, 150, 130, o.pal === 'night' ? '#2a3a5a' : '#a8c8d8', { lift: 2, key: 'gport' + i }); S.glow(px + 75, 485, 260, 'rgba(255,240,210,A)', .25, 'screen'); }
+      for (let i = 0; i < 8; i++) K.rect(-500 + i * 380, -60, 60, 1200, '#2a1c12', { lift: 4, key: 'gknee' + i }); });
+    S.layer(cam, .85, () => { for (let i = 0; i < 6; i++) E.cannon(-125 + i * 420, 700, .8, t, { fire: o.fires ? o.fires[i % o.fires.length] : undefined, recoil: o.recoil ? o.recoil(i) : 0 }); });
+    S.layer(cam, 1, () => { K.rect(-500, 760, 2900, 600, '#4a3624', { lift: 0, shadow: 0, key: 'gfloor' }); for (let i = 0; i < 5; i++) K.rect(-500, -40 + i * 0, 2900, 70, '#24180e', { lift: 6, key: 'gbeam' });
+      const sw = Math.sin(t * 1.3) * .15, c = C(); c.save(); c.translate(960, 30); c.rotate(sw); K.line([[0, 0], [0, 110]], '#1a120a', 4); K.rect(-26, 110, 52, 70, '#5a4020', { lift: 4, key: 'lant' }); K.ellipse(0, 145, 14, 20, '#ffd890', { lift: 0, shadow: 0 }); c.restore(); S.glow(960 + Math.sin(sw) * -150, 175, 560, 'rgba(255,190,110,A)', .5, 'screen');
+      if (o.front) o.front(); });
+  };
+  E.sack = (x, y, s, col = '#a88a5a', lab) => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s); K.blob([[-60, 0], [-70, -80], [-40, -150], [0, -170], [40, -150], [70, -80], [60, 0]], col, { lift: 6 }); K.line([[-30, -150], [30, -150]], '#5a4020', 5); if (lab) S.text(lab, 0, -70, { font: S.font(24, 'type'), col: '#4a2a14' }); c.restore(); };
+  E.coinPile = (x, y, n, r = 18, col = '#c8ccd0') => { let i = 0; for (let row = 0; i < n; row++) { const w = Math.max(1, 9 - row); for (let j = 0; j < w && i < n; j++, i++) E.coin(x + (j - (w - 1) / 2) * r * 1.5, y - row * r * .9, r, col, i); } };
+})();
