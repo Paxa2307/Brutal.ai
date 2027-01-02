@@ -3,7 +3,7 @@
 **Format:** cold open + 12 chapters · second person · present tense
 **Recurring threads:**
 - **Your name:** at nine you can't write it. A parson's wife teaches you to scratch THOMAS COLE on a slate. At sea nobody writes it down: the ship's books just say "boy". The first paper you ever sign with your name is the pirates' articles. The last paper with your name on it is sold for a penny at your hanging.
-- **Your father:** a sailor for thirty years who survives by one rule: "Head down, hands on the rope." The sea pays him in pennies and keeps him. You refuse to live his long life.
+- **Your father:** a sailor for thirty years who survives by one rule: "Head down, hands on the rope." The sea pays him in pennies and keeps him. You refuse to live his long life. When you choose the crew over the pardon, you turn his rule around: "Heads up, lads." Your last words on the gallows are "Head up."
 - **Ned Barlow:** your best friend from the mud. Keeps his head down, joins the Navy, lives a long life. He is on the ship that hunts you.
 - **Quamino:** a young man from the Gold Coast, freed from a captured slave ship, who signs the articles as your equal. The law will not even grant him a trial.
 - **Mary and little Will:** a tavern keeper's daughter in Nassau and the son you have together. She begs you to take the King's pardon.
@@ -363,24 +363,65 @@ Others laugh in Rogers's face and sail off to keep going.
 That November, off the coast of North Carolina, the Navy catches Edward Teach. Blackbeard.
 They cut off his head and hang it from the bowsprit.
 
-Mary doesn't argue. She just holds Will, and looks at you, and says:
+Mary doesn't argue. She doesn't shout.
+She just holds Will against her shoulder, looks at you, and says three words.
 "Take it, Tom."
-You could.
-You could stay here, fix boats, grow old, and let your son see you grey.
-Head down. Hands on the rope.
 
-But Price is dead, shot in a boarding off Hispaniola.
-And the crew is in the tavern, and they're waiting for their quartermaster to tell them what he thinks.
-And an honest seaman earns twenty-five shillings a month.
-And you remember eleven shillings in a jar.
+That night you don't sleep.
+You sit in the doorway of the driftwood house and watch your son breathe.
+He has your father's hands. Small and square, already gripping everything they touch.
+You could take the pardon in the morning.
+You could stay here, mend boats, grow old, and let this boy see you grey.
+Nobody would ever hang you. Nobody would ever put you in a cage.
+Head down. Hands on the rope. A long life.
+For the first time, it doesn't sound like cowardice.
+It sounds like love.
 
+Then you walk down to the beach and look across the harbour at the *Defiance*, riding at anchor in the moonlight.
+Evan Price is dead, shot in a boarding off Hispaniola. He died with his head in your lap, and the last thing he said was "Look after them."
+Sam Hatch, whose jaw never healed straight, is on that ship.
+Quamino is on that ship. The pardon was written for Englishmen. Nobody has said what it means for a man who was bought and sold.
+Fifty men who signed their names on a barrel next to yours. Who voted for you. Who chose you to speak for them.
+Some of them have no home to go back to. Some of them never had one.
+That ship is the only place in the world that ever treated them like men.
+They're waiting in the tavern for their quartermaster.
+And if you take the pardon, they'll sail without you, or they won't sail at all.
+
+You sit on the sand until the stars go out.
+Twice you stand up to go back to the house.
+Twice you stop.
+
+At sunrise, you walk into the tavern.
+Fifty men fall silent.
+Nobody pushes. Nobody shouts. They just look at you,
+the way you once looked at Evan Price, the day he asked who would come.
+
+You climb up onto a table.
+"My father kept his head down for thirty years," you say.
+"He hauled the rope, he never looked a captain in the eye, and when he died, they sent my mother eleven shillings.
+That's what the world thinks a sailor is worth. Eleven shillings, and a piece of old sail to be buried in.
+On this ship, we decided we're worth more.
+Every one of you signed his name on that paper. So did I.
+And I'm not going to scratch mine out."
+You look at Quamino. At Sam. At the empty place by the door where Price used to stand.
+"I won't keep my head down. Not any more. Not while one of you is still sailing.
+Heads up, lads."
+
+For a moment, nothing.
+Then Sam Hatch bangs his cup on the table.
+Then Quamino.
+Then all of them, fifty cups, like a drumbeat, until the driftwood walls shake.
 The *Defiance* votes.
-Forty-one to nine.
-You don't take the pardon.
+Fifty hands go up.
+Not one against.
 
-At dawn, Mary stands on the beach with Will in her arms.
+At noon, the *Defiance* weighs anchor.
+The black flag climbs the mast, and fifty men cheer so loudly that they hear it on the Governor's warships across the bay.
+On the beach, Mary stands with Will in her arms.
 She doesn't wave.
-That's the last time you see her.
+Then, at the very last moment, she lifts the boy's small hand, and waves it for him.
+You wave back until the beach is gone.
+That's the last time you see them.
 
 ---
 
@@ -532,10 +573,12 @@ She didn't wave.
 
 The chaplain asks if you have anything to say.
 You think about it.
-You think about eleven shillings in a jar. About the paper on a barrel. About a beach in Nassau at sunset, and a boy who is five years old now and will be told his father died at sea.
+You think about eleven shillings in a jar. About the paper on a barrel. About fifty cups banging on a table.
+About a beach in Nassau, and a small hand waving, and a boy who is five years old now and will be told his father died at sea.
 That's what they say about sailors who never come home.
 It's even true.
-"Head down," you say.
+You lift your head, and look out over the river, over the children in the mud, over ten thousand faces.
+"Head up," you say.
 And they put the rope around your neck.
 
 Afterwards, they cover your body in tar, so it lasts, and put it in an iron cage on a post, at the wide part of the river where it starts to smell of the sea.
@@ -556,7 +599,7 @@ From the mud of the Thames to the quarterdeck of a pirate ship — and back to t
 That's how one life rose and fell through the golden age of piracy, chapter by chapter.
 
 Your father kept his head down for thirty years, and the sea paid him eleven shillings.
-You refused.
+You kept yours up.
 You got a vote, a share, a wife, a son, and your name in every newspaper in London.
 A merry life and a short one.
 You got both.
