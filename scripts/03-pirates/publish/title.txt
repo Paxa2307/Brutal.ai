@@ -1,0 +1,11 @@
+MAIN TITLE (59 chars):
+So You Were Born Poor in 1700s London (and Became a Pirate)
+
+Alternatives (for an A/B test in YouTube Studio "Test & compare"):
+So You Were Born in the Thames Mud and Became a Pirate Captain
+So You Were Born Poor and Joined the Golden Age of Piracy
+
+THUMBNAIL: see thumbnail-prompts.md
+A (main): meme duel, mudlark boy in the Thames vs pirate captain, no text
+B: rank lineup, headline "FROM MUDLARK TO CAPTAIN"
+C: the pardon, a captain between his wife and baby and his crew, no text
