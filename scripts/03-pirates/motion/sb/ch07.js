@@ -115,7 +115,7 @@
         const R = rel('In the summer of 1718'), nm = R('You call him Will'), hold = R('You hold him on the beach');
         const cam = u < hold ? S.mv(u, hold, { x: -100, y: 120, z: 2.0 }, { x: -60, y: 140, z: 2.2 }) : S.mv(u - hold, D - hold, { x: -60, y: 120, z: 1.9 }, { x: 0, y: -30, z: 1.0 });
         E.nassau(cam, t, { pal: 'dusk', sun: true, ships: 5, front: () => {
-          K.character(tom, 900, 1060, { time: t, scale: 1.15, turn: .15, expr: 'warm', look: [.3, .6], headTilt: .1, pose: { sh: [.35, .35], el: [1.3, 1.3] } });
+          K.character(tom, 900, 1060, { time: t, scale: 1.15, turn: .15, expr: 'warm', look: [.3, .6], headTilt: .1, pose: { sh: [.3, .3], el: [-1.9, -1.9] } });
           E.baby(905, 850, 1.1, t, { hand: u > nm ? Math.max(0, Math.sin(t * 1.5)) : 0, look: [.5, -.8], sleep: u > hold + 3 });
           if (u > hold) K.character(CAST.mary, 1160, 1070, { time: t, scale: 1.05, turn: -.35, flip: true, expr: 'warm', look: [-.8, -.1] }); } });
         S.label('SUMMER 1718', 70, 106, seg(u, .2, .8) * (1 - seg(u, nm - .3, nm))); S.label('WILL', 70, 106, seg(u, nm + .3, nm + .8) * (1 - seg(u, hold - .3, hold)), { size: 44 });

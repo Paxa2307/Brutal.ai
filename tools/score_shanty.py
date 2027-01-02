@@ -173,6 +173,12 @@ def render(plan):
     for h in plan.get('hits', []):
         place(G['timp'], B.timpani(True), h, 1.0); place(G['reed'], reed([50, 57, 62, 65], 3.0, 1.0, .01), h, 1.2)
         place(G['bass'], bowed_bass(26, 3.0, 1.0), h, 1.0)
+    KN = np.zeros((2, L), np.float32)
+    for i, h in enumerate(plan.get('knocks', [])):  # tin cups on a wooden table: kept out of the level curve and silences
+        tq = tt(.25); knock = lp(A.noise(len(tq)), 1800) * np.exp(-tq * 28) + np.sin(2 * np.pi * 180 * tq) * np.exp(-tq * 22) * .8
+        n = 1 + min(i, 14)  # more cups join: thicker and louder
+        for j in range(min(n, 6)): place(KN, np.tanh(1.5 * knock) * (1 if j == 0 else .5), h + j * .012, (.35 + .04 * min(n, 14)) * (1 + .1 * (i % 2)), rng.uniform(-.6, .6))
+        place(KN, bodhran('low', .5), h, .25 + .02 * min(n, 14))
     for h in plan.get('bells', []):
         place(G['bell'], bell(), h, 1.0, .2)
     target = {'reed': -27, 'fid': -27, 'whis': -29, 'drum': -27, 'bass': -24, 'drone': -31, 'hum': -28, 'timp': -25, 'bell': -26}
@@ -195,6 +201,9 @@ def render(plan):
         mix[:, max(0, a - ramp):a] *= np.linspace(1, 0, min(ramp, a))
         mix[:, a:b] = 0.0
         mix[:, b:b + ramp] *= np.linspace(0, 1, len(mix[0, b:b + ramp]))
+    if plan.get('knocks'):
+        pk = np.abs(KN).max()
+        if pk > 0: mix += reverb(KN * np.float32(.3 / pk), 1.2, .18)[:, :mix.shape[1]]
     return mix
 
 if __name__ == '__main__':

@@ -377,5 +377,165 @@
     "sea"
    ]
   ]
+ },
+ "ch08": {
+  "seed": 18,
+  "hits": [
+   0.2
+  ],
+  "knocks": [
+   [
+    "bangs his cup",
+    0.1
+   ],
+   [
+    "bangs his cup",
+    1.1
+   ],
+   [
+    "Then Quamino.",
+    0.1
+   ],
+   [
+    "Then Quamino.",
+    0.6
+   ],
+   [
+    "Then Quamino.",
+    1.1
+   ],
+   [
+    "Then all of them",
+    0.2
+   ],
+   [
+    "Then all of them",
+    0.7
+   ],
+   [
+    "Then all of them",
+    1.2
+   ],
+   [
+    "Then all of them",
+    1.7
+   ],
+   [
+    "Then all of them",
+    2.2
+   ],
+   [
+    "Then all of them",
+    2.7
+   ],
+   [
+    "Then all of them",
+    3.2
+   ],
+   [
+    "Then all of them",
+    3.7
+   ],
+   [
+    "Then all of them",
+    4.2
+   ],
+   [
+    "Then all of them",
+    4.7
+   ],
+   [
+    "Then all of them",
+    5.2
+   ]
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "A gunner aims the guns",
+    "sea"
+   ],
+   [
+    "And it comes just as London",
+    "tension"
+   ],
+   [
+    "In July 1718, a former privateer",
+    "dark"
+   ],
+   [
+    "Nassau splits in two",
+    "tension"
+   ],
+   [
+    "That November",
+    "dark"
+   ],
+   [
+    "Mary doesn't argue",
+    "sorrow"
+   ],
+   [
+    "You could take the pardon",
+    "warm"
+   ],
+   [
+    "Then you walk down to the beach",
+    "sea"
+   ],
+   [
+    "Evan Price is dead",
+    "sorrow"
+   ],
+   [
+    "Fifty men who signed",
+    "tension"
+   ],
+   [
+    "You sit on the sand",
+    "dark"
+   ],
+   [
+    "At sunrise, you walk into the tavern",
+    "tension"
+   ],
+   [
+    "On this ship, we decided",
+    "battle"
+   ],
+   [
+    "Heads up, lads!",
+    "anthem"
+   ],
+   [
+    "For a moment, nothing",
+    "silence"
+   ],
+   [
+    "Then all of them",
+    "battle"
+   ],
+   [
+    "The Defiance votes.",
+    "anthem"
+   ],
+   [
+    "On the beach, Mary stands",
+    "sorrow"
+   ],
+   [
+    "You wave back",
+    "warm"
+   ]
+  ],
+  "silences": [
+   [
+    "Fifty men fall silent",
+    1.6
+   ]
+  ]
  }
 }

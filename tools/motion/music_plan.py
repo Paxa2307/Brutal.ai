@@ -29,7 +29,7 @@ for sec, sp in spec.items():
     D = round(al['dur'] + 1.0, 2); ms = [(T(a), m) for a, m in sp['moods']]
     secs = [[t, ms[i + 1][0] if i + 1 < len(ms) else D, m] for i, (t, m) in enumerate(ms)]
     plan = {'duration': D, 'seed': sp.get('seed', 1), 'sections': secs, 'hits': [T(h) for h in sp.get('hits', [])],
-            'bells': [T(h) for h in sp.get('bells', [])], 'silences': [[T(a), T(a) + d] for a, d in sp.get('silences', [])]}
+            'bells': [T(h) for h in sp.get('bells', [])], 'knocks': [T(h) if not isinstance(h, list) else T(h[0]) + h[1] for h in sp.get('knocks', [])], 'silences': [[T(a), T(a) + d] for a, d in sp.get('silences', [])]}
     plans[sec] = plan
     score.write(os.path.join(ep, 'music', sec + '.wav'), score.render(plan)); print(sec, secs)
 json.dump(plans, open(pp, 'w'), indent=1)

@@ -132,7 +132,8 @@
     c.save(); c.fillStyle = K.shade(hull, -.2); for (let k = 0; k < 14; k++) c.fillRect(-hl + 110 + k * (L - 180) / 13, -hh - 18, 5, 18); c.restore();
     K.rect(-hl + 100, -hh - 22, L - 110, 7, K.shade(hull, -.15), { lift: 2, key: 'rail' + masts });
     if (o.name) { c.save(); c.scale(o.flip ? -1 : 1, 1); S.text(o.name, (o.flip ? 1 : -1) * (-hl + 160), -hh * .28, { font: S.font(26, 'type'), col: '#e8d8b0' }); c.restore(); }
-    if (o.deckCrew) o.deckCrew(hh);
+    if (typeof o.deckCrew === 'function') o.deckCrew(hh);
+    else if (o.deckCrew > 0) { const n = o.deckCrew; for (let i = 0; i < n; i++) { const px = -hl + 160 + (i + .5) * (L - 300) / n, bob = Math.abs(Math.sin(t * 6 + i)) * 6; c.save(); c.fillStyle = 'rgba(30,22,18,.92)'; c.beginPath(); c.arc(px, -hh - 62 - bob, 14, 0, 7); c.fill(); c.fillRect(px - 12, -hh - 48 - bob, 24, 34); c.restore(); } }
     // flag
     const fk = o.flag; if (fk) { if (o.flagAt === 'stern') K.line([[-hl + 20, -sternH], [-hl + 20, -sternH - 190]], '#3a2a1a', 5); const fm = o.flagAt === 'stern' ? [-hl + 20, -sternH - 186 + (o.flagDrop || 0)] : [mastX[mainI], -hh - mastH - 4 + (o.flagDrop || 0)]; if (o.broken && o.flagAt !== 'stern') {} else {
       K.line([[fm[0], fm[1]], [fm[0], fm[1] - 10]], '#3a2a1a', 3); c.save(); c.translate(fm[0], fm[1]); c.scale(o.flip ? -1 : 1, 1); E.flag(0, -4, o.flagW || 150, t, fk, { flip: true }); c.restore(); } }
