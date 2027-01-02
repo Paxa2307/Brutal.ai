@@ -603,3 +603,22 @@
     c.save(); c.translate(-80, -20); c.scale(.55, .55); K.head(CAST.will, o.expr ? K.EXPR[o.expr] : K.EXPR.warm, { time: t, turn: -.3, look: o.look || [0, -.5], blink: o.sleep ? 1 : 0 }); c.restore();
     if (o.hand != null) { c.save(); c.translate(-10 + Math.sin(t * 3) * 6 * o.hand, -60 - o.hand * 40); K.ellipse(0, 0, 16, 14, CAST.will.skin, { lift: 3 }); c.restore(); } c.restore(); };
 })();
+
+// ---- Chapter XI: the Admiralty court at the Old Bailey ----
+(function () {
+  const C = () => K.ctx();
+  // cold stone hall: tall windows, the royal arms, the judge's bench; o.bench (judge behind), o.dock (prisoner), o.front
+  E.court = (cam, t, o = {}) => { S.fill('#2a2a2e');
+    S.layer(cam, .55, () => { K.rect(-500, -200, 2900, 1500, '#8c8a84', { lift: 0, shadow: 0, key: 'cwall' }); const c = C();
+      c.save(); c.strokeStyle = 'rgba(60,60,58,.35)'; c.lineWidth = 3; for (let r = 0; r < 18; r++) { const y = -200 + r * 80; c.beginPath(); c.moveTo(-500, y); c.lineTo(2400, y); c.stroke(); for (let k = 0; k < 20; k++) { const x = -500 + k * 160 + (r % 2) * 80; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 80); c.stroke(); } } c.restore();
+      for (const wx of [-260, 180, 1580, 2020]) { K.rect(wx, 40, 240, 560, '#b8c4cc', { lift: 4, key: 'cwin' + wx }); const cc = C(); cc.save(); cc.strokeStyle = '#4a4a48'; cc.lineWidth = 10; cc.strokeRect(wx, 40, 240, 560); cc.lineWidth = 5; for (let i = 1; i < 4; i++) { cc.beginPath(); cc.moveTo(wx, 40 + i * 140); cc.lineTo(wx + 240, 40 + i * 140); cc.stroke(); } cc.beginPath(); cc.moveTo(wx + 120, 40); cc.lineTo(wx + 120, 600); cc.stroke(); cc.restore();
+        S.glow(wx + 120, 700, 420, 'rgba(200,215,230,A)', .25, 'screen'); }
+      // royal arms above the bench
+      K.rect(840, 40, 240, 260, '#7a1c1c', { lift: 6, key: 'arms' }); K.poly([[880, 110], [1040, 110], [1040, 210], [960, 270], [880, 210]], '#c9a44a', { lift: 4, key: 'shield' }); K.poly([[900, 130], [1020, 130], [1020, 200], [960, 245], [900, 200]], '#1c2a5a', { lift: 0, shadow: 0, key: 'shield2' }); E.crown(960, 70, .8);
+      K.rect(500, 300, 920, 60, '#5a1c1c', { lift: 4, key: 'drape' }); for (let i = 0; i < 9; i++) K.poly([[500 + i * 102, 360], [602 + i * 102, 360], [551 + i * 102, 400]], '#5a1c1c', { lift: 2, key: 'drp' + i }); });
+    S.layer(cam, .8, () => { if (o.bench) o.bench(); K.rect(500, 560, 920, 60, '#3a2a1c', { lift: 8, key: 'bench' }); K.rect(520, 620, 880, 460, '#4a3424', { lift: 6, key: 'bench2' }); const c = C(); c.save(); c.strokeStyle = 'rgba(30,20,12,.5)'; c.lineWidth = 4; for (let i = 0; i < 6; i++) c.strokeRect(550 + i * 142, 660, 110, 180); c.restore();
+      K.rect(-500, 1000, 2900, 300, '#3a3632', { lift: 0, shadow: 0, key: 'cfloor' }); if (o.mid) o.mid(); });
+    S.layer(cam, 1, () => { if (o.dock) { K.rect(1500, 880, 520, 40, '#3a2a1c', { lift: 8, key: 'dockr' }); o.dock(); K.rect(1500, 920, 520, 200, '#4a3424', { lift: 6, key: 'dockb' }); for (let i = 0; i < 7; i++) K.rect(1520 + i * 80, 700, 10, 190, '#2a1c12', { lift: 3, key: 'dsp' + i }); K.rect(1500, 690, 520, 16, '#2a1c12', { lift: 4, key: 'dtop' }); }
+      if (o.front) o.front(); });
+  };
+})();

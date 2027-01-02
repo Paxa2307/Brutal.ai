@@ -666,5 +666,83 @@
     1.2
    ]
   ]
+ },
+ "ch11": {
+  "seed": 21,
+  "hits": [
+   0.2
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "A captain stands on his quarterdeck",
+    "tension"
+   ],
+   [
+    "In February 1722",
+    "sea"
+   ],
+   [
+    "Half your crew is drunk",
+    "tavern"
+   ],
+   [
+    "You give the order to run",
+    "battle"
+   ],
+   [
+    "Twelve of your men",
+    "sorrow"
+   ],
+   [
+    "The first man to climb over",
+    "dark"
+   ],
+   [
+    "The trial is held in London",
+    "tension"
+   ],
+   [
+    "But the thing that convicts you",
+    "dark"
+   ],
+   [
+    "Ten letters scratched",
+    "sorrow"
+   ],
+   [
+    "Quamino isn't in court",
+    "dark"
+   ],
+   [
+    "The judge puts on a square",
+    "tension"
+   ],
+   [
+    "Two hundred yards",
+    "sorrow"
+   ]
+  ],
+  "silences": [
+   [
+    "You strike the black flag yourself",
+    1.2
+   ],
+   [
+    "\"Hello, Tom,\"",
+    2.0
+   ],
+   [
+    "THOMAS COLE.",
+    1.2
+   ],
+   [
+    "It considered them cargo",
+    1.4
+   ]
+  ]
  }
 }
