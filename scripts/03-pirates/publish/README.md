@@ -25,7 +25,7 @@
    - **License:** Standard YouTube License. Галочки «Allow embedding» и «Publish to subscriptions feed» оставьте.
    - **Allow automatic chapters:** выключите, у нас свои главы.
 7. **Subtitles:** Add → Upload file → With timing → `subtitles.en.srt`.
-8. **End screen:** шаблон «1 video + subscribe», длительность 7 секунд (последние 7 секунд, когда на экране карточки Viking / Roman / Wild West). Карточки занимают центр кадра, поэтому элементы ставьте в нижние углы. Видео в заставке: эпизод 02 (Нью-Йорк).
+8. **End screen:** шаблон «1 video + subscribe», длительность 7 секунд (с 30:53 до конца, когда на экране карточки Viking / Roman / Wild West). Карточки занимают центр кадра, поэтому элементы ставьте в нижние углы. Видео в заставке: эпизод 02 (Нью-Йорк).
 9. **Visibility:** «Schedule». Удобные окна для США: пятница, суббота или воскресенье, 14:00–16:00 по нью-йоркскому времени.
 10. После публикации закрепите комментарий из `pinned-comment.txt`.
 
