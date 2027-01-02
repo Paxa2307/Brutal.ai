@@ -175,7 +175,7 @@ S.font = (sz, kind = 'serif') => kind === 'type' ? `${sz}px "IM Fell English"` :
   // 18th-century passers-by and crews, stable per seed
   const pick = (r, a) => a[Math.floor(r() * a.length) % a.length];
   const makePerson0 = (seed, o = {}) => { const r = K.rng(seed * 7919 + 13);
-    const female = o.female ?? r() < .35, skin = pick(r, ['#f1cfae', '#ecb999', '#d9a27a', '#c98c66', '#8a5a3a', '#6b4430', '#f4dcc4']), hairCol = pick(r, ['#2a1c14', '#5a3a1c', '#8a5a2a', '#c9a45a', '#7a7268', '#1a1410', '#a8582a']);
+    const female = o.female ?? ((o.kind === 'sailor' || o.kind === 'pirate') ? (r(), false) : r() < .35), skin = pick(r, ['#f1cfae', '#ecb999', '#d9a27a', '#c98c66', '#8a5a3a', '#6b4430', '#f4dcc4']), hairCol = pick(r, ['#2a1c14', '#5a3a1c', '#8a5a2a', '#c9a45a', '#7a7268', '#1a1410', '#a8582a']);
     const base = { name: 'extra', age: 18 + Math.floor(r() * 40), skin, headR: 52 + r() * 8, bodyW: 60 + r() * 16, bodyH: 160 + r() * 24, legH: 110 + r() * 18, hairCol, iris: pick(r, ['#4a3a2a', '#3a2a1c', '#4a6a8a', '#3f6a4a']), blinkOff: r() * 3.7, jaw: .95 + r() * .25, eyeSize: .85 + r() * .25, nose: pick(r, [null, null, 'long', 'hook']) };
     if (female) return { ...base, hair: K.HAIR.bun, hat: r() < .7 ? 'mobcap' : null, outfit: 'gown', coat: pick(r, ['#5a3a4a', '#3a4a5a', '#5a5040', '#6a4a3a', '#4a5a4a']), skirt: pick(r, ['#5a5040', '#4a3a3a', '#3a3a4a', '#6a5a44']), sleeve: '#d8d0bc', apron: pick(r, ['#ece4d0', '#d8d0bc', false]), shawl: r() < .4 ? pick(r, ['#6a4a3a', '#3a3a4a', '#7a2a22']) : null, trousers: '#2a2830', ...(o.extra || {}) };
     const kind = o.kind || pick(r, ['sailor', 'sailor', 'sailor', 'town']);

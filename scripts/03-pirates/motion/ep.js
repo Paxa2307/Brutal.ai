@@ -94,19 +94,23 @@
       const furl = o.furl || 0, tiers = masts === 1 ? 1 : 3;
       if (masts === 1) { // fore-and-aft gaff mainsail + jib
         const b = Math.sin(t * 1.6 + seed) * 8, f = 1 - furl;
-        K.blob([[mx + 10, top + 40], [mx + 10, -hh - 30], [mx + 10 - 360 * f, -hh - 24], [mx - 330 * f - b, top + 200 + (1 - f) * 100], [mx - 250 * f, top + 60]], sail, { lift: 5 });
-        K.line([[mx + 10, -hh - 28], [mx - 380 * f, -hh - 22]], '#4a3220', 7);
-        K.blob([[mx + 14, top + 30], [mx + 20, -hh - 20], [hl + 180 - b, -hh + 2], [mx + 160 + b, top + 160]], K.shade(sail, -.04), { lift: 5 });
+        const curve = (a, b2, d, n = 8) => { const out = []; for (let i = 1; i < n; i++) { const q = i / n, nx = -(b2[1] - a[1]), ny = b2[0] - a[0], L2 = Math.hypot(nx, ny) || 1; out.push([lerp(a[0], b2[0], q) + nx / L2 * Math.sin(q * Math.PI) * d, lerp(a[1], b2[1], q) + ny / L2 * Math.sin(q * Math.PI) * d]); } return out; };
+        const tack = [mx - 6, -hh - 34], throat = [mx - 6, top + 70], peak = [mx - 300 * f, top + 10 + (1 - f) * 200], clew = [mx - 380 * f, -hh - 28];
+        K.poly([throat, tack, ...curve(tack, clew, -10), clew, ...curve(clew, peak, 26 + b), peak, ...curve(peak, throat, -6)], sail, { smooth: true, lift: 5 });
+        c.save(); c.globalAlpha = .16; c.strokeStyle = '#6a5a40'; c.lineWidth = 1.5; for (let k = 1; k < 5; k++) { const q = k / 5; c.beginPath(); c.moveTo(lerp(tack[0], clew[0], q), lerp(tack[1], clew[1], q)); c.lineTo(lerp(throat[0], peak[0], q), lerp(throat[1], peak[1], q)); c.stroke(); } c.restore();
+        K.line([[tack[0] + 4, tack[1] + 4], [clew[0] - 20, clew[1] + 6]], '#4a3220', 7); K.line([[throat[0], throat[1]], [peak[0] - 10, peak[1] - 4]], '#4a3220', 6);
+        const jh = [mx + 12, top + 40], jt = [hl + 200, -hh - 30], jc = [mx + 60, -hh - 30];
+        K.poly([jh, ...curve(jh, jt, -18 - b * .5), jt, jc], K.shade(sail, -.04), { smooth: true, lift: 5 });
       } else for (let k = 0; k < tiers; k++) { const y1 = top + 30 + k * mh * .3, y2 = y1 + mh * .27, w1 = (110 - k * -18) * (i === mainI ? 1.1 : 1), w2 = w1 * 1.15, b = (Math.sin(t * 1.5 + seed + k + i) * 6 + 20) * (1 - furl);
         K.rect(mx - w1 - 14, y1 - 6, (w1 + 14) * 2, 11, '#4a3220', { lift: 2, key: 'yard' + k + i + masts });
-        if (furl < .98) { const yb = lerp(y2, y1 + 10, furl); K.blob([[mx - w1, y1 + 2], [mx + w1, y1 + 2], [mx + w2 + b * .3, yb], [mx, yb + b * (o.flip ? .4 : .6)], [mx - w2 + b * .3, yb]], k % 2 ? K.shade(sail, -.05) : sail, { lift: 4 });
+        if (furl < .98) { const yb = lerp(y2, y1 + 10, furl); E.sail(mx - w1, mx + w1, y1 + 2, mx - w2 + b * .3, mx + w2 + b * .3, yb, b * .7, k % 2 ? K.shade(sail, -.05) : sail);
           if (o.sailMark && i === mainI && k === 1) o.sailMark(mx, (y1 + yb) / 2); }
         else K.rect(mx - w1, y1 + 2, w1 * 2, 12, K.shade(sail, -.1), { lift: 2, key: 'furl' + k + i }); }
       // crow's nest
       if (i === mainI && masts > 1) K.rect(mx - 26, top + mh * .3 + 10, 52, 14, '#4a3220', { lift: 3, key: 'nest' + masts });
     });
     // jib sails for square riggers
-    if (masts > 1 && !(o.furl > .5)) { const fx = mastX[mastX.length - 1], top = -hh - mastH * .82; K.blob([[fx + 14, top + 40], [hl + 200, -hh + 4], [fx + 60, -hh - 30]], K.shade(sail, -.03), { lift: 4 }); }
+    if (masts > 1 && !(o.furl > .5)) { const fx = mastX[mastX.length - 1], top = -hh - mastH * .82, a = [fx + 14, top + 40], b2 = [hl + 200, -hh + 4], pts = [a]; for (let i = 1; i < 8; i++) { const q = i / 8; pts.push([lerp(a[0], b2[0], q) + Math.sin(q * Math.PI) * 24, lerp(a[1], b2[1], q) - Math.sin(q * Math.PI) * 14]); } pts.push(b2, [fx + 60, -hh - 30]); K.poly(pts, K.shade(sail, -.03), { smooth: true, lift: 4 }); }
     // bowsprit
     K.poly([[hl - 30, -hh + 20], [hl + 240, -hh - 40], [hl + 244, -hh - 30], [hl - 20, -hh + 36]], '#4a3220', { lift: 3, key: 'bsp' + masts });
     if (o.bowHead) o.bowHead(hl + 240, -hh - 40);
@@ -130,9 +134,16 @@
     if (o.name) { c.save(); c.scale(o.flip ? -1 : 1, 1); S.text(o.name, (o.flip ? 1 : -1) * (-hl + 160), -hh * .28, { font: S.font(26, 'type'), col: '#e8d8b0' }); c.restore(); }
     if (o.deckCrew) o.deckCrew(hh);
     // flag
-    const fk = o.flag; if (fk) { const fm = o.flagAt === 'stern' ? [-hl - 10, -sternH - 60] : [mastX[mainI], -hh - mastH - 4 + (o.flagDrop || 0)]; if (o.broken && o.flagAt !== 'stern') {} else {
+    const fk = o.flag; if (fk) { if (o.flagAt === 'stern') K.line([[-hl + 20, -sternH], [-hl + 20, -sternH - 190]], '#3a2a1a', 5); const fm = o.flagAt === 'stern' ? [-hl + 20, -sternH - 186 + (o.flagDrop || 0)] : [mastX[mainI], -hh - mastH - 4 + (o.flagDrop || 0)]; if (o.broken && o.flagAt !== 'stern') {} else {
       K.line([[fm[0], fm[1]], [fm[0], fm[1] - 10]], '#3a2a1a', 3); c.save(); c.translate(fm[0], fm[1]); c.scale(o.flip ? -1 : 1, 1); E.flag(0, -4, o.flagW || 150, t, fk, { flip: true }); c.restore(); } }
     c.restore(); };
+  // square sail: straight head along the yard, splayed leeches, bellied foot, seams
+  E.sail = (xl, xr, yt, bl, br, yb, belly, col) => { const c = C(), pts = [[xl, yt], [xr, yt]]; for (let i = 0; i <= 10; i++) { const f = i / 10; pts.push([lerp(br, bl, f) + Math.sin(f * Math.PI) * belly * .3, yb + Math.sin(f * Math.PI) * (belly + 12) - 6]); }
+    const sideBulge = (a, b2, y1, y2, d) => { const out = []; for (let i = 1; i < 6; i++) { const f = i / 6; out.push([lerp(a, b2, f) + Math.sin(f * Math.PI) * d, lerp(y1, y2, f)]); } return out; };
+    const full = [[xl, yt], [xr, yt], ...sideBulge(xr, br, yt, yb, 10), ...pts.slice(2), ...sideBulge(bl, xl, yb, yt, -10)];
+    K.poly(full, col, { smooth: true, lift: 4 });
+    c.save(); c.globalAlpha = .18; c.strokeStyle = '#6a5a40'; c.lineWidth = 1.5; for (let k = 1; k < 5; k++) { const f = k / 5, x1 = lerp(xl, xr, f), x2 = lerp(bl, br, f); c.beginPath(); c.moveTo(x1, yt + 4); c.quadraticCurveTo((x1 + x2) / 2 + belly * .2, (yt + yb) / 2, x2, yb + Math.sin(f * Math.PI) * (belly + 12) - 10); c.stroke(); }
+    c.globalAlpha = .12; c.beginPath(); c.moveTo(xl + 6, yt + 16); c.lineTo(xr - 6, yt + 16); c.stroke(); c.restore(); };
   // a puff of cannon smoke with a flash
   E.smokeBurst = (x, y, dt, s = 1, flip) => { const c = C(); c.save(); c.translate(x, y); c.scale(flip ? -s : s, s);
     if (dt < .15) { c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = `rgba(255,220,140,${1 - dt / .15})`; c.beginPath(); c.ellipse(60, 0, 80, 34, 0, 0, 7); c.fill(); c.restore(); }
@@ -176,13 +187,14 @@
       const r = K.rng(21); for (let i = 0; i < 60; i++) { const x = r() * 4400 - 1200, y = top + 30 + r() * 500; c.save(); c.globalAlpha = .5; K.ellipse(x, y, 20 + r() * 60, 5 + r() * 10, r() < .5 ? '#5a4a36' : '#7a6a52', { lift: 0, shadow: 0, texture: false }); c.restore(); }
       for (let i = 0; i < 14; i++) { const x = r() * 4000 - 1000, y = top + 60 + r() * 400; K.ellipse(x, y, 40 + r() * 80, 8 + r() * 10, '#8a9084', { lift: 0, shadow: 0, texture: false }); c.save(); c.globalAlpha = .4; K.ellipse(x - 10, y - 2, 30, 3, '#dcd8c6', { shadow: 0, texture: false }); c.restore(); }
       // old boat ribs
-      for (let k = 0; k < 7; k++) K.curveLine([400 + k * 30, 840], [380 + k * 30, 790], [420 + k * 34, 770], '#3a2e22', 8);
+      K.poly([[330, 850], [640, 830], [700, 800], [620, 868], [360, 876]], '#3a2e22', { lift: 3, key: 'wreck' }); for (let k = 0; k < 6; k++) K.poly([[380 + k * 48, 856], [392 + k * 48, 790 - (k % 2) * 14], [402 + k * 48, 792 - (k % 2) * 14], [394 + k * 48, 858]], '#4a3a2a', { lift: 3, key: 'rib' + k });
+      for (let k = 0; k < 5; k++) K.rect(1300 + k * 70, 760 - (k % 2) * 20, 18, 60 + (k % 2) * 20, '#3a2e22', { lift: 3, key: 'post' + k });
       // scattered finds
       for (let i = 0; i < 30; i++) { const x = r() * 3600 - 800, y = top + 80 + r() * 400; K.ellipse(x, y, 7 + r() * 8, 5 + r() * 5, r() < .6 ? '#2a2420' : '#8a8478', { lift: 1, texture: false }); } });
     // the tide itself: a water sheet creeping over the mud
-    if (tide > .05) S.layer(cam, .85, () => { const c = C(); c.save(); c.globalAlpha = .92; c.fillStyle = P.water[1]; c.beginPath(); c.moveTo(-1400, 560); c.lineTo(3400, 560); for (let x = 3400; x >= -1400; x -= 30) c.lineTo(x, wl + waveY(x, t * 1.6, 2, 6)); c.closePath(); c.fill(); c.restore();
+    if (tide > .05) S.layer(cam, .85, () => { const c = C(); c.save(); c.globalAlpha = .92; c.fillStyle = P.water[1]; c.beginPath(); c.moveTo(-1400, 700); c.lineTo(3400, 700); for (let x = 3400; x >= -1400; x -= 30) c.lineTo(x, wl + waveY(x, t * 1.6, 2, 6)); c.closePath(); c.fill(); c.restore();
       c.strokeStyle = 'rgba(240,236,220,.55)'; c.lineWidth = 3; c.beginPath(); for (let x = -1400; x <= 3400; x += 30) c.lineTo(x, wl + waveY(x, t * 1.6, 2, 6)); c.stroke(); });
-    if (o.stairs !== false) S.layer(cam, 1, () => E.stairs(o.stairsX ?? -160, 1100, t));
+    if (o.stairs !== false) S.layer(cam, 1, () => E.stairs(o.stairsX ?? 240, 1100, t));
     if (o.front) S.layer(cam, 1, o.front);
     if (tide > .05 && o.frontWater) S.layer(cam, 1, () => { const c = C(); c.save(); c.globalAlpha = .55; c.fillStyle = P.water[2]; c.fillRect(-1400, o.frontWater, 4800, 800); c.restore(); });
   };
@@ -190,6 +202,7 @@
   E.stairs = (x, y, t) => { const c = C(); c.save(); c.translate(x, y);
     K.rect(-900, -820, 900, 840, '#4a3a2c', { lift: 8, key: 'wall' }); c.save(); c.strokeStyle = 'rgba(20,12,6,.35)'; c.lineWidth = 3; for (let k = 0; k < 16; k++) { c.beginPath(); c.moveTo(-900 + k * 58, -820); c.lineTo(-900 + k * 58, 20); c.stroke(); } c.restore();
     c.save(); c.globalAlpha = .35; K.rect(-900, -300, 900, 320, '#2a3a2a', { lift: 0, shadow: 0, key: 'slime' }); c.restore();
+    K.poly([[-10, -770], [120, -770], [480, -10], [480, 30], [380, 30], [-10, -640]], '#3e3024', { lift: 6, key: 'stairbody' });
     for (let k = 0; k < 9; k++) K.rect(-10 + k * 46, -760 + k * 88, 120, 22, '#6a5a44', { lift: 4, key: 'step' + k });
     K.line([[20, -800], [420, -20]], '#3a2e22', 8); for (let k = 0; k < 6; k++) K.line([[20 + k * 80, -800 + k * 156], [20 + k * 80, -860 + k * 156]], '#3a2e22', 6);
     // houses above the wall
@@ -243,6 +256,7 @@
       if (o.oldRank) { S.text(o.oldRank, -315, row - 46, { font: S.font(24, 'script'), col: 'rgba(40,26,16,.75)' }); }
       if (o.blank) { const kb = seg(u, 2.2, 3.0); if (kb > 0) { c.save(); c.globalAlpha = kb; K.blob([[-350, row - 14], [-300, row - 26], [-270, row - 4], [-290, row + 20], [-340, row + 18]], '#1a120c', { lift: 1, shadow: .1 }); c.restore(); } }
       else E.inkWrite(o.rank, -315, row, seg(u, 2.2, 3.0), 26, '#7a1c14');
+      if (o.remark) E.inkWrite(o.remark, -135, row, seg(u, 2.8, 3.6), 22, '#3a2418');
       // right page: chapter title
       S.text('Chapter ' + o.num, 400, -260, { font: S.font(44, 'italic'), col: '#5a3a2a', alpha: seg(u, .4, 1.0) });
       E.inkWrite(o.title, 400, -110, seg(u, .7, 1.9), o.titleSize || 104, '#1e140c', 'serif');
@@ -254,12 +268,12 @@
       const qk = u < 3.1 ? 1 : 1 - seg(u, 3.1, 3.7); if (qk > 0 && k > .5) { const qx = u < 2.2 ? lerp(W / 2 - 390, W / 2 + 560, seg(u, .7, 2.0)) : lerp(W / 2 - 390, W / 2 - 200, seg(u, 2.2, 3.0)), qy = H / 2 + (u < 2.2 ? -120 : row) + Math.sin(u * 30) * 4 * (u < 3 ? 1 : 0);
         c.save(); c.globalAlpha = qk; E.quill(qx, qy - 10, 1); c.restore(); }
     });
-    S.grade({ vig: 'rgba(20,10,4,.6)' }); };
+    };
   // handwritten text that appears left to right (k 0..1), centred at x
   E.inkWrite = (txt, x, y, k, size, col = '#2a1a10', kind = 'script') => { if (k <= 0 || !txt) return; const c = C(); c.save(); c.font = S.font(size, kind); const w = c.measureText(txt).width;
     c.beginPath(); c.rect(x - w / 2 - 10, y - size * 1.2, (w + 20) * clamp(k), size * 2.4); c.clip(); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, x, y); c.restore(); };
   E.quill = (x, y, s = 1) => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s); c.rotate(-.7);
-    K.blob([[0, 0], [8, -40], [30, -160], [60, -300], [40, -320], [10, -200], [-6, -60]], '#f2ede0', { lift: 8 }); K.line([[0, 0], [44, -300]], '#b8ae98', 2); K.line([[0, 0], [4, -30]], '#1a120c', 3); c.restore(); };
+    K.blob([[0, 0], [14, -50], [52, -150], [86, -280], [70, -330], [30, -300], [4, -200], [-6, -70]], '#f2ede0', { lift: 8 }); for (let k = 0; k < 9; k++) K.line([[8 + k * 7, -60 - k * 28], [30 + k * 8, -70 - k * 28]], 'rgba(120,110,90,.5)', 1.5); K.line([[0, 0], [44, -300]], '#b8ae98', 2); K.line([[0, 0], [4, -30]], '#1a120c', 3); c.restore(); };
 
   // ---------- slate with chalk letters ----------
   E.slate = (x, y, s, txt, k, t, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s); c.rotate(o.rot ?? -.03);
@@ -267,9 +281,9 @@
     c.save(); c.globalAlpha = .12; for (let i = 0; i < 18; i++) K.curveLine([-250 + i * 30, -150], [-230 + i * 30, 0], [-260 + i * 30, 150], '#e8e8e0', 8); c.restore();
     if (o.ghost) { c.save(); c.globalAlpha = .18; c.font = S.font(64, 'type'); c.fillStyle = '#e8e8e0'; c.textAlign = 'center'; c.fillText(o.ghost, 0, 90); c.restore(); }
     const lines = txt.split('\n'); let total = lines.reduce((a, l) => a + l.length, 0), shown = Math.floor(clamp(k) * total + .001);
-    lines.forEach((ln, li) => { c.font = S.font(o.size || 92, 'type'); c.textAlign = 'left'; c.textBaseline = 'middle'; const w = c.measureText(ln).width; let xx = -w / 2;
-      for (let i = 0; i < ln.length; i++) { if (shown <= 0) break; const ch = ln[i], cw = c.measureText(ch).width; c.save(); c.fillStyle = '#eceae2'; c.globalAlpha = .92; c.translate(xx, (li - (lines.length - 1) / 2) * 110 + Math.sin(i * 7.3) * 3); c.rotate(Math.sin(i * 3.1) * .05); c.fillText(ch, 0, 0); c.restore(); xx += cw + 6; shown--; } });
-    if (o.chalk && k > 0 && k < 1) { K.rect(-40 + 260 * k, 40, 50, 18, '#f4f2ea', { lift: 4, key: 'chalk' }); }
+    let chalkAt = null; lines.forEach((ln, li) => { c.font = S.font(o.size || 92, 'type'); c.textAlign = 'left'; c.textBaseline = 'middle'; const w = c.measureText(ln).width; let xx = -w / 2;
+      for (let i = 0; i < ln.length; i++) { if (shown <= 0) break; const ch = ln[i], cw = c.measureText(ch).width; c.save(); c.fillStyle = '#eceae2'; c.globalAlpha = .92; c.translate(xx, (li - (lines.length - 1) / 2) * 110 + Math.sin(i * 7.3) * 3); c.rotate(Math.sin(i * 3.1) * .05); c.fillText(ch, 0, 0); c.restore(); xx += cw + 6; shown--; chalkAt = [xx, (li - (lines.length - 1) / 2) * 110]; } });
+    if (o.chalk && k > 0 && k < 1 && chalkAt) { c.save(); c.translate(chalkAt[0] + 6, chalkAt[1] + 18 + Math.sin(t * 20) * 3); c.rotate(-.5); K.rect(-8, -26, 16, 52, '#f4f2ea', { lift: 5, key: 'chalk' }); c.restore(); }
     c.restore(); };
 
   // ---------- ship's book (muster) ----------
@@ -282,7 +296,7 @@
     ['No.', 'Men\'s Names', 'Quality', 'D · D · DD'].forEach((h, i) => S.text(h, [360, 710, 1150, 1460][i], 118, { font: S.font(24, 'italic'), col: '#6a3a2a' }));
     rows.forEach(([nm, q, k, extra], i) => { const yy = 188 + i * 60; S.text(String(i + 1), 360, yy, { font: S.font(28, 'script'), col: 'rgba(40,26,16,.8)' });
       E.inkWrite(nm, 710, yy, k ?? 1, 34); E.inkWrite(q, 1150, yy, k ?? 1, 34); if (extra) E.inkWrite(extra[0], 1460, yy, extra[1], 38, '#7a1c14'); });
-    if (o.after) o.after(); }); S.grade({ vig: 'rgba(20,10,4,.55)' }); };
+    if (o.after) o.after(); }); };
 
   // ---------- generic crowd from E_person ----------
   E.crowd = (t, list) => { for (const p of list) { const ch = p.ch || E_person(p.seed, p.o); K.character(ch, p.x, p.y, { time: t + (p.seed || 0) * .37, expr: p.expr || 'neutral', turn: p.turn || 0, scale: p.s || 1, flip: p.flip, look: p.look, pose: p.pose, talk: p.talk }); } };
@@ -298,20 +312,21 @@
       c.save(); c.strokeStyle = 'rgba(90,110,130,.22)'; c.lineWidth = 2; for (let i = 0; i < 30; i++) { c.beginPath(); for (let x = -300; x < 2300; x += 40) c.lineTo(x, i * 50 - 100 + Math.sin(x * .01 + i) * 5); c.stroke(); } c.restore();
       c.save(); c.strokeStyle = 'rgba(90,60,30,.25)'; c.lineWidth = 1.5; for (let a = 0; a < 16; a++) { c.beginPath(); c.moveTo(1060, 560); c.lineTo(1060 + Math.cos(a * Math.PI / 8) * 2000, 560 + Math.sin(a * Math.PI / 8) * 2000); c.stroke(); } c.restore();
       const land = '#efe2c0';
-      K.poly([[-300, -200], [560, -200], [600, 40], [520, 150], [470, 300], [380, 360], [300, 330], [260, 430], [150, 470], [40, 560], [-60, 620], [-120, 760], [-300, 780]], land, { lift: 8, key: 'nam' }); // North America
-      K.poly([[360, 640], [470, 660], [560, 700], [640, 760], [700, 860], [640, 1000], [560, 1280], [300, 1280], [300, 960], [330, 820]], land, { lift: 8, key: 'sam' }); // South America
-      K.poly([[90, 560], [150, 555], [190, 590], [150, 600], [90, 590]], land, { lift: 5, key: 'cuba' }); K.poly([[200, 600], [260, 596], [270, 618], [210, 622]], land, { lift: 5, key: 'hisp' }); K.ellipse(150, 630, 26, 10, land, { lift: 4 });
-      K.poly([[1080, -200], [1400, -200], [1380, 120], [1300, 200], [1240, 280], [1200, 360], [1240, 420], [1340, 430], [1460, 470], [1560, 520], [1700, 700], [1800, 900], [1760, 1280], [1520, 1280], [1440, 1000], [1340, 860], [1240, 760], [1140, 720], [1080, 620], [1060, 500], [1100, 380], [1080, 300], [1150, 200], [1120, 80]], land, { lift: 8, key: 'eur' }); // Europe+Africa
-      K.poly([[1010, 60], [1060, 40], [1080, 120], [1050, 180], [1000, 170]], land, { lift: 6, key: 'brit' });
-      K.ellipse(225, 455, 14, 8, land, { lift: 4 }); K.ellipse(250, 480, 10, 6, land, { lift: 4 }); // Bahamas
-      const names = [['AMERICA', 230, 180, 34], ['AFRICA', 1480, 760, 40], ['EUROPE', 1260, 160, 34], ['ATLANTIC', 760, 460, 48], ['OCEAN', 760, 520, 48], ['BRITAIN', 1040, 10, 20], ['CARIBBEAN', 230, 700, 24]];
+      K.poly([[-300, -200], [620, -200], [650, -20], [560, 60], [520, 160], [470, 240], [420, 300], [340, 360], [290, 420], [250, 470], [240, 560], [215, 565], [200, 480], [160, 470], [100, 480], [40, 520], [0, 600], [-20, 700], [40, 760], [100, 800], [130, 860], [100, 880], [40, 840], [-300, 900]], land, { lift: 8, key: 'nam' });
+      K.poly([[130, 880], [240, 860], [360, 880], [460, 930], [560, 1000], [620, 1080], [580, 1280], [200, 1280], [150, 1050], [120, 950]], land, { lift: 8, key: 'sam' });
+      K.poly([[60, 590], [170, 580], [232, 620], [150, 616], [70, 610]], land, { lift: 5, key: 'cuba' }); K.poly([[250, 618], [320, 614], [332, 640], [262, 646]], land, { lift: 5, key: 'hisp' }); K.ellipse(170, 660, 26, 9, land, { lift: 4 });
+      for (const [bx, by] of [[262, 520], [284, 544], [302, 570], [246, 540]]) K.ellipse(bx, by, 9, 5, land, { lift: 3 });
+      K.poly([[1300, -200], [2400, -200], [2400, 1300], [1380, 1300], [1330, 1050], [1280, 900], [1200, 860], [1100, 860], [1020, 800], [960, 720], [990, 620], [1060, 520], [1090, 460], [1150, 440], [1120, 420], [1060, 400], [1040, 330], [1080, 280], [1130, 240], [1110, 180], [1180, 120], [1240, 40], [1280, -60]], land, { lift: 8, key: 'eur' });
+      K.poly([[1150, 432], [1400, 400], [1600, 420], [1720, 470], [1500, 486], [1300, 472], [1160, 452]], '#e6d6b0', { lift: 0, shadow: .15, key: 'med' });
+      K.poly([[1010, -60], [1050, -40], [1040, 30], [1070, 90], [1080, 150], [1020, 170], [990, 150], [1010, 90], [985, 40], [1000, -10]], land, { lift: 6, key: 'brit' }); K.ellipse(950, 80, 26, 40, land, { lift: 5 });
+      const names = [['AMERICA', 230, 180, 34], ['AFRICA', 1560, 760, 40], ['EUROPE', 1500, 160, 34], ['ATLANTIC', 700, 460, 48], ['OCEAN', 700, 520, 48], ['CARIBBEAN', 330, 720, 24], ['GUINEA', 1160, 900, 22]];
       names.forEach(([n, x, y, s]) => S.text(n, x, y, { font: S.font(s), col: 'rgba(70,50,30,.7)' }));
       (o.routes || []).forEach(rt => { const k = rt.k ?? 1; if (k <= 0) return; const pts = rt.pts; let len = 0; const seglen = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seglen.push(d); len += d; }
         let left = len * k; c.save(); c.strokeStyle = rt.col || '#a8241c'; c.lineWidth = rt.w || 6; c.setLineDash(rt.dash || [16, 12]); c.lineCap = 'round'; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); let hx = pts[0][0], hy = pts[0][1];
         for (let i = 1; i < pts.length && left > 0; i++) { const f = Math.min(1, left / seglen[i - 1]); hx = lerp(pts[i - 1][0], pts[i][0], f); hy = lerp(pts[i - 1][1], pts[i][1], f); c.lineTo(hx, hy); left -= seglen[i - 1]; } c.stroke(); c.restore();
         if (rt.ship && k < 1) { c.save(); c.translate(hx, hy); E.ship(0, 0, .09, t, { masts: 3, furl: 0, flag: rt.flag, flagW: 160, roll: .05 }); c.restore(); } });
       (o.marks || []).forEach(m => { const k = m.k ?? 1; if (k <= 0) return; const p = 1 + .15 * Math.sin(t * 5); K.ellipse(m.x, m.y, 12 * p, 12 * p, m.col || '#a8241c', { lift: 3 }); if (m.label) S.label(m.label, m.x + 20, m.y - 40, k, { size: m.size || 26 }); });
-      if (o.extra) o.extra(); }); S.grade({ vig: 'rgba(40,20,6,.5)' }); };
+      if (o.extra) o.extra(); }); };
 
   // coins (pieces of silver) and the jar
   E.coin = (x, y, r, col = '#c8ccd0', rot = 0) => { const c = C(); c.save(); c.translate(x, y); c.rotate(rot); K.ellipse(0, 0, r, r, col, { lift: 3 }); K.ellipse(0, 0, r * .75, r * .75, K.shade(col, -.12), { lift: 0, shadow: 0 }); c.fillStyle = K.shade(col, -.35); c.font = `${Math.round(r)}px "IM Fell English SC"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('G', 0, 1); c.restore(); };
@@ -319,4 +334,149 @@
     K.blob([[-90, -260], [90, -260], [110, -200], [120, 0], [-120, 0], [-110, -200]], '#c8b890', { lift: 8 }); K.rect(-96, -290, 192, 40, '#a89870', { lift: 5, key: 'jlip' });
     c.save(); c.globalAlpha = .9; for (let i = 0; i < n; i++) E.coin(-50 + (i % 4) * 34, -30 - Math.floor(i / 4) * 22 + (i % 2) * 4, 24, '#b8bcc0', i); c.restore();
     c.save(); c.globalAlpha = .25; K.rect(-80, -250, 24, 220, '#ffffff', { lift: 0, shadow: 0, key: 'jsh' }); c.restore(); c.restore(); };
+})();
+
+// ================= London sets: gallows, broadside, map, barge, church, macro =================
+(function () {
+  const W = 1920, H = 1080, { seg, ease, lerp } = K, C = () => K.ctx(), clamp = E.clamp;
+  // Execution Dock gallows on the mud: two posts, a beam, a short rope
+  E.gallows = (x, y, sc, t, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc);
+    K.rect(-180, -560, 30, 580, '#3a2e24', { lift: 6, key: 'gp1' }); K.rect(150, -560, 30, 580, '#3a2e24', { lift: 6, key: 'gp2' }); K.rect(-210, -580, 420, 34, '#3a2e24', { lift: 7, key: 'gbeam' });
+    K.poly([[-150, -500], [-140, -510], [-60, -548], [-70, -548]], '#3a2e24', { lift: 4, key: 'gb1' }); K.poly([[150, -500], [140, -510], [60, -548], [70, -548]], '#3a2e24', { lift: 4, key: 'gb2' });
+    if (o.rope !== false) { const sw = Math.sin(t * 1.1) * 4; K.line([[0, -548], [sw, -420]], '#c8b07a', 5); c.save(); c.strokeStyle = '#c8b07a'; c.lineWidth = 5; c.beginPath(); c.ellipse(sw, -395, 22, 28, 0, 0, 7); c.stroke(); c.restore(); }
+    if (o.ladder) { for (const lx of [-70, -20]) K.line([[lx - 40, 20], [lx + 30, -330]], '#5a4a3a', 7); for (let k = 0; k < 7; k++) K.line([[-110 + k * 10, -20 - k * 48], [-60 + k * 10, -20 - k * 48]], '#5a4a3a', 5); }
+    c.restore(); };
+  // the penny broadside; o.name (string) or o.blur (unprinted), k: print reveal 0..1
+  E.broadside = (x, y, sc, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc); c.rotate(o.rot ?? -.03);
+    K.rect(-300, -420, 600, 840, '#ece2c8', { lift: 14, key: 'bsd' }); const ink = '#1e1610';
+    S.text('THE', 0, -370, { font: S.font(34), col: ink }); S.text('LAST DYING WORDS', 0, -325, { font: S.font(52), col: ink });
+    c.fillStyle = ink; c.fillRect(-260, -292, 520, 4);
+    // woodcut: gallows on the shore, a ship behind
+    c.save(); c.translate(0, -180); K.rect(-200, -90, 400, 180, '#e4d8b8', { lift: 0, shadow: 0, key: 'wcut' }); c.strokeStyle = ink; c.lineWidth = 3; c.strokeRect(-200, -90, 400, 180);
+    for (let k = 0; k < 14; k++) { c.beginPath(); c.moveTo(-200, -20 + k * 8); c.lineTo(200, -24 + k * 8); c.globalAlpha = .35; c.stroke(); } c.globalAlpha = 1;
+    c.lineWidth = 6; c.beginPath(); c.moveTo(-100, 80); c.lineTo(-100, -60); c.lineTo(-20, -60); c.lineTo(-20, 80); c.moveTo(-60, -60); c.lineTo(-60, -20); c.stroke();
+    c.fillStyle = ink; c.beginPath(); c.moveTo(40, 20); c.lineTo(170, 20); c.lineTo(150, 45); c.lineTo(60, 45); c.fill(); c.fillRect(100, -70, 4, 90); c.beginPath(); c.moveTo(104, -66); c.lineTo(150, -20); c.lineTo(104, -14); c.fill(); c.restore();
+    S.text('of Captain', 0, -30, { font: S.font(40, 'italic'), col: ink });
+    if (o.name) { const k = o.k ?? 1; c.save(); c.globalAlpha = clamp(k * 1.4); const s2 = k < .3 ? lerp(1.6, 1, ease(k / .3)) : 1; c.translate(0, 40); c.scale(s2, s2); S.text(o.name, 0, 0, { font: S.font(70), col: ink }); c.restore(); }
+    else { c.save(); c.filter = 'blur(9px)'; c.globalAlpha = .55; c.fillStyle = ink; c.fillRect(-230, 14, 460, 50); c.restore(); }
+    S.text('THE WAPPING PIRATE', 0, 120, { font: S.font(40), col: '#7a1c14' });
+    c.fillStyle = ink; c.fillRect(-260, 160, 520, 2);
+    c.globalAlpha = .45; for (let l = 0; l < 6; l++) c.fillRect(-250, 190 + l * 26, 500 - (l * 53 % 90), 9); c.globalAlpha = 1;
+    S.text('Who was Executed at Execution-Dock', 0, 355, { font: S.font(24, 'italic'), col: ink }); S.text('Price One Penny', 0, 392, { font: S.font(26), col: ink });
+    c.restore(); };
+  // a person standing in water up to the knees: draw fn, then cover below waterline
+  E.wade = (fn, wl, t, pal = 'thames', x0 = -400, x1 = 2400) => { fn(); const P = E.pal(pal), c = C(); c.save(); c.globalAlpha = .9; c.fillStyle = P.water[1]; c.beginPath(); c.moveTo(x0, 1600);
+    for (let x = x0; x <= x1; x += 20) c.lineTo(x, wl + Math.sin(x * .02 + t * 2) * 4); c.lineTo(x1, 1600); c.fill(); c.restore();
+    c.save(); c.strokeStyle = 'rgba(240,236,220,.5)'; c.lineWidth = 2.5; c.beginPath(); for (let x = x0; x <= x1; x += 20) c.lineTo(x, wl + Math.sin(x * .02 + t * 2) * 4); c.stroke(); c.restore(); };
+  // parchment map of London's river: o.hl highlight Wapping, o.marks
+  E.londonMap = (cam, t, o = {}) => { S.fill('#2a1c14'); S.layer(cam, 1, () => { const c = C();
+    K.rect(-200, -150, 2320, 1380, '#e6d6b0', { lift: 0, shadow: 0, key: 'lmap' });
+    const river = []; for (let x = -200; x <= 2200; x += 40) river.push([x, 560 + Math.sin(x * .004 + 1) * 110 + Math.sin(x * .011) * 30]);
+    c.save(); c.lineWidth = 110; c.strokeStyle = '#a9b8b4'; c.lineCap = 'round'; c.beginPath(); river.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); c.lineWidth = 3; c.strokeStyle = 'rgba(60,80,90,.35)';
+    for (const d of [-40, 0, 40]) { c.beginPath(); river.forEach((p, i) => i ? c.lineTo(p[0], p[1] + d) : c.moveTo(p[0], p[1] + d)); c.stroke(); } c.restore();
+    S.text('THE THAMES', 1500, 640, { font: S.font(30, 'italic'), col: 'rgba(40,60,70,.7)', rot: .12 });
+    // streets: dense blocks of the City and the riverside
+    const r = K.rng(12); for (let i = 0; i < 160; i++) { const x = r() * 2000 - 80, yy = r() * 1000; const rv = 560 + Math.sin(x * .004 + 1) * 110 + Math.sin(x * .011) * 30; if (Math.abs(yy - rv) < 80) continue; const d = x < 900 ? 1 : .5; if (r() > d) continue;
+      c.save(); c.globalAlpha = .55; K.rect(x, yy, 30 + r() * 40, 20 + r() * 30, '#c8b48c', { lift: 1, shadow: .1, key: 'blk' + i }); c.restore(); }
+    // London Bridge with houses, the Tower, St Paul's
+    K.rect(560, 420, 34, 250, '#8a7658', { lift: 4, key: 'lbr' }); for (let k = 0; k < 6; k++) K.rect(552, 430 + k * 40, 50, 24, '#a08a66', { lift: 3, key: 'lbh' + k }); S.text('London Bridge', 580, 700, { font: S.font(22, 'italic'), col: '#4a3a2a' });
+    K.rect(760, 360, 70, 60, '#9a8a70', { lift: 4, key: 'tower' }); for (let k = 0; k < 4; k++) K.rect(756 + (k % 2) * 62, 350 + Math.floor(k / 2) * 60, 14, 14, '#8a7a60', { lift: 3, key: 'tw' + k }); S.text('The Tower', 795, 330, { font: S.font(22, 'italic'), col: '#4a3a2a' });
+    K.ellipse(380, 330, 40, 34, '#9a8a70', { lift: 4 }); K.rect(345, 330, 70, 40, '#9a8a70', { lift: 4, key: 'stp' }); S.text("St Paul's", 380, 280, { font: S.font(22, 'italic'), col: '#4a3a2a' });
+    S.text('THE CITY', 300, 180, { font: S.font(40), col: 'rgba(70,50,30,.7)' }); S.text('SOUTHWARK', 500, 850, { font: S.font(30), col: 'rgba(70,50,30,.6)' });
+    const hl = o.hl || 0; if (hl > 0) { c.save(); c.globalAlpha = hl * .8; K.poly([[900, 360], [1300, 370], [1340, 470], [1280, 500], [900, 470]], '#c94b3a', { lift: 3, key: 'wapp' }); c.restore(); S.text('WAPPING', 1120, 420, { font: S.font(44), col: '#fbf5e6', alpha: hl }); }
+    if (o.dot) { const p = 1 + .2 * Math.sin(t * 5); K.ellipse(o.dot[0], o.dot[1], 12 * p, 12 * p, '#1e1610', { lift: 3 }); if (o.dotLabel) S.label(o.dotLabel, o.dot[0] + 24, o.dot[1] + 56, o.dotK ?? 1, { size: 24 }); }
+    if (o.extra) o.extra(); }); };
+  // coal barge, side view, bow right; o.crew(): people sitting on the coal
+  E.barge = (x, y, sc, t, o = {}) => { const c = C(); c.save(); c.translate(x, y + Math.sin(t * 1.2) * 4); c.rotate(Math.sin(t * .8) * .012); c.scale(sc, sc);
+    K.blob([[-300, -90], [-220, -160], [-60, -176], [100, -172], [230, -150], [300, -96], [200, -80], [-200, -80]], '#1e1a18', { lift: 4 });
+    for (let i = 0; i < 18; i++) K.ellipse(-230 + (i % 9) * 56, -128 - Math.floor(i / 9) * 26 + (i % 3) * 4, 30, 20, '#2a2624', { lift: 2 });
+    if (o.crew) o.crew();
+    K.poly([[-340, -100], [330, -100], [360, -140], [380, -40], [300, 30], [-300, 30], [-370, -40], [-360, -140]], '#4a3a2a', { lift: 7, key: 'brg' }); K.rect(-340, -100, 700, 12, '#2a2018', { lift: 2, key: 'brgr' });
+    K.line([[120, -100], [120, -460]], '#3a2e22', 9); K.poly([[126, -440], [126, -140], [330, -150]], '#8a5a3a', { lift: 4, key: 'brs' });
+    K.line([[-320, -110], [-380, -60]], '#3a2e22', 8);
+    c.restore(); };
+  // shipyard: hulls in frames on the slips
+  E.shipyard = (x, y, sc, k = 1) => { const c = C(); c.save(); c.translate(x, y); c.scale(sc, sc);
+    K.poly([[-400, 0], [400, 0], [380, 30], [-380, 30]], '#6a5a44', { lift: 3, key: 'slip' });
+    for (let i = 0; i < 14; i++) { const fx = -300 + i * 46, h = 190 - Math.abs(i - 6.5) * 14; c.save(); c.strokeStyle = '#8a6a44'; c.lineWidth = 9; c.beginPath(); c.moveTo(fx - 30, -h); c.quadraticCurveTo(fx - 50, -20, fx, 0); c.quadraticCurveTo(fx + 50, -20, fx + 30, -h); c.stroke(); c.restore(); }
+    K.rect(-330, -40, 660, 14, '#5a4030', { lift: 3, key: 'keel' }); if (k > .5) K.poly([[-320, -140], [0, -150], [0, -30], [-310, -30]], '#7a5a3a', { lift: 4, key: 'plank' });
+    K.line([[-380, 0], [-380, -300]], '#4a3a2a', 8); K.line([[-380, -300], [-200, -300]], '#4a3a2a', 6); K.line([[-220, -300], [-220, -220]], '#8a7a5a', 3);
+    c.restore(); };
+  // church of St John, Wapping, in winter: benches, stove, a high window with snow
+  E.church = (cam, t, o = {}) => { S.fill('#3a3430');
+    S.layer(cam, .5, () => { K.rect(-300, -100, 2520, 1400, '#8a8070', { lift: 0, shadow: 0, key: 'chw' });
+      for (const wx of [400, 1400]) { K.poly([[wx - 120, 520], [wx - 120, 220], [wx, 100], [wx + 120, 220], [wx + 120, 520]], '#c8d4dc', { lift: 3, key: 'chwin' + wx }); const c = C(); c.save(); c.strokeStyle = '#4a4440'; c.lineWidth = 8; c.beginPath(); c.moveTo(wx, 100); c.lineTo(wx, 520); c.moveTo(wx - 120, 330); c.lineTo(wx + 120, 330); c.stroke(); c.restore();
+        c.save(); c.beginPath(); c.moveTo(wx - 116, 516); c.lineTo(wx - 116, 222); c.lineTo(wx, 104); c.lineTo(wx + 116, 222); c.lineTo(wx + 116, 516); c.clip(); c.fillStyle = '#f8f3e8'; const r = K.rng(wx); for (let i = 0; i < 30; i++) { const yy = (r() * 460 + t * (30 + r() * 30)) % 460 + 90; c.beginPath(); c.arc(wx - 120 + r() * 240, yy, 3 + r() * 3, 0, 7); c.fill(); } c.restore(); }
+      K.rect(760, 180, 400, 280, '#2e3a2e', { lift: 6, key: 'board' }); S.text('A B C D E F G', 960, 260, { font: S.font(44, 'type'), col: '#e8e6dc' }); S.text('H I K L M N O', 960, 330, { font: S.font(44, 'type'), col: '#e8e6dc' }); S.text('P Q R S T U W', 960, 400, { font: S.font(44, 'type'), col: '#e8e6dc' }); });
+    S.layer(cam, .8, () => { // the stove with glowing coals
+      const sx = o.stoveX ?? 1560; K.rect(sx - 90, 620, 180, 240, '#2a2624', { lift: 8, key: 'stv' }); K.rect(sx - 24, 200, 48, 420, '#2a2624', { lift: 5, key: 'stp2' }); K.rect(sx - 60, 700, 120, 80, '#e8823a', { lift: 0, shadow: 0, key: 'stvf' });
+      const fl = .8 + .2 * Math.sin(t * 9) * Math.sin(t * 5.3); S.glow(sx, 740, 420, 'rgba(255,150,60,A)', .45 * fl, 'screen'); });
+    if (o.mid) S.layer(cam, .9, o.mid);
+    S.layer(cam, 1, () => { K.rect(-300, 880, 2520, 400, '#5a4a3a', { lift: 0, shadow: 0, key: 'chfl' }); if (o.front) o.front(); });
+  };
+  // a wide macro of the mud with a hand and finds; o.items [[kind,x,y,k]]
+  E.mudMacro = (cam, t, o = {}) => { S.fill('#5a4a36'); S.layer(cam, 1, () => { const c = C(), r = K.rng(33);
+      for (let i = 0; i < 160; i++) { c.save(); c.globalAlpha = .45; K.ellipse(r() * 2400 - 240, r() * 1300 - 100, 30 + r() * 90, 10 + r() * 24, r() < .5 ? '#4a3c2c' : '#6e5e48', { shadow: 0, texture: false }); c.restore(); }
+      for (let i = 0; i < 40; i++) K.ellipse(r() * 2200 - 100, r() * 1200 - 60, 8 + r() * 14, 6 + r() * 10, r() < .5 ? '#8a8478' : '#6a645a', { lift: 2 });
+      for (let i = 0; i < 6; i++) { const x = r() * 2000, y = r() * 1000; K.ellipse(x, y, 120 + r() * 120, 24 + r() * 20, '#7a8274', { lift: 0, shadow: 0 }); c.save(); c.globalAlpha = .45; K.ellipse(x - 20, y - 4, 80, 5, '#d8d4c4', { shadow: 0, texture: false }); c.restore(); }
+      for (const [kind, x, y, k] of (o.items || [])) { if (k <= 0) continue; const pop = k < .3 ? lerp(.3, 1.08, k / .3) : lerp(1.08, 1, clamp((k - .3) / .2)); c.save(); c.translate(x, y); c.scale(pop, pop);
+        if (kind === 'coal') { K.poly([[-60, -30], [10, -56], [64, -20], [50, 36], [-40, 44]], '#1c1a1a', { lift: 6, key: 'coal' }); K.poly([[-20, -20], [20, -38], [30, -10]], '#3a3838', { lift: 0, shadow: 0, key: 'coalh' }); }
+        if (kind === 'nail') { c.rotate(-.5); K.rect(-90, -8, 170, 16, '#b8743a', { lift: 5, key: 'nail' }); K.rect(80, -18, 14, 36, '#a8642a', { lift: 5, key: 'nailh' }); K.poly([[-90, -8], [-120, 0], [-90, 8]], '#a8642a', { lift: 4, key: 'nailp' }); }
+        if (kind === 'rope') { c.save(); c.strokeStyle = '#b8a070'; c.lineWidth = 18; c.lineCap = 'round'; c.beginPath(); c.moveTo(-120, 20); c.bezierCurveTo(-60, -60, 0, 60, 60, -10); c.bezierCurveTo(90, -40, 120, 0, 130, 30); c.stroke(); c.strokeStyle = 'rgba(80,60,30,.5)'; c.lineWidth = 3; c.setLineDash([8, 10]); c.stroke(); c.restore(); }
+        if (kind === 'coin') { E.coin(0, 0, 44, '#c9a44a'); S.glow(0, 0, 160, 'rgba(255,230,160,A)', .4 + .3 * Math.sin(t * 6), 'screen'); }
+        c.restore(); }
+      if (o.front) o.front(); }); };
+  // spelled-out letter times inside a phrase like "T-H-O-M-A-S. C-O-L-E."
+  E.letterTimes = (ph) => { const i = AL.text.indexOf(ph); const out = []; for (let k = i; k < i + ph.length; k++) if (/[A-Z]/.test(AL.text[k])) out.push(AL.s[k]); return out; };
+})();
+
+// ================= at sea: deck, room, chest, bill =================
+(function () {
+  const W = 1920, H = 1080, { seg, ease, lerp } = K, C = () => K.ctx(), clamp = E.clamp;
+  // the main deck seen from amidships: rolling horizon behind the bulwark, mast, guns, barrels
+  E.deck = (cam, t, o = {}) => { const pal = o.pal || 'atlantic', roll = (o.roll ?? .025) * Math.sin(t * .7), rc = { ...cam, r: (cam.r || 0) + roll, y: (cam.y || 0) + Math.sin(t * .7 + 1) * 18 * (o.roll ?? .025) / .025 };
+    E.sky(rc, t, pal, { seed: o.seed || 2 }); E.seaBack(rc, t, pal, 560, {}); if (o.far) S.layer(rc, .3, o.far);
+    S.layer(cam, .9, () => { const c = C(), bw = o.bulwark || '#6a4a30';
+      // shrouds from the mast down to the rail (behind the bulwark)
+      const mx = o.mastX ?? 1300; c.save(); c.strokeStyle = 'rgba(40,28,16,.8)'; c.lineWidth = 4; for (let k = -3; k <= 3; k++) { if (!k) continue; c.beginPath(); c.moveTo(mx + k * 12, -300); c.lineTo(mx + k * 150, 640); c.stroke(); }
+      c.lineWidth = 2; for (let j = 0; j < 14; j++) { const yy = 600 - j * 60, sp = (yy + 300) / 940 * 150; c.beginPath(); c.moveTo(mx - sp * 3, yy); c.lineTo(mx + sp * 3, yy); c.stroke(); } c.restore();
+      K.rect(-400, 600, 2720, 180, bw, { lift: 8, key: 'bulw' + bw }); c.save(); c.strokeStyle = 'rgba(20,12,6,.3)'; c.lineWidth = 3; for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(-400, 640 + k * 36); c.lineTo(2320, 640 + k * 36); c.stroke(); } c.restore();
+      K.rect(-400, 588, 2720, 22, K.shade(bw, -.25), { lift: 4, key: 'rail' + bw });
+      for (let k = 0; k < 8; k++) K.rect(-300 + k * 360, 600, 18, 180, K.shade(bw, -.2), { lift: 3, key: 'stan' + k });
+      if (o.guns !== false) for (const gx of (o.gunX || [200, 900, 1700])) E.cannon(gx, 860, .9, t, {});
+      K.rect(mx - 38, -400, 76, 1300, '#5a3a22', { lift: 10, key: 'mainmast' }); for (const yy of [120, 480]) K.rect(mx - 46, yy, 92, 22, '#3a2618', { lift: 4, key: 'mhoop' + yy });
+      // deck planks
+      K.rect(-400, 780, 2720, 500, o.deckCol || '#a8865a', { lift: 0, shadow: 0, key: 'deckp' }); c.save(); c.strokeStyle = 'rgba(60,40,20,.35)'; c.lineWidth = 2; for (let k = 0; k < 10; k++) { const yy = 790 + k * k * 4 + k * 20; c.beginPath(); c.moveTo(-400, yy); c.lineTo(2320, yy); c.stroke(); } c.restore();
+      if (o.props !== false) { E.barrel(420, 880, .9); E.barrel(520, 870, .8); E.coil(1550, 900, 1); K.rect(700, 820, 260, 60, '#5a4030', { lift: 3, key: 'hatch' }); c.save(); c.strokeStyle = '#3a2818'; c.lineWidth = 4; for (let k = 1; k < 6; k++) { c.beginPath(); c.moveTo(700 + k * 43, 822); c.lineTo(700 + k * 43, 878); c.stroke(); } c.restore(); }
+      if (o.mid) o.mid(); });
+    S.layer(cam, 1, () => { if (o.front) o.front(); });
+  };
+  E.cannon = (x, y, s, t, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(s * (o.flip ? -1 : 1), s); const rec = o.recoil || 0; c.translate(-rec * 60, 0);
+    K.rect(-120, -70, 200, 60, '#5a3a22', { lift: 5, key: 'gcar' }); K.ellipse(-80, -8, 30, 30, '#3a2618', { lift: 4 }); K.ellipse(40, -8, 30, 30, '#3a2618', { lift: 4 });
+    K.poly([[-150, -130], [150, -115], [160, -95], [150, -78], [-150, -70], [-170, -100]], '#2a2a2e', { lift: 6, key: 'gbar' }); K.ellipse(-170, -100, 18, 18, '#222226', { lift: 3 });
+    c.restore(); if (o.fire != null) { const dt = t - o.fire; if (dt > 0 && dt < 1.6) E.smokeBurst(x + (o.flip ? -170 : 170) * s, y - 100 * s, dt, s * 1.4, o.flip); } };
+  // a poor room in Wapping: plank walls, one small window, a straw bed, a candle
+  E.room = (cam, t, o = {}) => { S.fill('#2a2018');
+    S.layer(cam, .7, () => { for (let i = 0; i < 18; i++) K.rect(-400 + i * 150, -100, 146, 1300, i % 3 ? '#5a4634' : '#50402e', { lift: 2, shadow: .2, key: 'rpl' + i });
+      K.rect(1240, 240, 200, 180, o.night ? '#1c2438' : '#a8b0a8', { lift: 3, key: 'rwin' }); const c = C(); c.save(); c.strokeStyle = '#3a2a1c'; c.lineWidth = 8; c.strokeRect(1240, 240, 200, 180); c.beginPath(); c.moveTo(1340, 240); c.lineTo(1340, 420); c.moveTo(1240, 330); c.lineTo(1440, 330); c.stroke(); c.restore();
+      K.rect(120, 700, 520, 120, '#8a7a50', { lift: 6, key: 'bed' }); K.rect(110, 680, 540, 40, '#6a5a3a', { lift: 4, key: 'bed2' });
+      K.rect(1500, 640, 300, 24, '#5a4030', { lift: 6, key: 'tab' }); K.rect(1520, 660, 20, 200, '#4a3424', { lift: 3, key: 'tl1' }); K.rect(1760, 660, 20, 200, '#4a3424', { lift: 3, key: 'tl2' });
+      if (o.candle !== false) { K.rect(1620, 590, 22, 50, '#efe6d0', { lift: 3, key: 'cnd' }); const fl = 1 + .1 * Math.sin(t * 13) * Math.sin(t * 7); K.ellipse(1631, 578, 7 * fl, 14 * fl, '#ffd890', { lift: 0, shadow: 0 }); S.glow(1631, 580, 520, 'rgba(255,200,120,A)', .45, 'screen'); }
+      if (o.jar) E.jar(1700, 640, .35, o.jar); });
+    S.layer(cam, 1, () => { K.rect(-400, 860, 2720, 400, '#4a3a2a', { lift: 0, shadow: 0, key: 'rfl' }); if (o.front) o.front(); });
+  };
+  E.chest = (x, y, s, open = 0, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s);
+    K.rect(-200, -160, 400, 160, '#5a3a22', { lift: 8, key: 'chb' }); for (const xx of [-150, 130]) K.rect(xx, -160, 20, 160, '#2a2a2e', { lift: 2, key: 'chs' + xx });
+    if (o.name) S.text(o.name, 0, -80, { font: S.font(30, 'type'), col: '#e8d8b0' });
+    c.save(); c.translate(0, -160); c.scale(1, lerp(1, -.35, open)); K.poly([[-206, 0], [206, 0], [190, -70], [-190, -70]], '#6a4428', { lift: 6, key: 'chl' }); c.restore();
+    if (open > .5 && o.inside) { c.save(); c.globalAlpha = seg(open, .5, 1); o.inside(); c.restore(); }
+    c.restore(); };
+  // a handwritten account: lines appear at times; strikes; total
+  E.bill = (cam, t, u, lines, o = {}) => { S.fill('#2a1c14'); S.layer(cam, 1, () => { const c = C();
+    K.poly([[560, -20], [1380, -10], [1400, 1110], [540, 1100]], '#ece0c0', { lift: 14, key: 'bill' });
+    S.text(o.title || 'The Account of', 960, 80, { font: S.font(40, 'italic'), col: '#4a2a1a' }); E.inkWrite(o.name || 'Wm. Cole, Seaman', 960, 150, 1, 54);
+    lines.forEach(([txt, amt, at, strike], i) => { const yy = 260 + i * 92, k = seg(u, at, at + .7); if (k <= 0) return; E.inkWrite(txt, 820, yy, k, 40); E.inkWrite(amt, 1240, yy, k, 40, strike ? '#7a1c14' : '#2a1a10');
+      if (strike != null) { const ks = seg(u, strike, strike + .4); if (ks > 0) K.line([[640, yy + 6], [lerp(640, 1320, ks), yy - 4]], '#7a1c14', 5); } });
+    if (o.total) { const [txt, at] = o.total, k = seg(u, at, at + .8); if (k > 0) { c.save(); c.fillStyle = '#2a1a10'; c.fillRect(640, 260 + lines.length * 92 - 40, 700 * k, 4); c.restore(); E.inkWrite(txt, 960, 260 + lines.length * 92 + 60, k, 90, '#7a1c14'); } }
+  }); };
 })();
