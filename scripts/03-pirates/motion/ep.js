@@ -558,7 +558,7 @@
       if (!drift) { K.rect(1380, 360, 380, 380, '#3a2a1e', { lift: 6, key: 'tfire' }); K.rect(1420, 540, 300, 200, '#1a120c', { lift: 0, shadow: 0, key: 'tfire2' }); const fl = 1 + .12 * Math.sin(t * 11) * Math.sin(t * 5.3);
         for (let f = 0; f < 5; f++) { const fx = 1480 + f * 45, h = 120 + 60 * Math.sin(t * (6 + f) + f * 2) ** 2, w = 34; K.poly([[fx - w, 740], [fx - w * .6, 740 - h * .5], [fx + Math.sin(t * 9 + f) * 8, 740 - h], [fx + w * .6, 740 - h * .5], [fx + w, 740]], f % 2 ? '#f0a040' : '#e87830', { smooth: true, lift: 0, shadow: 0 }); K.poly([[fx - w * .5, 740], [fx, 740 - h * .55], [fx + w * .5, 740]], '#ffd880', { smooth: true, lift: 0, shadow: 0 }); }
         for (let l = 0; l < 3; l++) K.rect(1470 + l * 70, 730, 90, 22, '#3a2416', { lift: 2, key: 'log' + l }); S.glow(1570, 650, 700, 'rgba(255,150,60,A)', .5 * fl, 'screen'); }
-      else { K.rect(1300, 240, 300, 200, '#7ac0c8', { lift: 3, key: 'tdw' }); S.glow(1450, 340, 500, 'rgba(255,220,160,A)', .35, 'screen'); }
+      else { K.rect(1300, 240, 300, 200, '#9ad0e0', { lift: 3, key: 'tdw' }); K.rect(1300, 350, 300, 90, '#3a9aaa', { lift: 0, shadow: 0, key: 'tdsea' }); const cw = C(); cw.save(); cw.strokeStyle = '#5a4a34'; cw.lineWidth = 14; cw.strokeRect(1300, 240, 300, 200); cw.lineWidth = 8; cw.beginPath(); cw.moveTo(1450, 240); cw.lineTo(1450, 440); cw.stroke(); cw.restore(); K.rect(1280, 436, 340, 22, '#6a5a40', { lift: 4, key: 'tdsill' }); S.glow(1450, 340, 500, 'rgba(255,220,160,A)', .35, 'screen'); }
       for (let i = 0; i < 3; i++) E.barrel(-100 + i * 150, 760, 1.0); K.rect(-300, 560, 700, 20, '#4a3020', { lift: 4, key: 'tshelf' }); for (let i = 0; i < 7; i++) K.rect(-280 + i * 95, 470, 36, 90, ['#2a5a3a', '#5a3a2a', '#3a4a2a'][i % 3], { lift: 3, key: 'tbot' + i }); });
     S.layer(cam, .9, () => { for (let i = 0; i < 6; i++) K.rect(-500 + i * 560, -40, 2900, 60, '#24180e', { lift: 6, key: 'tbeam' }); for (const lx of [400, 1100]) { K.line([[lx, 20], [lx, 140]], '#1a120a', 4); K.rect(lx - 24, 140, 48, 64, '#5a4020', { lift: 4, key: 'tl' + lx }); K.ellipse(lx, 172, 12, 18, '#ffd890', { lift: 0, shadow: 0 }); S.glow(lx, 180, 520, 'rgba(255,190,110,A)', .45, 'screen'); } });
     S.layer(cam, 1, () => { K.rect(-500, 900, 2900, 400, '#3a2a1c', { lift: 0, shadow: 0, key: 'tflr' }); if (o.behind) o.behind();
@@ -574,4 +574,31 @@
     S.layer(cam, 1, () => { if (o.front) o.front(); });
   };
   E.eyes = (x, y, s, t, open = 1, look = 0, seed = 0) => { if (open <= 0) return; const c = C(), bl = ((t + seed * .9) % 4.3) < .12 ? .1 : 1; for (const d of [-1, 1]) { c.save(); c.fillStyle = `rgba(240,232,210,${open})`; c.beginPath(); c.ellipse(x + d * 26 * s, y, 13 * s, 8 * s * bl, 0, 0, 7); c.fill(); c.fillStyle = '#0a0806'; c.beginPath(); c.arc(x + d * 26 * s + look * 5 * s, y, 5 * s * bl, 0, 7); c.fill(); c.restore(); } };
+})();
+
+// ================= chapter VII: Nassau beach, sail tents, a swaddled baby =================
+(function () {
+  const { seg, ease, lerp } = K, C = () => K.ctx(), clamp = E.clamp;
+  E.tent = (x, y, s, col = '#e8dcc0', seed = 0) => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s);
+    K.poly([[-160, 0], [0, -180 - (seed % 3) * 20], [170, 0]], col, { lift: 6, key: 'tent' + seed }); K.poly([[-30, 0], [0, -150], [30, 0]], K.shade(col.length === 7 ? col : '#e8dcc0', -.35), { lift: 2, key: 'tentd' + seed });
+    K.line([[0, -180 - (seed % 3) * 20], [0, -230 - (seed % 3) * 20]], '#4a3424', 5); K.line([[-160, 0], [-200, 20]], '#8a7a5a', 2); K.line([[170, 0], [210, 20]], '#8a7a5a', 2);
+    const c2 = C(); c2.save(); c2.strokeStyle = 'rgba(90,70,40,.35)'; c2.lineWidth = 2; for (let i = 1; i < 4; i++) { c2.beginPath(); c2.moveTo(-160 + i * 40, 0); c2.lineTo(0 - 4 + i * 2, -170); c2.stroke(); } c2.restore(); c.restore(); };
+  E.shack = (x, y, s, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s);
+    for (let i = 0; i < 8; i++) K.rect(-240 + i * 60, -300 + (i % 3) * 8, 58, 300 - (i % 3) * 8, ['#a89878', '#988868', '#b8a888', '#8a7a60'][i % 4], { lift: 4, key: 'shk' + i });
+    K.poly([[-280, -290], [0, -400], [280, -290], [280, -270], [-280, -270]], '#7a6a4a', { lift: 6, key: 'shroof' }); K.rect(-70, -200, 140, 200, '#2a1c12', { lift: 2, key: 'shdoor' });
+    if (o.sign) { K.rect(-120, -360, 240, 60, '#6a4a2a', { lift: 4, key: 'shsign' }); S.text(o.sign, 0, -322, { font: S.font(30, 'type'), col: '#f0e0c0' }); }
+    if (o.lamp) { K.ellipse(170, -230, 14, 20, '#ffd890', { lift: 0, shadow: 0 }); S.glow(170, -230, 240, 'rgba(255,190,110,A)', .5, 'screen'); } c.restore(); };
+  // Nassau: captured ships in the harbour, sail tents on the sand, driftwood shacks, palms
+  E.nassau = (cam, t, o = {}) => { const pal = o.pal || 'carib'; E.sky(cam, t, pal, { seed: 71, sun: o.sun });
+    E.seaBack(cam, t, pal, 560, {});
+    S.layer(cam, .45, () => { for (let i = 0; i < (o.ships ?? 6); i++) E.ship(-100 + i * 380 + (i % 2) * 90, 640 + (i % 3) * 14, .28 + (i % 3) * .04, t, { masts: 1 + (i % 3), flag: i % 3 === 0 ? 'jolly' : i % 3 === 1 ? 'spain' : null, col: ['#4a3424', '#6a4a2a', '#3a2a20'][i % 3], furl: .8, roll: .008, seed: i * 11 }); if (o.harbour) o.harbour(); });
+    S.layer(cam, .75, () => { K.poly([[-600, 760], [200, 730], [1000, 750], [1800, 720], [2600, 750], [2600, 1400], [-600, 1400]], '#e8d8a8', { lift: 6, key: 'nsand' });
+      const tc = ['#e8dcc0', '#d8ccb0', '#c8b898', '#e0d4bc']; for (let i = 0; i < 9; i++) E.tent(-300 + i * 300 + (i % 2) * 60, 800 + (i % 3) * 16, .7 + (i % 2) * .1, tc[i % 4], i);
+      E.palm(-260, 820, .9, t, 1); E.palm(2120, 820, .95, t, 2); E.palm(1580, 790, .7, t, 4); if (o.mid) o.mid(); });
+    S.layer(cam, 1, () => { K.rect(-600, 960, 3200, 400, '#e0cc98', { lift: 0, shadow: 0, key: 'nsand2' }); if (o.front) o.front(); });
+  };
+  E.baby = (x, y, s, t, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s); c.rotate(o.rot || 0);
+    K.blob([[-90, -10], [-60, -50], [40, -50], [110, -20], [110, 30], [40, 50], [-60, 44]], o.wrap || '#f2ecdc', { lift: 5 }); K.line([[-20, -40], [60, 40]], 'rgba(160,140,110,.5)', 3);
+    c.save(); c.translate(-80, -20); c.scale(.55, .55); K.head(CAST.will, o.expr ? K.EXPR[o.expr] : K.EXPR.warm, { time: t, turn: -.3, look: o.look || [0, -.5], blink: o.sleep ? 1 : 0 }); c.restore();
+    if (o.hand != null) { c.save(); c.translate(-10 + Math.sin(t * 3) * 6 * o.hand, -60 - o.hand * 40); K.ellipse(0, 0, 16, 14, CAST.will.skin, { lift: 3 }); c.restore(); } c.restore(); };
 })();

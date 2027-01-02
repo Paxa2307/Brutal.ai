@@ -322,5 +322,60 @@
     1.3
    ]
   ]
+ },
+ "ch07": {
+  "seed": 17,
+  "hits": [
+   0.2
+  ],
+  "bells": [
+   "By Christmas"
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "A pirate takes ships",
+    "tension"
+   ],
+   [
+    "In 1717, the Defiance",
+    "tavern"
+   ],
+   [
+    "Some of the names in the taverns",
+    "shanty"
+   ],
+   [
+    "And for one short year",
+    "warm"
+   ],
+   [
+    "You've been voted gunner",
+    "sea"
+   ],
+   [
+    "Pirates don't want to fight",
+    "tension"
+   ],
+   [
+    "Nine ships out of ten",
+    "shanty"
+   ],
+   [
+    "In Nassau, you meet Mary Hale",
+    "tavern"
+   ],
+   [
+    "By Christmas",
+    "warm"
+   ],
+   [
+    "In the summer of 1718",
+    "sea"
+   ]
+  ]
  }
 }
