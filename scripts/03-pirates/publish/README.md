@@ -32,5 +32,5 @@
 ## Как собрано (чтобы повторить)
 - Голос: ElevenLabs, Morgan, eleven_v4 (`tools/tts_sections.py`).
 - Картинка: всё нарисовано кодом в стиле бумажной аппликации, `scripts/03-pirates/motion` (раскадровки по главам в `motion/sb/`). Рендер главы: `cd tools/motion && node render_section.js scripts/03-pirates <глава> 60 3`.
-- Музыка: морские песни и оркестр, написанные кодом: `tools/score_shanty.py` по плану `music/spec.json` (`python3 tools/motion/music_plan.py scripts/03-pirates score_shanty <главы>`). Сведение главы: `python3 tools/motion/mix_section.py scripts/03-pirates <глава>`.
+- Музыка: морские песни и оркестровые темы, написанные кодом, сыграны записанными живыми инструментами (сэмплы MuseScore General, лицензия MIT, через fluidsynth): `tools/score_shanty_live.py` по плану `music/spec.json` (`python3 tools/motion/music_plan.py scripts/03-pirates score_shanty_live <главы>`). Нужно: `apt-get install fluidsynth musescore-general-soundfont` и `pip install mido`. Сведение главы: `python3 tools/motion/mix_section.py scripts/03-pirates <глава>`.
 - Склейка, громкость −14 LUFS и субтитры: `python3 tools/motion/final_ep.py scripts/03-pirates <имя файла>`.
