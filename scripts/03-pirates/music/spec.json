@@ -744,5 +744,44 @@
     1.4
    ]
   ]
+ },
+ "outro": {
+  "seed": 23,
+  "moods": [
+   [
+    0,
+    "sorrow"
+   ],
+   [
+    "That's how one life rose and fell",
+    "warm"
+   ],
+   [
+    "Your father kept his head down",
+    "sorrow"
+   ],
+   [
+    "You kept yours up",
+    "anthem"
+   ],
+   [
+    "The average pirate of your time",
+    "sorrow"
+   ],
+   [
+    "\u2026and that was the life",
+    "sea"
+   ],
+   [
+    "If you made it to the end",
+    "shanty"
+   ]
+  ],
+  "silences": [
+   [
+    "Neither did you",
+    1.6
+   ]
+  ]
  }
 }
