@@ -268,5 +268,59 @@
     1.4
    ]
   ]
+ },
+ "ch06": {
+  "seed": 15,
+  "hits": [
+   0.2
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "A sailor signs a contract",
+    "sea"
+   ],
+   [
+    "Every pirate ship has its articles",
+    "warm"
+   ],
+   [
+    "Price puts the paper on a barrel",
+    "tension"
+   ],
+   [
+    "Slowly, carefully",
+    "sorrow"
+   ],
+   [
+    "It's a confession",
+    "dark"
+   ],
+   [
+    "Life on a pirate ship",
+    "shanty"
+   ],
+   [
+    "In September, off Hispaniola",
+    "dark"
+   ],
+   [
+    "Sixteen young men",
+    "warm"
+   ],
+   [
+    "The other hundred and eighty-four",
+    "sorrow"
+   ]
+  ],
+  "silences": [
+   [
+    "THOMAS COLE.",
+    1.3
+   ]
+  ]
  }
 }
