@@ -28,6 +28,8 @@
         const cam = u < df ? S.mv(u, df, { x: 0, y: -100, z: 1.0 }, { x: 0, y: -70, z: 1.05 }) : S.mv(u - df, D - df, { x: 0, y: -70, z: 1.1 }, { x: 0, y: -30, z: 1.25 });
         S.fill('#3a2414'); S.layer(cam, 1, () => {
           E.parchment(960, 40, 1000, 740, seg(u, .2, 1.6), { title: 'ARTICLES OF THE DEFIANCE', titleSize: 44, lines: [['Sworn and signed by every man', seg(u, R('every man must swear'), R('every man must swear') + 1.2), { y: 120, size: 30, kind: 'italic' }], ...articles(u, R)] });
+          const sw = R('every man must swear'); ['Evan Price', 'X', 'Jn. Rowe', 'X', 'Saml. Hatch', 'X', 'Wm. Dyer', 'X', 'X', 'Jos. Bell'].forEach((n, i) => E.inkWrite(n, 560 + (i % 5) * 200, 664 + Math.floor(i / 5) * 50 + ((i * 7) % 3) * 4, seg(u, sw + .3 + i * .35, sw + .9 + i * .35), n === 'X' ? 40 : 26, '#3a2414', 'script'));
+          if (u > sw && u < df) E.quill(lerp(560, 1360, seg(u, sw + .3, sw + 3.8)) + 40, 610, .8);
           const last = ART.map(a => R(a[1])).filter(x => x < u).pop(); if (last != null && u - last < 1.4) E.quill(lerp(700, 1240, seg(u, last, last + 1.2)), 40 + 190 + ART.map(a => R(a[1])).indexOf(last) * 74 - 60, .9); });
         [['VOTED OUT', R('and can be voted out'), 1350, 300], ['PISTOLS · ON SHORE', R('Quarrels are settled'), 1330, 560]].forEach(([w, at, x, y]) => S.stamp(w, x, y, seg(u, at, at + .4), { rot: .08, size: 24 }));
       } },

@@ -53,14 +53,14 @@
     { id: 'worth', at: 'Your father kept his head down', tr: 'wipe', draw(u, D, t) {
         const R = rel('Your father kept his head down'), up = R('You kept yours up'), got = R('You got a vote');
         const items = [['A VOTE', R('a vote,')], ['A SHARE', R('a share,')], ['A WIFE', R('a wife,')], ['A SON', R('a son,')], ['YOUR NAME IN LONDON', R('and your name')]];
-        const cam = S.mv(u, D, { x: -300, y: 0, z: 1.3 }, { x: 0, y: 0, z: 1.0 }); S.fill('#2a1c14');
+        const cam = S.mv(u, D, { x: -160, y: 0, z: 1.14 }, { x: 0, y: 0, z: 1.0 }); S.fill('#2a1c14');
         S.layer(cam, 1, () => { const c = C(); K.rect(960, 100, 6, 880, '#5a4a3a', { lift: 0, shadow: 0, key: 'divd' });
           E.ghost(.8, () => K.character(CAST.father, 330, 880, { time: t, scale: 1.0, expr: 'tired', look: [0, .8], headTilt: .28, pose: { sh: [.2, .2], el: [.2, .2] } })); E.jar(640, 880, 1.2, 11);
           S.text('30 YEARS · HEAD DOWN', 480, 180, { font: S.font(40, 'type'), col: '#c9b89a', alpha: seg(u, .3, 1) }); S.text('11 shillings', 480, 980, { font: S.font(56, 'italic'), col: '#e8c8a0', alpha: seg(u, R('eleven shillings'), R('eleven shillings') + .6) });
           if (u > up - .3) { K.character(CAST.tom24, 1180, 880, { time: t, scale: 1.0, turn: .2, expr: 'smug', look: [.3, -.4], headTilt: -.1 }); S.text('HEAD UP', 1440, 180, { font: S.font(40, 'type'), col: '#efe6d0', alpha: seg(u, up, up + .5) }); }
-          items.forEach(([nm, at], i) => { const k = seg(u, at, at + .4); if (k <= 0) return; const x = 1500 + (i % 2) * 270 - (i === 4 ? 135 : 0), y = 340 + Math.floor(i / 2) * 230; c.save(); c.globalAlpha = k; c.translate(x, y + (1 - ease(k)) * 30); c.scale(1.2, 1.2);
+          items.forEach(([nm, at], i) => { const k = seg(u, at, at + .4); if (k <= 0) return; const x = i === 4 ? 1560 : 1430 + (i % 2) * 260, y = 340 + Math.floor(i / 2) * 230; c.save(); c.globalAlpha = k; c.translate(x, y + (1 - ease(k)) * 30); c.scale(1.2, 1.2);
             K.rect(-100, -70, 200, 130, '#efe6d0', { lift: 6, key: 'wc' + i }); c.save(); c.translate(0, -12);
-            if (i === 0) { K.bigHand(0, 20, .55, 0, { pose: 'point', skin: CAST.tom24.skin, sleeve: '#7a1f1f' }); } else if (i === 1) E.coinPile(0, 30, 8, 12, '#d8b04a'); else if (i === 2) { c.scale(.32, .32); K.head(CAST.mary22, K.EXPR.warm, { time: t }); } else if (i === 3) { c.scale(.32, .32); K.head(CAST.will, K.EXPR.happy, { time: t }); } else S.text('COLE', 0, 10, { font: S.font(40), col: '#2a1a10' });
+            if (i === 0) { const g = C(); g.save(); g.strokeStyle = '#7a1c14'; g.lineWidth = 12; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-34, 0); g.lineTo(-8, 26); g.lineTo(40, -30); g.stroke(); g.restore(); } else if (i === 1) E.coinPile(0, 30, 8, 12, '#d8b04a'); else if (i === 2) { c.scale(.32, .32); K.head(CAST.mary22, K.EXPR.warm, { time: t }); } else if (i === 3) { c.scale(.32, .32); K.head(CAST.will, K.EXPR.happy, { time: t }); } else S.text('COLE', 0, 10, { font: S.font(40), col: '#2a1a10' });
             c.restore(); S.text(nm, 0, 44, { font: S.font(nm.length > 10 ? 14 : 20, 'type'), col: '#7a1c14' }); c.restore(); }); });
       } },
     // a merry life and a short one — you got both

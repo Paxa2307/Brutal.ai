@@ -622,3 +622,24 @@
       if (o.front) o.front(); });
   };
 })();
+
+// ---- Chapter XII: the procession — cart, silver oar, London Bridge ----
+(function () {
+  const C = () => K.ctx();
+  E.oar = (x, y, s = 1, rot = -.6) => { const c = C(); c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); K.rect(-6, -260, 12, 260, '#c8ccd4', { lift: 4, key: 'oars' }); K.blob([[-6, -250], [6, -250], [26, -330], [22, -420], [0, -440], [-22, -420], [-26, -330]], '#dfe3ea', { lift: 5 });
+    K.line([[0, -260], [0, -420]], '#a8acb4', 3); S.glow(0, -360, 80, 'rgba(255,255,255,A)', .35, 'screen'); c.restore(); };
+  // the hangman's cart: two wheels, rails; o.riders() drawn inside (between the back and front rails)
+  E.cart = (x, y, s, t, o = {}) => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s); const wr = (t * (o.speed ?? 1.2)) % (Math.PI * 2);
+    K.rect(-260, -200, 520, 20, '#5a4430', { lift: 4, key: 'crt0' }); if (o.riders) o.riders();
+    K.rect(-280, -120, 560, 60, '#6a5038', { lift: 6, key: 'crt1' }); for (let i = 0; i < 7; i++) K.rect(-260 + i * 86, -200, 12, 90, '#5a4430', { lift: 4, key: 'crs' + i }); K.rect(-280, -210, 560, 16, '#5a4430', { lift: 5, key: 'crt2' });
+    for (const wx of [-170, 170]) { c.save(); c.translate(wx, -40); K.ellipse(0, 0, 70, 70, '#4a3828', { lift: 6 }); K.ellipse(0, 0, 54, 54, '#6a5038', { lift: 0, shadow: 0 }); c.rotate(wr); for (let k = 0; k < 6; k++) { c.rotate(Math.PI / 3); K.rect(-4, 0, 8, 54, '#4a3828', { lift: 0, shadow: 0, key: 'spk' + k }); } K.ellipse(0, 0, 12, 12, '#3a2a1c', { lift: 2 }); c.restore(); }
+    K.line([[280, -90], [420, -60]], '#5a4430', 10); c.restore(); };
+  // London Bridge with its houses, seen along the roadway; river below
+  E.bridge = (cam, t, o = {}) => { E.sky(cam, t, 'grey', { seed: 121 });
+    S.layer(cam, .35, () => { const c = C(); c.fillStyle = '#9a9c98'; for (let i = 0; i < 14; i++) { const h = 120 + (i * 37) % 90; c.fillRect(-300 + i * 190, 560 - h, 150, h + 40); } K.poly([[1500, 560], [1560, 340], [1620, 560]], '#8a8c88', { lift: 0, shadow: 0, key: 'spire' }); });
+    S.layer(cam, .6, () => { const hc = ['#8a6a4a', '#a88a64', '#7a5a3a', '#b89a74', '#6a5038']; for (let i = 0; i < 11; i++) { const x = -400 + i * 260, h = 360 + (i % 3) * 60; K.rect(x, 700 - h, 240, h, hc[i % 5], { lift: 5, key: 'bh' + i }); K.poly([[x - 10, 700 - h], [x + 120, 700 - h - 90], [x + 250, 700 - h]], '#4a3a2c', { lift: 4, key: 'bhr' + i });
+        for (let w = 0; w < 2; w++) for (let r = 0; r < 2; r++) K.rect(x + 40 + w * 110, 700 - h + 60 + r * 120, 50, 60, '#3a3430', { lift: 0, shadow: 0, key: 'bw' + i + w + r });
+        if (i % 2) for (let p = 0; p < 3; p++) { const px = x + 30 + p * 80, py = 700 - h + 20; K.character(E_person(12100 + i * 3 + p, { kind: 'town' }), px, py + 40, { time: t + p, scale: .28, expr: 'neutral', look: [0, .5] }); } } });
+    S.layer(cam, 1, () => { K.rect(-500, 960, 2900, 400, '#6a625a', { lift: 0, shadow: 0, key: 'broad' }); if (o.front) o.front(); });
+  };
+})();
