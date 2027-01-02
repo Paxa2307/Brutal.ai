@@ -639,7 +639,7 @@
     S.layer(cam, .35, () => { const c = C(); c.fillStyle = '#9a9c98'; for (let i = 0; i < 14; i++) { const h = 120 + (i * 37) % 90; c.fillRect(-300 + i * 190, 560 - h, 150, h + 40); } K.poly([[1500, 560], [1560, 340], [1620, 560]], '#8a8c88', { lift: 0, shadow: 0, key: 'spire' }); });
     S.layer(cam, .6, () => { const hc = ['#8a6a4a', '#a88a64', '#7a5a3a', '#b89a74', '#6a5038']; for (let i = 0; i < 11; i++) { const x = -400 + i * 260, h = 360 + (i % 3) * 60; K.rect(x, 700 - h, 240, h, hc[i % 5], { lift: 5, key: 'bh' + i }); K.poly([[x - 10, 700 - h], [x + 120, 700 - h - 90], [x + 250, 700 - h]], '#4a3a2c', { lift: 4, key: 'bhr' + i });
         for (let w = 0; w < 2; w++) for (let r = 0; r < 2; r++) K.rect(x + 40 + w * 110, 700 - h + 60 + r * 120, 50, 60, '#3a3430', { lift: 0, shadow: 0, key: 'bw' + i + w + r });
-        if (i % 2) for (let p = 0; p < 3; p++) { const px = x + 30 + p * 80, py = 700 - h + 20; K.character(E_person(12100 + i * 3 + p, { kind: 'town' }), px, py + 40, { time: t + p, scale: .28, expr: 'neutral', look: [0, .5] }); } } });
+        } K.rect(-500, 700, 3000, 60, '#5a4a3a', { lift: 4, key: 'bjet' }); K.rect(-500, 760, 3000, 400, '#7a7268', { lift: 0, shadow: 0, key: 'bdeck' }); for (let i = 0; i < 30; i++) K.rect(-500 + i * 100, 760, 3, 400, 'rgba(0,0,0,.12)', { lift: 0, shadow: 0, key: 'bset' + i }); });
     S.layer(cam, 1, () => { K.rect(-500, 960, 2900, 400, '#6a625a', { lift: 0, shadow: 0, key: 'broad' }); if (o.front) o.front(); });
   };
 })();
