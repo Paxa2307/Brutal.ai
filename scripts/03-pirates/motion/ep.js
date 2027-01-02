@@ -539,3 +539,39 @@
   E.sack = (x, y, s, col = '#a88a5a', lab) => { const c = C(); c.save(); c.translate(x, y); c.scale(s, s); K.blob([[-60, 0], [-70, -80], [-40, -150], [0, -170], [40, -150], [70, -80], [60, 0]], col, { lift: 6 }); K.line([[-30, -150], [30, -150]], '#5a4020', 5); if (lab) S.text(lab, 0, -70, { font: S.font(24, 'type'), col: '#4a2a14' }); c.restore(); };
   E.coinPile = (x, y, n, r = 18, col = '#c8ccd0') => { let i = 0; for (let row = 0; i < n; row++) { const w = Math.max(1, 9 - row); for (let j = 0; j < w && i < n; j++, i++) E.coin(x + (j - (w - 1) / 2) * r * 1.5, y - row * r * .9, r, col, i); } };
 })();
+
+// ================= chapter IV: treaty hall, tavern, forecastle =================
+(function () {
+  const { seg, ease, lerp } = K, C = () => K.ctx(), clamp = E.clamp;
+  E.diplomat = (seed, coat) => { const p = E_person(seed, { kind: 'town', female: false }); return { ...p, hair: K.HAIR.fullwig, hairCol: ['#ece6da', '#d8d0c0', '#c8b898'][seed % 3], hat: undefined, beard: undefined, outfit: 'frock', coat, sleeve: coat, vest: '#c8b080', cravat: '#f4f0e6', trousers: coat, age: 50 }; };
+  // a panelled hall with tall windows and a long green table (Utrecht)
+  E.hall = (cam, t, o = {}) => { S.fill('#3a3026');
+    S.layer(cam, .7, () => { for (let i = 0; i < 14; i++) K.rect(-500 + i * 220, -100, 216, 1300, i % 2 ? '#7a6a50' : '#72624a', { lift: 2, shadow: .2, key: 'hpan' + i });
+      for (let i = 0; i < 4; i++) { const x = -160 + i * 620; K.rect(x, 80, 260, 520, '#c8d0d0', { lift: 4, key: 'hwin' + i }); const c = C(); c.save(); c.strokeStyle = '#4a3a2a'; c.lineWidth = 8; c.strokeRect(x, 80, 260, 520); for (let j = 1; j < 4; j++) { c.beginPath(); c.moveTo(x, 80 + j * 130); c.lineTo(x + 260, 80 + j * 130); c.stroke(); } c.beginPath(); c.moveTo(x + 130, 80); c.lineTo(x + 130, 600); c.stroke(); c.restore(); S.glow(x + 130, 340, 420, 'rgba(255,250,230,A)', .3, 'screen'); }
+      K.rect(760, 60, 400, 120, '#8a6a3a', { lift: 4, key: 'hbanner' }); S.text('PAX', 960, 124, { font: S.font(70), col: '#f0e0b0' }); });
+    S.layer(cam, 1, () => { K.rect(-500, 900, 2900, 400, '#5a4634', { lift: 0, shadow: 0, key: 'hfloor' }); if (o.behind) o.behind();
+      K.rect(200, 800, 1520, 40, '#2a5a3a', { lift: 8, key: 'htable' }); K.rect(200, 840, 1520, 200, '#24482e', { lift: 6, key: 'htable2' }); if (o.front) o.front(); });
+  };
+  // a low tavern: beams, barrels, a fire, lanterns; warm light
+  E.tavern = (cam, t, o = {}) => { S.fill('#2a1c12'); const drift = o.drift;
+    S.layer(cam, .7, () => { for (let i = 0; i < 16; i++) K.rect(-500 + i * 190, -100, 186, 1300, drift ? ['#8a7a62', '#7a6e5a', '#9a8a70'][i % 3] : ['#5a4030', '#523a2a'][i % 2], { lift: 2, shadow: .2, key: 'tvw' + i + !!drift });
+      if (!drift) { K.rect(1380, 360, 380, 380, '#3a2a1e', { lift: 6, key: 'tfire' }); K.rect(1420, 540, 300, 200, '#1a120c', { lift: 0, shadow: 0, key: 'tfire2' }); const fl = 1 + .12 * Math.sin(t * 11) * Math.sin(t * 5.3);
+        for (let f = 0; f < 5; f++) { const fx = 1480 + f * 45, h = 120 + 60 * Math.sin(t * (6 + f) + f * 2) ** 2, w = 34; K.poly([[fx - w, 740], [fx - w * .6, 740 - h * .5], [fx + Math.sin(t * 9 + f) * 8, 740 - h], [fx + w * .6, 740 - h * .5], [fx + w, 740]], f % 2 ? '#f0a040' : '#e87830', { smooth: true, lift: 0, shadow: 0 }); K.poly([[fx - w * .5, 740], [fx, 740 - h * .55], [fx + w * .5, 740]], '#ffd880', { smooth: true, lift: 0, shadow: 0 }); }
+        for (let l = 0; l < 3; l++) K.rect(1470 + l * 70, 730, 90, 22, '#3a2416', { lift: 2, key: 'log' + l }); S.glow(1570, 650, 700, 'rgba(255,150,60,A)', .5 * fl, 'screen'); }
+      else { K.rect(1300, 240, 300, 200, '#7ac0c8', { lift: 3, key: 'tdw' }); S.glow(1450, 340, 500, 'rgba(255,220,160,A)', .35, 'screen'); }
+      for (let i = 0; i < 3; i++) E.barrel(-100 + i * 150, 760, 1.0); K.rect(-300, 560, 700, 20, '#4a3020', { lift: 4, key: 'tshelf' }); for (let i = 0; i < 7; i++) K.rect(-280 + i * 95, 470, 36, 90, ['#2a5a3a', '#5a3a2a', '#3a4a2a'][i % 3], { lift: 3, key: 'tbot' + i }); });
+    S.layer(cam, .9, () => { for (let i = 0; i < 6; i++) K.rect(-500 + i * 560, -40, 2900, 60, '#24180e', { lift: 6, key: 'tbeam' }); for (const lx of [400, 1100]) { K.line([[lx, 20], [lx, 140]], '#1a120a', 4); K.rect(lx - 24, 140, 48, 64, '#5a4020', { lift: 4, key: 'tl' + lx }); K.ellipse(lx, 172, 12, 18, '#ffd890', { lift: 0, shadow: 0 }); S.glow(lx, 180, 520, 'rgba(255,190,110,A)', .45, 'screen'); } });
+    S.layer(cam, 1, () => { K.rect(-500, 900, 2900, 400, '#3a2a1c', { lift: 0, shadow: 0, key: 'tflr' }); if (o.behind) o.behind();
+      if (o.table !== false) { K.rect(560, 830, 800, 30, '#6a4a30', { lift: 8, key: 'ttab' }); K.rect(600, 860, 24, 160, '#4a3424', { lift: 3, key: 'ttl' }); K.rect(1300, 860, 24, 160, '#4a3424', { lift: 3, key: 'ttr' });
+        for (const mx of [760, 1160]) { K.rect(mx - 26, 770, 52, 64, '#8a8a7a', { lift: 4, key: 'mug' + mx }); K.ellipse(mx, 772, 26, 8, '#d8c8a0', { lift: 0, shadow: 0 }); } }
+      if (o.front) o.front(); });
+  };
+  // the forecastle at night: hammocks, a slit of moonlight, eyes
+  E.forecastle = (cam, t, o = {}) => { S.fill('#0c0a0e');
+    S.layer(cam, .8, () => { const mk = o.moon ?? 1; if (mk > 0) { const c = C(); c.save(); c.globalAlpha = mk; c.fillStyle = 'rgba(150,170,210,.18)'; c.beginPath(); c.moveTo(1200, -100); c.lineTo(1320, -100); c.lineTo(1500, 1200); c.lineTo(1100, 1200); c.closePath(); c.fill(); c.restore(); }
+      for (let i = 0; i < 7; i++) { const x = -200 + i * 330, sw = Math.sin(t * .7 + i) * 10, c = C(); c.save(); c.translate(x + sw, 0);
+        K.line([[-150, 200], [-130, 420]], '#2a2420', 3); K.line([[150, 200], [130, 420]], '#2a2420', 3); K.blob([[-140, 420], [0, 470], [140, 420], [0, 520]], '#3a3430', { lift: 3 }); c.restore(); } });
+    S.layer(cam, 1, () => { if (o.front) o.front(); });
+  };
+  E.eyes = (x, y, s, t, open = 1, look = 0, seed = 0) => { if (open <= 0) return; const c = C(), bl = ((t + seed * .9) % 4.3) < .12 ? .1 : 1; for (const d of [-1, 1]) { c.save(); c.fillStyle = `rgba(240,232,210,${open})`; c.beginPath(); c.ellipse(x + d * 26 * s, y, 13 * s, 8 * s * bl, 0, 0, 7); c.fill(); c.fillStyle = '#0a0806'; c.beginPath(); c.arc(x + d * 26 * s + look * 5 * s, y, 5 * s * bl, 0, 7); c.fill(); c.restore(); } };
+})();

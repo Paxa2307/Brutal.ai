@@ -1,9 +1,272 @@
 {
- "cold_open": {"seed": 3, "moods": [[0, "dark"], ["Tonight, you are nine", "sea"]], "hits": [0.2]},
- "ch01": {"seed": 5, "hits": [0.2], "silences": [["You looked.", 1.0]],
-  "moods": [[0, "dark"], ["Congratulations", "shanty"], ["None of it is for you", "sea"], ["Then the tide comes back", "tension"], ["Your best friend is Ned", "warm"],
-            ["Your father is a sailor", "sea"], ["And there, on a tall post", "dark"], ["You looked.", "tension"], ["That winter", "warm"]]},
- "ch02": {"seed": 7, "hits": [0.2, "Pike has him flogged"], "bells": ["Four days later"],
-  "moods": [[0, "dark"], ["A scavenger takes", "sea"], ["In 1708", "sorrow"], ["A month later", "shanty"], ["You also learn who's in charge", "tension"],
-            ["Pike has him flogged", "dark"], ["Four days later", "sorrow"]]}
+ "cold_open": {
+  "seed": 3,
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "Tonight, you are nine",
+    "sea"
+   ]
+  ],
+  "hits": [
+   0.2
+  ]
+ },
+ "ch01": {
+  "seed": 5,
+  "hits": [
+   0.2
+  ],
+  "silences": [
+   [
+    "You looked.",
+    1.0
+   ]
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "Congratulations",
+    "shanty"
+   ],
+   [
+    "None of it is for you",
+    "sea"
+   ],
+   [
+    "Then the tide comes back",
+    "tension"
+   ],
+   [
+    "Your best friend is Ned",
+    "warm"
+   ],
+   [
+    "Your father is a sailor",
+    "sea"
+   ],
+   [
+    "And there, on a tall post",
+    "dark"
+   ],
+   [
+    "You looked.",
+    "tension"
+   ],
+   [
+    "That winter",
+    "warm"
+   ]
+  ]
+ },
+ "ch02": {
+  "seed": 7,
+  "hits": [
+   0.2,
+   "Pike has him flogged"
+  ],
+  "bells": [
+   "Four days later"
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "A scavenger takes",
+    "sea"
+   ],
+   [
+    "In 1708",
+    "sorrow"
+   ],
+   [
+    "A month later",
+    "shanty"
+   ],
+   [
+    "You also learn who's in charge",
+    "tension"
+   ],
+   [
+    "Pike has him flogged",
+    "dark"
+   ],
+   [
+    "Four days later",
+    "sorrow"
+   ]
+  ]
+ },
+ "ch03": {
+  "seed": 9,
+  "hits": [
+   0.2
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "A ship's boy works",
+    "shanty"
+   ],
+   [
+    "The King signs a paper",
+    "warm"
+   ],
+   [
+    "Without that paper",
+    "tension"
+   ],
+   [
+    "In Kingston, Jamaica",
+    "tavern"
+   ],
+   [
+    "Six weeks out of Jamaica",
+    "tension"
+   ],
+   [
+    "It's the first time you hear a cannon",
+    "battle"
+   ],
+   [
+    "The ship is full of cocoa",
+    "tavern"
+   ],
+   [
+    "You also learn a word",
+    "sea"
+   ]
+  ],
+  "silences": [
+   [
+    "It sounds like the sky",
+    1.4
+   ]
+  ]
+ },
+ "ch04": {
+  "seed": 11,
+  "hits": [
+   0.2,
+   "The captain breaks his jaw"
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "A privateer fights",
+    "sea"
+   ],
+   [
+    "In 1713, in a Dutch town",
+    "warm"
+   ],
+   [
+    "And overnight",
+    "sorrow"
+   ],
+   [
+    "Ned Barlow takes the safe road",
+    "sea"
+   ],
+   [
+    "You go back to merchant ships",
+    "tension"
+   ],
+   [
+    "In 1715, on the Prosperity",
+    "tension"
+   ],
+   [
+    "The captain breaks his jaw",
+    "dark"
+   ],
+   [
+    "That night, in the dark",
+    "dark"
+   ]
+  ],
+  "silences": [
+   [
+    "\"Account.\"",
+    1.6
+   ]
+  ]
+ },
+ "ch05": {
+  "seed": 13,
+  "hits": [
+   0.2,
+   "Black. With"
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "An able seaman obeys",
+    "shanty"
+   ],
+   [
+    "In July 1715",
+    "battle"
+   ],
+   [
+    "Within weeks",
+    "tavern"
+   ],
+   [
+    "In the spring of 1716",
+    "tension"
+   ],
+   [
+    "Black. With",
+    "dark"
+   ],
+   [
+    "The pirates come aboard",
+    "battle"
+   ],
+   [
+    "Their quartermaster",
+    "tension"
+   ],
+   [
+    "Then Price turns to you",
+    "sea"
+   ],
+   [
+    "A vote.",
+    "sorrow"
+   ],
+   [
+    "And you step forward",
+    "anthem"
+   ]
+  ],
+  "silences": [
+   [
+    "Nobody moves",
+    1.6
+   ],
+   [
+    "Silence.",
+    1.4
+   ]
+  ]
+ }
 }
