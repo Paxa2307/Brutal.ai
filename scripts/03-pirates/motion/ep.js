@@ -549,7 +549,7 @@
   E.hall = (cam, t, o = {}) => { S.fill('#3a3026');
     S.layer(cam, .7, () => { for (let i = 0; i < 14; i++) K.rect(-500 + i * 220, -100, 216, 1300, i % 2 ? '#7a6a50' : '#72624a', { lift: 2, shadow: .2, key: 'hpan' + i });
       for (let i = 0; i < 4; i++) { const x = -160 + i * 620; K.rect(x, 80, 260, 520, '#c8d0d0', { lift: 4, key: 'hwin' + i }); const c = C(); c.save(); c.strokeStyle = '#4a3a2a'; c.lineWidth = 8; c.strokeRect(x, 80, 260, 520); for (let j = 1; j < 4; j++) { c.beginPath(); c.moveTo(x, 80 + j * 130); c.lineTo(x + 260, 80 + j * 130); c.stroke(); } c.beginPath(); c.moveTo(x + 130, 80); c.lineTo(x + 130, 600); c.stroke(); c.restore(); S.glow(x + 130, 340, 420, 'rgba(255,250,230,A)', .3, 'screen'); }
-      K.rect(760, 60, 400, 120, '#8a6a3a', { lift: 4, key: 'hbanner' }); S.text('PAX', 960, 124, { font: S.font(70), col: '#f0e0b0' }); });
+      K.rect(760, 60, 400, 120, '#8a6a3a', { lift: 4, key: 'hbanner' }); S.text(o.banner ?? 'PAX', 960, 124, { font: S.font(70), col: '#f0e0b0' }); });
     S.layer(cam, 1, () => { K.rect(-500, 900, 2900, 400, '#5a4634', { lift: 0, shadow: 0, key: 'hfloor' }); if (o.behind) o.behind();
       K.rect(200, 800, 1520, 40, '#2a5a3a', { lift: 8, key: 'htable' }); K.rect(200, 840, 1520, 200, '#24482e', { lift: 6, key: 'htable2' }); if (o.front) o.front(); });
   };

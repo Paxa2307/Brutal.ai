@@ -603,5 +603,68 @@
     1.5
    ]
   ]
+ },
+ "ch10": {
+  "seed": 20,
+  "hits": [
+   0.2,
+   "HMS Swift."
+  ],
+  "moods": [
+   [
+    0,
+    "dark"
+   ],
+   [
+    "A captain hunts ships",
+    "shanty"
+   ],
+   [
+    "A famous captain gets hunted",
+    "tension"
+   ],
+   [
+    "London is tired of pirates",
+    "tension"
+   ],
+   [
+    "So Parliament makes the laws harder",
+    "dark"
+   ],
+   [
+    "HMS Swift.",
+    "battle"
+   ],
+   [
+    "She follows you across the Atlantic",
+    "tension"
+   ],
+   [
+    "Every time you careen",
+    "dark"
+   ],
+   [
+    "And her boatswain",
+    "sorrow"
+   ],
+   [
+    "Your crew is changing",
+    "tension"
+   ],
+   [
+    "So you keep them busy",
+    "tavern"
+   ],
+   [
+    "A merry life.",
+    "dark"
+   ]
+  ],
+  "silences": [
+   [
+    "Yours is one of them",
+    1.2
+   ]
+  ]
  }
 }
